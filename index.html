@@ -8,8 +8,9 @@
   <meta name="description" content="I define & design B2B apps. I like telling stories too!">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261219h">
+  <script>if (['localhost', '127.0.0.1'].includes(location.hostname)) document.documentElement.classList.add('show-drafts');</script>
 </head>
 <body>
 
@@ -28,25 +29,55 @@
   <div class="wrap">
 
     <section class="hero">
-      <h1>Product designer building B2B apps from <em>zero to one</em></h1>
-      <p class="story">i <s>design</s> tell stories. stories through design. stories that look like apps. stories that sound like workflows. stories that make sense without subtitles. sometimes the stories are long. <span class="aside">[ask my friends :p]</span> but the design is short and clear.</p>
+      <h1>Product designer currently building B2B apps from <em>zero to one</em></h1>
+      <p class="story">i <s class="crossed">design<svg class="x-mark" viewBox="0 0 50.944 19.526" width="51" height="20" preserveAspectRatio="none" fill="none" stroke="#ff63c1" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M 0 12 L 7.652 12 C 14.967 12 29.425 12 37.209 12.084 C 45.666 12.336 47.368 12.677 49.232 12.932 C 50.088 13.019 50.76 13.019 50.944 13.019"/><path d="M 4.521 19.526 C 4.394 19.526 4.645 19.526 10.715 16.842 C 16.521 14.273 27.65 8.787 34.8 5.579 C 41.95 2.37 44.73 1.486 46.256 1.03 C 47.783 0.574 47.972 0.574 48.165 0.543 C 48.357 0.511 48.547 0.448 48.933 0"/></svg></s> tell stories. stories through design. stories that look like apps. stories that sound like workflows. stories that make sense without subtitles. sometimes the stories are long. <span class="aside">[ask my friends :p]</span> but the design is short and clear.</p>
     </section>
 
     <!-- WORK: to use a real image, put it in /assets and replace the <span class="ph"> with
          <img src="assets/your-image.png" alt="..."> and add class "has-img" to the .pic div -->
     <section class="work" id="work">
-      <a class="card" href="#contact">
-        <div class="pic has-img" style="background: var(--pink)"><img src="assets/compra-surveys.png" alt="Compra Surveys survey builder screen"></div>
-        <div class="meta"><h3>Compra Surveys / a 0–1 Shopify survey insights app</h3><span class="tags">0–1, Shopify, Research</span></div>
-      </a>
-      <a class="card" href="#contact">
-        <div class="pic has-img" style="background: var(--sky)"><img src="assets/compra-memberships.jpg" alt="Illustration of two dalmatians touching noses"></div>
-        <div class="meta"><h3>Compra Memberships / a memberships app concept</h3><span class="tags">Flows, Prototyping</span></div>
-      </a>
-      <a class="card" href="writing/how-fertigation-works-and-how-we-designed-it-for-farmers.html">
-        <div class="pic has-img" style="background: var(--peach)"><img src="assets/phyfarm.jpg" alt="Green farm fields below mountains, with doodled sheep"></div>
-        <div class="meta"><h3>PhyFarm / v1 of a fertigation system</h3><span class="tags">Field research, UX</span></div>
-      </a>
+      <!-- Two staggered columns on tablet/desktop, one column on phones (cards keep their --n order).
+           Left column = cards 1, 3, 5. Right column = cards 2, 4, 6.
+           Cards marked is-draft are placeholders: they only show on localhost, never on the live site. -->
+      <div class="work-col">
+        <a class="card is-wide is-draft" href="#work" style="--n:1" aria-hidden="true" tabindex="-1">
+          <div class="pic" style="background: #e7f4ea"><span class="ph">Prompt Defender</span></div>
+          <div class="meta"><h3>Prompt Defender</h3><span class="tags">Images and details coming soon</span></div>
+        </a>
+        <a class="card is-short is-draft" href="#work" style="--n:3" aria-hidden="true" tabindex="-1">
+          <div class="pic" style="background: #fdeee4"><span class="ph">Mareechi / a Vedic astrology app</span></div>
+          <div class="meta"><h3>Mareechi / a Vedic astrology app</h3><span class="tags">Images and details coming soon</span></div>
+        </a>
+        <a class="card is-wide" href="#contact" style="--n:5">
+          <div class="pic has-img" style="background: var(--sky)"><img src="assets/compra-memberships.jpg" alt="Illustration of two dalmatians touching noses"></div>
+          <div class="meta"><h3>Compra Memberships / a memberships app concept</h3><span class="tags">Flows, Prototyping</span></div>
+        </a>
+      </div>
+      <div class="work-col">
+        <a class="card is-tall is-draft" href="#work" style="--n:2" aria-hidden="true" tabindex="-1">
+          <div class="pic" style="background: #efe7ff"><span class="ph">PureCipher / website branding &amp; revamp</span></div>
+          <div class="meta"><h3>PureCipher / website branding &amp; revamp</h3><span class="tags">Images and details coming soon</span></div>
+        </a>
+        <a class="card is-wide" href="#contact" style="--n:4">
+          <div class="pic has-img fit" style="background: var(--pink)"><img src="assets/compra-surveys.png" alt="Compra Surveys survey builder screen"></div>
+          <div class="meta"><h3>Compra Surveys / a 0–1 Shopify survey insights app</h3><span class="tags">0–1, Shopify, Research</span></div>
+        </a>
+        <a class="card is-tall" href="writing/how-fertigation-works-and-how-we-designed-it-for-farmers.html" style="--n:6">
+          <div class="pic has-img" style="background: var(--peach)"><img src="assets/phyfarm.jpg" alt="Green farm fields below mountains, with doodled sheep"></div>
+          <div class="meta"><h3>PhyFarm / v1 of a fertigation system</h3><span class="tags">Field research, UX</span></div>
+        </a>
+      </div>
+      <script>
+        // Deal the visible cards into the two columns in order: 1 left, 2 right, 3 left...
+        // (placeholder cards are hidden on the live site, so this keeps the real ones in order there too)
+        (() => {
+          const cols = document.querySelectorAll('#work .work-col');
+          const cards = [...document.querySelectorAll('#work .card')]
+            .filter((c) => getComputedStyle(c).display !== 'none')
+            .sort((a, b) => a.style.getPropertyValue('--n') - b.style.getPropertyValue('--n'));
+          cards.forEach((c, k) => cols[k % 2].appendChild(c));
+        })();
+      </script>
     </section>
 
     <section class="block" id="skills">
@@ -65,11 +96,11 @@
       <h2>Experience</h2>
       <p class="sub">A quick overview of my work so far:</p>
       <ol class="jobs" reversed>
-        <li><time>2026 — now</time><div><b>Freelance Product Designer</b> at aanchalmade<p>Taking on product design projects for startups and brands.</p></div></li>
-        <li><time>2025 — 2026</time><div><b>Product Designer</b> at Compra Surveys<p>Led 0–1 product design for a Shopify survey insights app, owning branding, UX, UI, research, documentation, and feature iteration end-to-end.</p></div></li>
-        <li><time>2024 — 2025</time><div><b>Product Designer</b> at Compra Memberships<p>Early-stage UX and product exploration for a Shopify memberships app concept, including flows, wireframes, and prototyping.</p></div></li>
-        <li><time>2023 — 2024</time><div><b>UX Intern</b> at PhyFarm<p>Designed v1 of a fertigation system through field research and UX design.</p></div></li>
-        <li><time>2021 — 2022</time><div><b>Sales Advisor</b> at Ditto x Finshots<p>Consulted users on insurance decisions through research-driven analysis and product comparisons.</p></div></li>
+        <li><time>2026 — now</time><div><p class="role">Freelance Product Designer at aanchalmade</p><p class="desc">Taking on product design projects for startups and brands.</p></div></li>
+        <li><time>2025 — 2026</time><div><p class="role">Product Designer at <img class="logo" src="assets/logos/compra.svg" alt="" width="20" height="20">Compra Surveys</p><p class="desc">Led 0–1 product design for a Shopify survey insights app, owning branding, UX, UI, research, documentation, and feature iteration end-to-end</p></div></li>
+        <li><time>2024 — 2025</time><div><p class="role">Product Designer at <img class="logo" src="assets/logos/compra.svg" alt="" width="20" height="20">Compra Memberships</p><p class="desc">Early-stage UX and product exploration for a Shopify memberships app concept, including flows, wireframes, and prototyping.</p></div></li>
+        <li><time>2023 — 2024</time><div><p class="role">UX Intern at <img class="logo" src="assets/logos/phyfarm.svg" alt="" width="20" height="20">PhyFarm</p><p class="desc">Designed v1 of a fertigation system through field research and UX design.</p></div></li>
+        <li><time>2021 — 2022</time><div><p class="role">Sales Advisor at <img class="logo" src="assets/logos/ditto.svg" alt="" width="20" height="20">Ditto x Finshots</p><p class="desc">Consulted users on insurance decisions through research-driven analysis and product comparisons.</p></div></li>
       </ol>
     </section>
 
