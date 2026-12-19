@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How fertigation works and how we designed it for farmers? / Aanchal</title>
+  <meta name="description" content="How we designed PhyJet, a fertigation machine on the PhyFarm app, so farmers can configure, schedule, review and activate fertigation with confidence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html">Aanchal</a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article-page">
+  <div class="article-cover"><img src="../assets/fertigation/cover.png" alt=""></div>
+
+  <div class="wrap article-layout">
+    <nav class="article-toc" aria-label="On this page">
+      <a href="#header"><span>01</span> Header</a>
+      <a href="#intro"><span>02</span> Intro</a>
+      <a href="#design-process"><span>03</span> Design process</a>
+      <a href="#final-design"><span>04</span> Final design</a>
+    </nav>
+
+    <article class="article">
+      <header id="header" class="article-head">
+        <a class="back" href="../index.html#work">← Back to work</a>
+        <h1>How fertigation works and how we designed it for farmers?</h1>
+        <time datetime="2025-01-11">Jan 11, 2025</time>
+      </header>
+
+      <section id="intro">
+        <p>PhyJet is a fertigation machine that operates on the PhyFarm app, built for farmers who use PhyFarm's on-field hardware systems. The goal was to help farmers configure, schedule, review, and activate fertigation in a way that reflects how it actually works on the field without overwhelming them.</p>
+        <blockquote><p><strong>Fertigation</strong> is the process of delivering nutrients to crops by mixing fertilizers with irrigation water, allowing plants to receive water and nutrients together in a controlled way.</p></blockquote>
+        <p>It is a critical but complex process. It involves multiple components like tanks, injectors, pumps, and schedules, all working together to deliver nutrients through irrigation.</p>
+        <p>The challenge was to translate this physical, hardware-driven process into a digital experience that farmers could understand, trust, and use confidently.</p>
+      </section>
+
+      <section id="design-process">
+        <h3>Understanding the System</h3>
+        <p>Before jumping into screens, we spent time understanding how fertigation works end-to-end on the field.</p>
+        <p>This included:</p>
+        <ul>
+          <li>How nutrients move through water lines</li>
+          <li>How injectors and tanks are configured</li>
+          <li>What decisions farmers make before starting a fertigation cycle</li>
+        </ul>
+        <p>This understanding shaped how we structured the product. Instead of designing isolated screens, we focused on representing the <em>sequence</em> of actions farmers already follow in real life.</p>
+        <p>Refer to this rough diagram to understand the workings of PhyJet:</p>
+        <figure><img src="../assets/fertigation/phyjet-diagram.png" alt="Rough diagram of how PhyJet moves water and nutrients from tanks through injectors to the field" loading="lazy"></figure>
+
+        <h3>Core User Flows</h3>
+        <p>To keep the first version focused and usable, we narrowed the experience down to three core flows:</p>
+        <ul>
+          <li><strong>Device configuration</strong><br>Setting up injectors, tanks, and connections correctly.</li>
+          <li><strong>Schedule creation</strong><br>Defining how fertigation should run- including time, sequence, and mode.</li>
+          <li><strong>Schedule review and activation</strong><br>Reviewing all inputs in one place and confidently activating the schedule.</li>
+        </ul>
+        <p>Each flow was designed to reduce cognitive load and prevent mistakes, especially since errors here can directly affect crops.</p>
+      </section>
+
+      <section id="final-design">
+        <h3>Designing the Experience</h3>
+        <h4>Device Configuration</h4>
+        <p>The configuration flow was designed to mirror real-world setups. Instead of using technical jargon, we focused on clarity making it easy to see what’s connected, what’s active, and what needs attention.</p>
+        <figure><img src="../assets/fertigation/device-configuration.png" alt="Device configuration screens in the PhyFarm app" loading="lazy"></figure>
+
+        <h4>Schedule Creation</h4>
+        <p>Farmers could choose between different modes of fertigation, such as running injectors simultaneously or sequentially. The interface was designed to make these choices clear, while also accounting for system constraints like time limits and nutrient calculations.</p>
+        <figure><img src="../assets/fertigation/schedule-creation.png" alt="Schedule creation screens showing simultaneous and sequential modes" loading="lazy"></figure>
+
+        <h4>Review &amp; Activation</h4>
+        <p>Before activation, we added a review step that visually summarised the entire schedule. This helped farmers double-check their inputs and feel confident before starting the process.</p>
+        <figure><img src="../assets/fertigation/review-activation.png" alt="Review screen summarising the whole fertigation schedule before activation" loading="lazy"></figure>
+
+        <h3>Iteration &amp; Constraints</h3>
+        <p>The first version was shaped heavily by engineering and hardware constraints. Not everything could be flexible or editable, so decisions were made around what was essential for v1 and what could come later.</p>
+        <p>We iterated closely with the product and engineering teams to balance usability with what was technically feasible at the time.</p>
+
+        <h3>What We Learned</h3>
+        <ul>
+          <li>Designing for hardware-driven systems requires deep system understanding, not just UI polish.</li>
+          <li>Field context matters, seeing how farmers actually work changed how we structured flows.</li>
+          <li>A strong review step builds trust, especially for high-impact actions like fertigation.</li>
+        </ul>
+
+        <h3>Looking Ahead</h3>
+        <p>Future versions could explore:</p>
+        <ul>
+          <li>More flexibility in editing schedules</li>
+          <li>Better visibility into fertigation performance over time</li>
+          <li>Deeper feedback loops from farmers using the system in real conditions</li>
+        </ul>
+      </section>
+
+      <a class="back back-end" href="../index.html#work">← Back to all work</a>
+    </article>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="talk">
+      <h2>got a story <em>worth designing?</em><br>let's talk.</h2>
+      <div class="snap"><img src="../assets/office.png" alt="Aanchal aged ten on the phone in her dad's office"><small>^ 10 year old me taking<br>over my dad's office</small></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h4>Get in touch</h4>
+        <a href="mailto:hello@aanchalmade.com">hello@aanchalmade.com</a>
+        <a href="https://www.linkedin.com/in/aanchal-sukhramani-23661b189/">linkedin</a>
+      </div>
+      <div>
+        <h4>Me random</h4>
+        <a href="https://substack.com/@aanchalsukhramani">substack</a>
+        <a href="https://pin.it/cRUsuxX4V">pinterest</a>
+      </div>
+      <div>
+        <h4>Based in</h4>
+        <p>Mumbai, India</p>
+        <p>open to freelance projects</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Highlight the section you're reading in the side list
+(() => {
+  const links = [...document.querySelectorAll('.article-toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach((a) => io.observe(document.querySelector(a.getAttribute('href'))));
+})();
+</script>
+</body>
+</html>
