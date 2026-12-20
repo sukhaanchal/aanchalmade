@@ -532,7 +532,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 /* the record is now a button you click to play */
 .record { display: block; width: min(150px, 64%); aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .record:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 50%; }
-.record-art { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 6px #1d1d1f, 0 6px 18px rgba(0,0,0,.18); animation: spin 9s linear infinite; animation-play-state: paused; }
+.record .record-art { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 6px #1d1d1f, 0 6px 18px rgba(0,0,0,.18); animation: spin 9s linear infinite; animation-play-state: paused; }
 .record.is-playing .record-art { animation-play-state: running; }
 
 /* centre play / pause control sitting over the label */
