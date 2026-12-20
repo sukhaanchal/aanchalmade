@@ -525,3 +525,35 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .about > section:nth-child(2) { animation-delay: 60ms; } .about > section:nth-child(3) { animation-delay: 120ms; }
 .about #experience h2 { margin: 0 0 12px; font: 400 14px/1.4 var(--sans); letter-spacing: 0; color: var(--muted); }
 .about .tile-label { font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .08em; }
+
+/* ---- About: "My monthly favorites" record player (overrides the older .record rules above) ---- */
+.turntable { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; margin-top: 4px; }
+
+/* the record is now a button you click to play */
+.record { display: block; width: min(150px, 64%); aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.record:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 50%; }
+.record-art { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 6px #1d1d1f, 0 6px 18px rgba(0,0,0,.18); animation: spin 9s linear infinite; animation-play-state: paused; }
+.record.is-playing .record-art { animation-play-state: running; }
+
+/* centre play / pause control sitting over the label */
+.record-btn { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: rgba(20,20,22,.6); color: #fff; backdrop-filter: blur(2px); transition: background .2s ease, transform .2s ease; pointer-events: none; }
+.record-btn svg { width: 18px; height: 18px; }
+.record:hover .record-btn { background: rgba(20,20,22,.8); }
+.record:active .record-btn { transform: translate(-50%, -50%) scale(.94); }
+
+/* the tone-arm swings onto the record while it plays */
+.record .arm { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.record.is-playing .arm { transform: rotate(-16deg); }
+
+.now-track { margin: 0; text-align: center; display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+.now-track b { font-weight: 500; font-size: 14px; color: var(--ink); }
+.now-track span { font-size: 13px; color: var(--muted); }
+
+.fav-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fav-chip { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; overflow: hidden; opacity: .5; transition: opacity .2s ease, box-shadow .2s ease, transform .2s ease; }
+.fav-chip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fav-chip:hover { opacity: .85; }
+.fav-chip.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
+.fav-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .record-art { animation: none; } .record .arm { transition: none; } }

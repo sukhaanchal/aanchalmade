@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219zi">
+  <link rel="stylesheet" href="styles.css?v=20261220a">
 </head>
 <body class="is-page">
 
@@ -44,8 +44,7 @@
     <section class="bento">
       <div class="tile fav-now">
         <h2 class="tile-label">My monthly favorites</h2>
-        <div class="record" aria-hidden="true"><img src="assets/about/fav-record.jpg" alt=""><span class="arm"></span></div>
-        <p class="today" id="today">Today</p>
+        <div class="turntable" data-music></div>
       </div>
       <div class="tile fav-slides" aria-label="Favourite places and moments this month">
         <img src="assets/about/fav-1.webp" alt="Waves rolling onto the beach at sunset" class="on">
@@ -134,9 +133,6 @@
 </footer>
 
 <script>
-  // Today's date on the favourites card, e.g. "Saturday • Dec 19, 2026"
-  (() => { const d = new Date(), el = document.getElementById('today');
-    el.textContent = d.toLocaleDateString('en-US', { weekday: 'long' }) + ' • ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); })();
   // Favourites slideshow: changes every 3.5s, dots to jump
   (() => { const box = document.querySelector('.fav-slides'), imgs = [...box.querySelectorAll('img')], dots = [...box.querySelectorAll('.slide-dots button')];
     let i = 0, t; const show = (n) => { i = (n + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
@@ -147,6 +143,7 @@
     const msg = e.target.msg.value.trim();
     location.href = 'mailto:hello@aanchalmade.com?subject=' + encodeURIComponent('Hi Aanchal') + (msg ? '&body=' + encodeURIComponent(msg) : ''); });
 </script>
+<script src="music.js?v=1"></script>
 <script src="motion.js"></script>
 </body>
 </html>
