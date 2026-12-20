@@ -8,17 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261219h">
+  <link rel="stylesheet" href="../styles.css?v=20261219zi">
 </head>
-<body>
+<body class="is-page">
 
 <header class="top">
-  <div class="wrap">
-    <a href="../index.html">Aanchal</a>
+  <div class="wrap wide">
+    <a class="brand" href="../">Aanchal</a>
     <nav>
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#experience">About</a>
-      <a href="#contact">Contact</a>
+      <a href="../writing/" aria-current="page">Writing</a>
+      <a href="../about.html">About</a>
     </nav>
   </div>
 </header>
@@ -36,7 +35,7 @@
 
     <article class="article">
       <header id="header" class="article-head">
-        <a class="back" href="../index.html#work">← Back to work</a>
+        <a class="back" href="./">← All writing</a>
         <h1>How fertigation works and how we designed it for farmers?</h1>
         <time datetime="2025-01-11">Jan 11, 2025</time>
       </header>
@@ -105,7 +104,7 @@
         </ul>
       </section>
 
-      <a class="back back-end" href="../index.html#work">← Back to all work</a>
+      <a class="back back-end" href="./">← All writing</a>
     </article>
   </div>
 </main>
@@ -130,7 +129,6 @@
       <div>
         <h4>Based in</h4>
         <p>Mumbai, India</p>
-        <p>open to freelance projects</p>
       </div>
     </div>
   </div>
@@ -147,5 +145,6 @@
   links.forEach((a) => io.observe(document.querySelector(a.getAttribute('href'))));
 })();
 </script>
+<script src="../motion.js"></script>
 </body>
 </html>

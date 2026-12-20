@@ -9,131 +9,89 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219h">
-  <script>if (['localhost', '127.0.0.1'].includes(location.hostname)) document.documentElement.classList.add('show-drafts');</script>
+  <link rel="stylesheet" href="styles.css?v=20261219zi">
 </head>
-<body>
+<body class="is-home">
 
 <header class="top">
-  <div class="wrap">
-    <a href="#">Aanchal</a>
+  <div class="wrap wide">
+    <a class="brand" href="#">Aanchal</a>
     <nav>
-      <a href="#work">Work</a>
-      <a href="#experience">About</a>
-      <a href="#contact">Contact</a>
+      <a href="writing/">Writing</a>
+      <a href="about.html">About</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="home">
 
-    <section class="hero">
-      <h1>Product designer currently building B2B apps from <em>zero to one</em></h1>
-      <p class="story">i <s class="crossed">design<svg class="x-mark" viewBox="0 0 50.944 19.526" width="51" height="20" preserveAspectRatio="none" fill="none" stroke="#ff63c1" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M 0 12 L 7.652 12 C 14.967 12 29.425 12 37.209 12.084 C 45.666 12.336 47.368 12.677 49.232 12.932 C 50.088 13.019 50.76 13.019 50.944 13.019"/><path d="M 4.521 19.526 C 4.394 19.526 4.645 19.526 10.715 16.842 C 16.521 14.273 27.65 8.787 34.8 5.579 C 41.95 2.37 44.73 1.486 46.256 1.03 C 47.783 0.574 47.972 0.574 48.165 0.543 C 48.357 0.511 48.547 0.448 48.933 0"/></svg></s> tell stories. stories through design. stories that look like apps. stories that sound like workflows. stories that make sense without subtitles. sometimes the stories are long. <span class="aside">[ask my friends :p]</span> but the design is short and clear.</p>
-    </section>
+    <!-- LEFT: intro (sticks in place on desktop while the work scrolls) -->
+    <aside class="intro" id="contact">
+      <div class="intro-top">
+        <h1>Product designer currently building B2B apps from <em>zero to one</em></h1>
+        <p class="story">i <s class="crossed">design<svg class="x-mark" viewBox="0 0 50.944 19.526" width="51" height="20" preserveAspectRatio="none" fill="none" stroke="#ff63c1" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M 0 12 L 7.652 12 C 14.967 12 29.425 12 37.209 12.084 C 45.666 12.336 47.368 12.677 49.232 12.932 C 50.088 13.019 50.76 13.019 50.944 13.019"/><path d="M 4.521 19.526 C 4.394 19.526 4.645 19.526 10.715 16.842 C 16.521 14.273 27.65 8.787 34.8 5.579 C 41.95 2.37 44.73 1.486 46.256 1.03 C 47.783 0.574 47.972 0.574 48.165 0.543 C 48.357 0.511 48.547 0.448 48.933 0"/></svg></s> tell stories. stories through design. stories that look like apps. stories that sound like workflows. stories that make sense without subtitles. sometimes the stories are long. <span class="aside">[ask my friends :p]</span> but the design is short and clear.</p>
+        <ul class="links">
+          <li><a href="mailto:hello@aanchalmade.com">hello@aanchalmade.com</a></li>
+          <li><a href="https://www.linkedin.com/in/aanchal-sukhramani-23661b189/">LinkedIn</a></li>
+          <li><a href="https://substack.com/@aanchalsukhramani">Substack</a></li>
+          <li><a href="https://pin.it/cRUsuxX4V">Pinterest</a></li>
+        </ul>
+      </div>
+      <dl class="facts">
+        <div><dt>Local time</dt><dd><time id="local-time">IST (GMT+5:30)</time></dd></div>
+        <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
+      </dl>
+    </aside>
 
+    <!-- RIGHT: work -->
     <!-- WORK: to use a real image, put it in /assets and replace the <span class="ph"> with
          <img src="assets/your-image.png" alt="..."> and add class "has-img" to the .pic div -->
     <section class="work" id="work">
-      <!-- Two staggered columns on tablet/desktop, one column on phones (cards keep their --n order).
-           Left column = cards 1, 3, 5. Right column = cards 2, 4, 6.
-           Cards marked is-draft are placeholders: they only show on localhost, never on the live site. -->
+      <!-- One card below the other, in --n order (1 = top). -->
       <div class="work-col">
-        <a class="card is-wide is-draft" href="#work" style="--n:1" aria-hidden="true" tabindex="-1">
+        <a class="card is-wide" href="prompt-defender/" style="--n:1">
           <div class="pic" style="background: #e7f4ea"><span class="ph">Prompt Defender</span></div>
-          <div class="meta"><h3>Prompt Defender</h3><span class="tags">Images and details coming soon</span></div>
+          <div class="meta"><h3>Prompt Defender</h3><span class="tags">AI Security, Product Design</span></div>
         </a>
-        <a class="card is-short is-draft" href="#work" style="--n:3" aria-hidden="true" tabindex="-1">
+        <a class="card is-short" href="mareechi/" style="--n:3">
           <div class="pic" style="background: #fdeee4"><span class="ph">Mareechi / a Vedic astrology app</span></div>
-          <div class="meta"><h3>Mareechi / a Vedic astrology app</h3><span class="tags">Images and details coming soon</span></div>
+          <div class="meta"><h3>Mareechi / a Vedic astrology app</h3><span class="tags">Mobile App, Product Design</span></div>
         </a>
-        <a class="card is-wide" href="#contact" style="--n:5">
+        <a class="card is-wide" href="compra-memberships/" style="--n:5">
           <div class="pic has-img" style="background: var(--sky)"><img src="assets/compra-memberships.jpg" alt="Illustration of two dalmatians touching noses"></div>
           <div class="meta"><h3>Compra Memberships / a memberships app concept</h3><span class="tags">Flows, Prototyping</span></div>
         </a>
       </div>
       <div class="work-col">
-        <a class="card is-tall is-draft" href="#work" style="--n:2" aria-hidden="true" tabindex="-1">
+        <a class="card is-tall" href="purecipher/" style="--n:2">
           <div class="pic" style="background: #efe7ff"><span class="ph">PureCipher / website branding &amp; revamp</span></div>
-          <div class="meta"><h3>PureCipher / website branding &amp; revamp</h3><span class="tags">Images and details coming soon</span></div>
+          <div class="meta"><h3>PureCipher / website branding &amp; revamp</h3><span class="tags">Branding, Web Design</span></div>
         </a>
-        <a class="card is-wide" href="#contact" style="--n:4">
+        <a class="card is-wide" href="compra-surveys/" style="--n:4">
           <div class="pic has-img fit" style="background: var(--pink)"><img src="assets/compra-surveys.png" alt="Compra Surveys survey builder screen"></div>
           <div class="meta"><h3>Compra Surveys / a 0–1 Shopify survey insights app</h3><span class="tags">0–1, Shopify, Research</span></div>
         </a>
-        <a class="card is-tall" href="writing/how-fertigation-works-and-how-we-designed-it-for-farmers.html" style="--n:6">
+        <a class="card is-tall" href="phyfarm/" style="--n:6">
           <div class="pic has-img" style="background: var(--peach)"><img src="assets/phyfarm.jpg" alt="Green farm fields below mountains, with doodled sheep"></div>
           <div class="meta"><h3>PhyFarm / v1 of a fertigation system</h3><span class="tags">Field research, UX</span></div>
         </a>
       </div>
-      <script>
-        // Deal the visible cards into the two columns in order: 1 left, 2 right, 3 left...
-        // (placeholder cards are hidden on the live site, so this keeps the real ones in order there too)
-        (() => {
-          const cols = document.querySelectorAll('#work .work-col');
-          const cards = [...document.querySelectorAll('#work .card')]
-            .filter((c) => getComputedStyle(c).display !== 'none')
-            .sort((a, b) => a.style.getPropertyValue('--n') - b.style.getPropertyValue('--n'));
-          cards.forEach((c, k) => cols[k % 2].appendChild(c));
-        })();
-      </script>
-    </section>
-
-    <section class="block" id="skills">
-      <h2>Skills / Stack</h2>
-      <ul class="skills">
-        <li><img class="ic" src="assets/icon-notion.png" alt=""><div><b>Notion</b><span>Specs &amp; Product Docs</span></div></li>
-        <li><img class="ic" src="assets/icon-figma.png" alt=""><div><b>Figma</b><span>Design &amp; Systems</span></div></li>
-        <li><img class="ic" src="assets/icon-antigravity.jpg" alt=""><div><b>Antigravity</b><span>AI UX prototyping</span></div></li>
-        <li><img class="ic" src="assets/icon-claude.png" alt=""><div><b>Claude Code</b><span>Learning to ship with AI</span></div></li>
-        <li><img class="ic" src="assets/icon-jitter.jpg" alt=""><div><b>Jitter</b><span>Tiny motion animations</span></div></li>
-        <li><span class="ic" style="--c:#e34f26">&lt;/&gt;</span><div><b>HTML &amp; CSS</b><span>Web design &amp; development</span></div></li>
-      </ul>
-    </section>
-
-    <section class="block" id="experience">
-      <h2>Experience</h2>
-      <p class="sub">A quick overview of my work so far:</p>
-      <ol class="jobs" reversed>
-        <li><time>2026 — now</time><div><p class="role">Freelance Product Designer at aanchalmade</p><p class="desc">Taking on product design projects for startups and brands.</p></div></li>
-        <li><time>2025 — 2026</time><div><p class="role">Product Designer at <img class="logo" src="assets/logos/compra.svg" alt="" width="20" height="20">Compra Surveys</p><p class="desc">Led 0–1 product design for a Shopify survey insights app, owning branding, UX, UI, research, documentation, and feature iteration end-to-end</p></div></li>
-        <li><time>2024 — 2025</time><div><p class="role">Product Designer at <img class="logo" src="assets/logos/compra.svg" alt="" width="20" height="20">Compra Memberships</p><p class="desc">Early-stage UX and product exploration for a Shopify memberships app concept, including flows, wireframes, and prototyping.</p></div></li>
-        <li><time>2023 — 2024</time><div><p class="role">UX Intern at <img class="logo" src="assets/logos/phyfarm.svg" alt="" width="20" height="20">PhyFarm</p><p class="desc">Designed v1 of a fertigation system through field research and UX design.</p></div></li>
-        <li><time>2021 — 2022</time><div><p class="role">Sales Advisor at <img class="logo" src="assets/logos/ditto.svg" alt="" width="20" height="20">Ditto x Finshots</p><p class="desc">Consulted users on insurance decisions through research-driven analysis and product comparisons.</p></div></li>
-      </ol>
     </section>
 
   </div>
 </main>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="talk">
-      <h2>got a story <em>worth designing?</em><br>let's talk.</h2>
-      <!-- Put the childhood photo in /assets as office.jpg and swap the div below for:
-           <div class="snap"><img src="assets/office.jpg" alt="Aanchal aged ten on the phone in her dad's office"><small>^ 10 year old me taking<br>over my dad's office</small></div> -->
-      <div class="snap"><img src="assets/office.png" alt="Aanchal aged ten on the phone in her dad's office"><small>^ 10 year old me taking<br>over my dad's office</small></div>
-    </div>
-    <div class="cols">
-      <div>
-        <h4>Get in touch</h4>
-        <a href="mailto:hello@aanchalmade.com">hello@aanchalmade.com</a>
-        <a href="https://www.linkedin.com/in/aanchal-sukhramani-23661b189/">linkedin</a>
-      </div>
-      <div>
-        <h4>Me random</h4>
-        <a href="https://substack.com/@aanchalsukhramani">substack</a>
-        <a href="https://pin.it/cRUsuxX4V">pinterest</a>
-      </div>
-      <div>
-        <h4>Based in</h4>
-        <p>Mumbai, India</p>
-        <p>open to freelance projects</p>
-      </div>
-    </div>
-  </div>
-</footer>
+
+<script>
+  // Live Mumbai time in the intro column
+  (() => {
+    const el = document.getElementById('local-time');
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+    const tick = () => { el.textContent = fmt.format(new Date()) + ' IST'; };
+    tick(); setInterval(tick, 15000);
+  })();
+</script>
 
 <!-- Design story video: small looping bubble bottom-right, opens a full-screen player -->
 <button class="story-bubble" type="button" aria-label="Watch design story" aria-haspopup="dialog">
@@ -144,135 +102,8 @@
   </span>
 </button>
 
-<dialog class="story-viewer" aria-label="Design stories">
-  <!-- Reels: add a video to a slide by putting <video src="assets/your-video.mp4" loop playsinline preload="none"></video> inside its .story-frame -->
-  <div class="reel-scroller">
-    <section class="reel" aria-label="Compra Surveys">
-      <div class="story-frame">
-        <video src="assets/design-story.mp4" loop playsinline preload="none"></video>
-        <div class="story-caption"><b>Compra Surveys</b><span>Designing feedback that people finish</span></div>
-      </div>
-      <a class="story-cta" href="writing/how-fertigation-works-and-how-we-designed-it-for-farmers.html">See Full Project
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-    </section>
-    <section class="reel" aria-label="Membership">
-      <div class="story-frame">
-        
-        <div class="story-caption"><b>Membership</b><span>A calmer way to belong</span></div>
-      </div>
-      <a class="story-cta" href="writing/how-fertigation-works-and-how-we-designed-it-for-farmers.html">See Full Project
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-    </section>
-    <section class="reel" aria-label="Portfolio Redesign">
-      <div class="story-frame">
-        
-        <div class="story-caption"><b>Portfolio Redesign</b><span>Editorial, quiet, intentional</span></div>
-      </div>
-      
-    </section>
-  </div>
-  <div class="reel-dots" aria-hidden="true"></div>
-  <div class="story-controls">
-    <button type="button" class="story-btn" data-act="mute" aria-label="Unmute">
-      <svg class="ic-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <svg class="ic-sound" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <button type="button" class="story-btn" data-act="close" aria-label="Close">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <div class="reel-nav">
-    <button type="button" class="story-btn" data-act="prev" aria-label="Previous reel">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="story-btn" data-act="next" aria-label="Next reel">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
-</dialog>
+<script src="story.js?v=zj"></script>
 
-<script>
-(() => {
-  const bubble = document.querySelector('.story-bubble');
-  const bubbleVid = bubble.querySelector('video');
-  const dlg = document.querySelector('.story-viewer');
-  const scroller = dlg.querySelector('.reel-scroller');
-  const reels = [...dlg.querySelectorAll('.reel')];
-  const dotsBox = dlg.querySelector('.reel-dots');
-  const muteBtn = dlg.querySelector('[data-act=mute]');
-  const prevBtn = dlg.querySelector('[data-act=prev]');
-  const nextBtn = dlg.querySelector('[data-act=next]');
-  const dots = reels.map(() => dotsBox.appendChild(document.createElement('span')));
-  let current = 0, muted = false;
-
-  const vidOf = (i) => reels[i] && reels[i].querySelector('video');
-  const setMuted = (m) => {
-    muted = m;
-    reels.forEach((_, i) => { const v = vidOf(i); if (v) v.muted = m; });
-    dlg.classList.toggle('is-muted', m);
-    muteBtn.setAttribute('aria-label', m ? 'Unmute' : 'Mute');
-  };
-  const activate = (i) => {
-    current = i;
-    dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    prevBtn.disabled = i === 0;
-    nextBtn.disabled = i === reels.length - 1;
-    if (document.activeElement === prevBtn && prevBtn.disabled) nextBtn.focus();
-    if (document.activeElement === nextBtn && nextBtn.disabled) prevBtn.focus();
-    reels.forEach((_, k) => {
-      const v = vidOf(k); if (!v) return;
-      if (k === i && dlg.open) { v.currentTime = 0; v.play().catch(() => { setMuted(true); v.play(); }); }
-      else v.pause();
-    });
-  };
-  const goTo = (i) => {
-    i = Math.max(0, Math.min(reels.length - 1, i));
-    reels[i].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  };
-
-  // Whichever reel is mostly on screen becomes the active one
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { const i = reels.indexOf(e.target); if (i !== current) activate(i); } });
-  }, { root: scroller, threshold: 0.6 });
-  reels.forEach((r) => io.observe(r));
-
-  bubble.addEventListener('click', () => {
-    dlg.showModal();
-    scroller.scrollTop = 0;
-    setMuted(false);                // opened by a click, so sound is allowed
-    activate(0);
-    bubbleVid.pause();
-  });
-  dlg.addEventListener('close', () => {
-    reels.forEach((_, k) => { const v = vidOf(k); if (v) v.pause(); });
-    bubbleVid.play().catch(() => {});
-    bubble.focus();
-  });
-  muteBtn.addEventListener('click', () => setMuted(!muted));
-  prevBtn.addEventListener('click', () => goTo(current - 1));
-  nextBtn.addEventListener('click', () => goTo(current + 1));
-  dlg.querySelector('[data-act=close]').addEventListener('click', () => dlg.close());
-  dlg.querySelectorAll('.story-cta').forEach((a) => a.addEventListener('click', () => dlg.close()));
-  // Mouse wheel / trackpad: one flick = one reel (touch swipes use native snapping)
-  let wheelLock = false;
-  scroller.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    if (wheelLock || Math.abs(e.deltaY) < 4) return;
-    wheelLock = true;
-    goTo(current + (e.deltaY > 0 ? 1 : -1));
-    setTimeout(() => { wheelLock = false; }, 650);
-  }, { passive: false });
-  document.addEventListener('keydown', (e) => {
-    if (!dlg.open) return;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
-    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
-  });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === scroller || e.target.classList.contains('reel')) dlg.close(); });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) bubbleVid.removeAttribute('autoplay');
-})();
-</script>
-
+<script src="motion.js"></script>
 </body>
 </html>

@@ -154,7 +154,8 @@ footer { color: var(--rust); padding-block: 72px 56px; }
 .story-btn:disabled:hover { background: rgba(255,255,255,.14); }
 .story-frame { position: relative; flex: none; height: min(84vh, 94vw * 16 / 9); aspect-ratio: 9 / 16; max-width: 94vw; border-radius: 20px; overflow: hidden; background: #0a0a0a; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 .story-frame video { width: 100%; height: 100%; object-fit: cover; }
-.story-frame:not(:has(video)) { background: linear-gradient(#232327, #0a0a0a); }
+.story-frame > img { width: 100%; height: 100%; object-fit: cover; }
+.story-frame:not(:has(video, img)) { background: linear-gradient(#232327, #0a0a0a); }
 .story-caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 4px; padding: 56px 20px 22px; background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none; }
 .story-caption b { font: 600 20px/1.2 var(--sans); letter-spacing: -.02em; }
 .story-caption span { font: 400 14px/1.3 var(--sans); opacity: .82; }
@@ -216,3 +217,311 @@ footer { position: relative; z-index: 0; }
 @media (min-width: 641px) and (min-height: 640px) {
   footer { position: sticky; bottom: 0; }
 }
+
+/* ============================================================
+   HOME PAGE LAYOUT (like ericsin.com): intro on the left, work on the right.
+   Only applies to the home page (body.is-home); case-study pages keep their own look.
+   ============================================================ */
+body.is-home { background: var(--paper); }
+.wrap.wide { width: auto; margin: 0; padding-inline: 20px; }
+.top .wrap.wide { padding-block: 18px; }
+.top .brand { display: inline-flex; align-items: center; gap: 8px; }
+.top .brand .sq { width: 9px; height: 9px; background: var(--ink); }
+body.is-home main { border-radius: 0; padding-bottom: 0; }
+
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 16px 20px 64px; }
+.intro { align-self: start; }
+.intro h1 { font: 400 clamp(26px, 6vw, 30px)/1.18 var(--serif); color: var(--ink); margin: 0; max-width: 15em; }
+.intro h1 em { font-weight: 300; }
+.intro .story { margin: 20px 0 0; max-width: 34em; font-size: 15px; line-height: 24px; color: var(--body); }
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 20px 0 0; padding: 0; font-size: 14px; }
+.links a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(48,48,48,.3); transition: text-decoration-color .2s ease; }
+.links a:hover, .links a:focus-visible { text-decoration-color: currentColor; }
+.facts { margin: 32px 0 0; max-width: 34em; }
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.facts div:last-child { border-bottom: 1px solid var(--line); }
+.facts dt { font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-size: 13px; line-height: 16px; color: var(--ink); text-align: right; }
+.fine { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+
+.home .work { padding-block: 0; }
+.home .card h3 { font: 500 15px/1.35 var(--sans); letter-spacing: -.005em; }
+.home .card .tags { font-size: 14px; }
+.home .card .meta { margin-top: 12px; }
+@media (min-width: 700px) {
+  .home .work { gap: 16px; }
+  .home .work-col { gap: 32px; }
+}
+
+/* Desktop: intro stays put on the left while the cards scroll */
+@media (min-width: 1000px) {
+  .home { grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; padding-top: 12px; }
+  .intro { position: sticky; top: 62px; height: calc(100vh - 62px); display: flex; flex-direction: column; padding-bottom: 20px; overflow-y: auto; scrollbar-width: none; }
+  .intro-top { flex: 1; }
+}
+@media (min-width: 1400px) { .home { grid-template-columns: 340px minmax(0, 1fr); gap: 0 72px; } }
+
+/* Work list: one big card below the other (layout like the Luno template), caption centred underneath */
+.home .work, .home .work-col { display: flex; flex-direction: column; align-items: stretch; gap: 48px; }
+.home .work-col { display: contents; }
+.home .card .pic, .home .card.is-wide .pic, .home .card.is-short .pic, .home .card.is-tall .pic { aspect-ratio: 16 / 10; }
+.home .card .pic.has-img.fit { padding: 5% 8%; }
+.home .card .meta { margin-top: 14px; text-align: center; }
+.home .card h3 { display: inline; }
+.home .card .tags { display: inline; }
+.home .card .tags::before { content: "·"; margin: 0 8px; color: var(--muted); }
+@media (min-width: 1000px) {
+  .home { grid-template-columns: 340px minmax(0, 1fr); gap: 0 72px; }
+  .home .work { gap: 64px; }
+}
+@media (min-width: 1400px) { .home { grid-template-columns: 400px minmax(0, 1fr); gap: 0 96px; } }
+
+/* Card captions: matched to the Luno template (Helvetica Neue 14px, black title, grey tags), no underline on hover */
+.home .card .meta { margin-top: 16px; font: 400 14px/22.4px "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.home .card h3, .home .card .tags { font: inherit; letter-spacing: normal; }
+.home .card h3 { color: #000; margin: 0; }
+.home .card .tags { color: #666; }
+.home .card .tags::before { color: #666; margin: 0 6px; }
+.home .card:hover h3, .home .card:focus-visible h3 { text-decoration: none; }
+
+/* Nav: current page */
+.top nav a[aria-current="page"] { color: var(--ink); }
+
+/* About + Writing pages */
+.page-head { padding-block: clamp(40px, 7vw, 72px) 8px; }
+.page-head h1 { font: 400 clamp(36px, 5.6vw, 52px)/1.115 var(--serif); color: var(--ink); margin: 0; }
+.page-head .lede { margin: 16px 0 0; max-width: 34em; font-size: 18px; line-height: 30px; color: var(--body); }
+.is-page section.block:first-of-type { padding-top: 48px; }
+.posts { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 48px; }
+.post { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 28px; align-items: center; text-decoration: none; }
+.post-pic { aspect-ratio: 16 / 10; overflow: hidden; background: #1c1c1e; }
+.post-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.post:hover .post-pic img { transform: scale(1.02); }
+.post h2 { font: 500 20px/1.35 var(--sans); letter-spacing: -.01em; color: var(--ink); margin: 0 0 8px; }
+.post p { margin: 0 0 10px; color: var(--body); font-size: 16px; line-height: 1.6; }
+.post time { font: 400 12px/16px "Geist Mono", var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) { .post { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.is-page main { min-height: calc(100vh - 50px); }
+
+/* ============================================================
+   PROJECT PAGES (work/*.html): summary on the left, product images on the right (layout like Luno)
+   ============================================================ */
+.project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 16px 20px 64px; }
+.project-info { align-self: start; }
+.round-back { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); transition: background .2s ease; }
+.round-back:hover { background: #f4f4f4; }
+.project-info h1 { font: 400 clamp(30px, 5vw, 38px)/1.15 var(--serif); color: var(--ink); margin: 24px 0 4px; }
+.project-sub { margin: 0; font-size: 15px; color: var(--muted); }
+.project-summary { margin-top: 20px; font-size: 15px; line-height: 24px; color: var(--body); }
+.project-summary p { margin: 0 0 12px; }
+.pill { display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 99px; background: #f2f2f2; color: var(--ink); font: 500 14px/1 var(--sans); text-decoration: none; transition: background .2s ease; }
+.pill:hover { background: #e8e8e8; }
+.project-info .facts { margin-top: 28px; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.gallery figure { margin: 0; background: #f5f5f3; overflow: hidden; }
+.gallery .full { grid-column: 1 / -1; }
+.gallery .full img { width: 100%; height: auto; }
+.gallery .full.fit { padding: 6% 8%; }
+.gallery .full.fit img { box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+.gallery .half { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 6%; }
+.gallery .half img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Tablet + desktop: side by side, summary stays put while images scroll */
+@media (min-width: 700px) {
+  .project { grid-template-columns: minmax(240px, 34%) minmax(0, 1fr); gap: 0 32px; }
+  .project-info { position: sticky; top: 62px; max-height: calc(100vh - 62px); overflow-y: auto; scrollbar-width: none; padding-bottom: 20px; }
+}
+@media (min-width: 1000px) { .project { grid-template-columns: 360px minmax(0, 1fr); gap: 0 56px; } }
+@media (min-width: 1400px) { .project { grid-template-columns: 420px minmax(0, 1fr); gap: 0 80px; } }
+/* Phones: one column, half images stack */
+@media (max-width: 699px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+
+/* Buttons: shapes from the Luno template, in our Inter font */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 100px; font: 400 14px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .2s ease, opacity .2s ease; }
+.btn-light { background: #f2f2f2; color: #000; }
+.btn-light:hover { background: #e8e8e8; }
+.btn-dark { background: #000; color: #fff; }
+.btn-dark:hover { background: #2a2a2a; }
+.btn.is-soon { cursor: default; opacity: .45; }
+.btn.is-soon:hover { background: #000; }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.round-back { width: 32px; height: 32px; background: #fff; box-shadow: 0 0 0 1px #e8e8e8; border: 0; }
+.gallery .placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; font: 300 italic clamp(24px, 3vw, 34px)/1.2 var(--serif); color: var(--ink); outline: 1.5px dashed rgba(0,0,0,.18); outline-offset: -1.5px; }
+/* single-reel viewer (opened from a project page): no dots or up/down arrows */
+.story-viewer.is-single .reel-nav, .story-viewer.is-single .reel-dots { display: none; }
+
+/* Top bar: a little taller (was 18px top/bottom) */
+.top .wrap.wide { padding-block: 24px; }
+@media (min-width: 1000px) { .intro { top: 74px; height: calc(100vh - 74px); } }
+.is-page main { min-height: calc(100vh - 62px); }
+/* Project pages have no top bar: the summary column sticks to the very top */
+.is-project .project { padding-top: 32px; }
+@media (min-width: 700px) { .is-project .project-info { top: 32px; max-height: calc(100vh - 32px); } }
+/* back button ring drawn inside the circle so the scrolling column never clips it */
+.round-back { box-shadow: none; border: 1px solid #e3e3e3; }
+/* Keep the pinned left column from sliding up at the very bottom:
+   the bottom space belongs to the right column, not the whole layout */
+@media (min-width: 1000px) { .home { padding-bottom: 0; } .home .work { padding-bottom: 64px; } }
+@media (min-width: 700px) { .project { padding-bottom: 0; } .project .gallery { padding-bottom: 64px; } }
+/* Back button: its own block (no text-line offset in any browser), a clearer ring,
+   and a 1px lift so the circle's edge lines up optically with the first image's top edge */
+.round-back { display: grid; place-items: center; width: 32px; height: 32px; border-color: #d9d9d9; margin-top: -1px; }
+.project-info h1 { margin-top: 25px; }
+/* Back button: no lift (it got clipped at the top). Its top edge sits exactly level with the first image's top edge */
+.round-back { margin-top: 0; }
+.project-info h1 { margin-top: 24px; }
+
+/* Placeholders for layout checks (grey shapes + [Placeholder] text).
+   .ph-only bits on real project pages only show on localhost, never on the live site. */
+.ph-only { display: none !important; }
+.show-drafts p.ph-only { display: block !important; }
+.show-drafts .gallery .ph-only { display: grid !important; }
+.gallery .ph-shape { place-items: center; padding: 0; background: #efefed; outline: 1.5px dashed rgba(0,0,0,.14); outline-offset: -1.5px; }
+.gallery .ph-shape span { font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.gallery .ph-shape:not(.ph-only) { display: grid; }
+
+/* ============ Motion (like Luno, subtle) ============ */
+/* Entrance: content starts a little lower and invisible, then glides up (motion.js adds .reveal / .in) */
+.reveal { opacity: 0; transform: translateY(32px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity .7s ease var(--d, 0ms), transform 1s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
+/* Exit: the page drifts up and fades just before the next one opens */
+main { transition: opacity .26s ease, transform .26s cubic-bezier(.4, 0, 1, 1); }
+.is-leaving main { opacity: 0; transform: translateY(-14px); }
+
+/* Back button: on hover (desktop) it stretches into a pill and "Back" slides in from the left */
+.round-back { display: flex; width: max-content; min-width: 32px; height: 32px; padding: 0 9px; gap: 0; align-items: center; justify-content: center; background: #fff;
+  transition: background-color .35s ease, gap .35s cubic-bezier(.16, 1, .3, 1); }
+.round-back svg { flex: none; }
+.back-label { display: inline-block; max-width: 0; overflow: hidden; opacity: 0; transform: translateX(-10px); white-space: nowrap; font: 400 12px/1 var(--sans); color: var(--ink);
+  transition: max-width .35s cubic-bezier(.16, 1, .3, 1), opacity .25s ease, transform .35s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) {
+  .round-back:hover, .round-back:focus-visible { background: #fafafa; gap: 6px; }
+  .round-back:hover .back-label, .round-back:focus-visible .back-label { max-width: 40px; opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { main, .round-back, .back-label { transition: none; } }
+.round-back { padding: 0 8px; }
+.round-back, .round-back:hover { text-decoration: none; }
+
+/* Motion, toned down: very subtle */
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main { animation: pageIn .45s cubic-bezier(.2, .7, .2, 1) both; }
+.reveal { opacity: 0; transform: translateY(10px); }
+.reveal.in { transition: opacity .5s ease var(--d, 0ms), transform .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+main { transition: opacity .14s ease, transform .14s ease; }
+.is-leaving main { opacity: 0; transform: translateY(-4px); animation: none; }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } }
+
+/* ===== Motion v3 (matches Luno): no fade-out, no blank screen ===== */
+main, .is-leaving main { animation: none; transition: none; opacity: 1; transform: none; }
+/* Keep the old page on screen until the new one has painted (Chrome, Edge, Safari 18+) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+/* Entrance: text rises a little and fades in; images only rise (they never disappear) */
+@keyframes riseText { from { opacity: 0; transform: translateY(20px); } }
+@keyframes riseImg { from { transform: translateY(24px); } }
+.intro-top > *, .intro .links, .intro .facts, .project-info > *, .page-head > *, .article-head > * {
+  animation: riseText .8s cubic-bezier(.16, 1, .3, 1) both; }
+.work .card, .gallery figure, .posts > li { animation: riseImg .9s cubic-bezier(.16, 1, .3, 1) both; }
+.project-info > :nth-child(2), .intro-top > :nth-child(2), .page-head > :nth-child(2) { animation-delay: 40ms; }
+.project-info > :nth-child(3), .intro .links { animation-delay: 80ms; }
+.project-info > :nth-child(4), .intro .facts { animation-delay: 120ms; }
+.project-info > :nth-child(n+5) { animation-delay: 160ms; }
+.work .card:nth-child(2), .gallery figure:nth-child(2) { animation-delay: 60ms; }
+.gallery figure:nth-child(3) { animation-delay: 120ms; }
+/* Scroll reveal for things further down (motion.js) */
+.reveal, .reveal.in { animation: none; }
+.reveal { opacity: 1; transform: translateY(24px); }
+.reveal.in { transform: none; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .intro-top > *, .intro .links, .intro .facts, .project-info > *, .page-head > *, .article-head > *, .work .card, .gallery figure, .posts > li { animation: none; }
+  .reveal { transform: none; }
+}
+
+/* Story reel placeholder (projects without a reel video yet) */
+.story-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: rgba(255,255,255,.75);
+  font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  background: radial-gradient(120% 80% at 50% 40%, rgba(255,255,255,.08), transparent 60%); }
+.story-frame > img + .story-ph { background: rgba(0,0,0,.45); }
+.story-ph-play { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: #fff; }
+.story-ph-play svg { margin-left: 3px; }
+
+/* Everything is live now: no draft-only or localhost-only states */
+.card.is-draft, .ph-only { display: revert; }
+
+/* ============ About page (Luno-style: one calm centred column) ============ */
+.about { width: min(640px, 100% - 40px); margin-inline: auto; padding-block: 56px 96px; display: flex; flex-direction: column; gap: 48px; }
+.about-head h1 { margin: 0; font: 400 clamp(30px, 4.4vw, 40px)/1.15 var(--serif); letter-spacing: -0.01em; color: var(--ink); }
+.about-head h1 em { font-style: italic; font-weight: 300; }
+.about-head .lede { margin: 16px 0 24px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 34em; }
+.about-head .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.about-text p { margin: 0 0 16px; color: var(--body); line-height: 1.7; }
+.about-text .c1 { color: #e9a93a; } .about-text .c2 { color: #d8452f; } .about-text .c3 { color: #2f5be0; } .about-text .c4 { color: #c64aa6; } .about-text .c5 { color: #ea8a2e; }
+.about-text .c1, .about-text .c2, .about-text .c3, .about-text .c4, .about-text .c5 { font-weight: 500; }
+
+/* Bento: favourites, chat, indie fam */
+.bento { display: grid; grid-template-columns: 1fr 1.7fr; gap: 12px; }
+.tile { position: relative; background: #fafafa; border: 1px solid #efefef; border-radius: 16px; overflow: hidden; }
+.tile-label { margin: 0; font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fav-now { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px 16px; text-align: center; }
+.record { position: relative; width: min(132px, 70%); aspect-ratio: 1; }
+.record img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 6px #1d1d1f, 0 6px 18px rgba(0,0,0,.18); animation: spin 9s linear infinite; }
+.record::after { content: ""; position: absolute; inset: 37%; border-radius: 50%; background: #1d1d1f; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+.record .arm { position: absolute; z-index: 1; top: -6px; right: -14px; width: 46px; height: 4px; background: #9a9a9a; border-radius: 4px; transform-origin: right center; transform: rotate(-38deg); }
+.record .arm::after { content: ""; position: absolute; right: -6px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: #8a8a8a; }
+.record .arm::before { content: ""; position: absolute; left: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #e5484d; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.today { margin: 0; font-size: 14px; color: var(--body); }
+.fav-slides { min-height: 240px; background: #1d1d1f; }
+.fav-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.fav-slides img.on { opacity: 1; }
+.slide-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 4px; }
+.slide-dots button { width: 14px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(255,255,255,.45); cursor: pointer; }
+.slide-dots button.on { background: #fff; }
+.chat { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 16px; padding: 16px; background: #fff; }
+.chat-msg { display: flex; align-items: flex-end; gap: 8px; }
+.chat-msg img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.chat-msg small { display: block; margin: 0 0 3px 12px; font-size: 11px; color: var(--muted); }
+.chat-msg p { margin: 0; padding: 8px 14px; background: #e9e9eb; color: #111; border-radius: 18px; font-size: 14px; line-height: 1.35; }
+.chat-input { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; background: #f2f2f4; border-radius: 22px; }
+.chat-input input { flex: 1; min-width: 0; border: 0; background: none; font: 400 15px/1.4 var(--sans); color: #111; outline: none; padding: 6px 0; }
+.chat-input button { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #0a84ff; color: #fff; cursor: pointer; }
+.chat-input input:placeholder-shown + button { background: #c7c7cc; }
+.indie { grid-column: 1 / -1; padding: 16px 16px 28px; background: #fff; }
+.polaroids { display: flex; justify-content: center; padding-top: 18px; }
+.polaroids figure { margin: 0 -6px; width: 25%; max-width: 150px; padding: 6px 6px 22px; background: #fff; border: 1px solid #e8e8e8; box-shadow: 0 6px 18px rgba(0,0,0,.10); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.polaroids figure img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.polaroids figure:nth-child(1) { transform: rotate(-4deg); }
+.polaroids figure:nth-child(2) { transform: rotate(3deg) translateY(-6px); z-index: 1; }
+.polaroids figure:nth-child(3) { transform: rotate(-2deg) translateY(4px); }
+.polaroids figure:nth-child(4) { transform: rotate(4deg) translateY(-4px); }
+@media (hover: hover) { .polaroids figure:hover { transform: rotate(0) translateY(-10px) scale(1.04); z-index: 2; } }
+
+/* Experience box (like Luno) */
+.xp h2 { margin: 0 0 12px; font: 400 14px/1.4 var(--sans); color: var(--muted); }
+.xp-list { list-style: none; margin: 0; padding: 8px 20px; background: #fafafa; border: 1px solid #efefef; border-radius: 16px; }
+.xp-list li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #efefef; }
+.xp-list li:last-child { border-bottom: 0; }
+.xp-list li > img, .xp-mono { flex: none; width: 24px; height: 24px; border-radius: 6px; }
+.xp-mono { display: grid; place-items: center; background: var(--ink); color: #fff; font: 500 13px/1 var(--serif); }
+.xp-list div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 8px; }
+.xp-list b { font-weight: 500; font-size: 15px; color: var(--ink); }
+.xp-list div span { font-size: 15px; color: var(--muted); }
+.xp-list time { flex: none; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .about { padding-top: 40px; gap: 40px; }
+  .bento { grid-template-columns: 1fr; }
+  .fav-slides { min-height: 0; aspect-ratio: 4 / 3; }
+  .polaroids figure { margin: 0 -8px; padding: 4px 4px 16px; }
+  .xp-list { padding: 4px 16px; }
+  .xp-list div { flex-direction: column; }
+  .xp-list b, .xp-list div span { font-size: 14px; }
+  .xp-list time { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .record img { animation: none; } .fav-slides img { transition: none; } }
+/* About motion: entrance like the rest of the site */
+.about > section { animation: riseText .8s cubic-bezier(.16, 1, .3, 1) both; }
+.about > section:nth-child(2) { animation-delay: 60ms; } .about > section:nth-child(3) { animation-delay: 120ms; }
+.about #experience h2 { margin: 0 0 12px; font: 400 14px/1.4 var(--sans); letter-spacing: 0; color: var(--muted); }
+.about .tile-label { font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .08em; }

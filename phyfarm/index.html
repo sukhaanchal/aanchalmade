@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhyFarm / Aanchal</title>
+  <meta name="description" content="PhyFarm: designing v1 of the PhyJet fertigation system for farmers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261219zi">
+</head>
+<body class="is-home is-project">
+
+<main>
+  <div class="project">
+
+    <!-- LEFT: summary + details (stays in place on tablet/desktop) -->
+    <aside class="project-info">
+      <a class="round-back" href="../" aria-label="Back to all work"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="back-label">Back</span></a>
+      <h1>PhyFarm</h1>
+      <p class="project-sub">v1 of a fertigation system</p>
+      <div class="project-summary">
+        <p>PhyJet is a fertigation machine that operates on the PhyFarm app, built for farmers who use PhyFarm's on-field hardware systems. The goal was to help farmers configure, schedule, review, and activate fertigation in a way that reflects how it actually works on the field without overwhelming them.</p>
+        <p>The challenge was to translate this physical, hardware-driven process into a digital experience that farmers could understand, trust, and use confidently.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-dark" type="button" data-story="phyfarm"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg> Watch the story</button>
+        <a class="btn btn-light" href="../writing/how-fertigation-works-and-how-we-designed-it-for-farmers.html">Read the case study</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Field research, UX</dd></div>
+        <div><dt>Year</dt><dd>2023 — 2024</dd></div>
+        <div><dt>Role</dt><dd>UX Intern</dd></div>
+      </dl>
+    </aside>
+
+    <!-- RIGHT: product images. Use class "full" for a wide image, "half" for two side by side. -->
+    <div class="gallery">
+      <figure class="full" style="background: #1c1c1e"><img src="../assets/fertigation/cover.png" alt="PhyJet fertigation app overview" loading="lazy"></figure>
+      <figure class="half"><img src="../assets/fertigation/phyjet-diagram.png" alt="Diagram of the PhyJet fertigation machine" loading="lazy"></figure>
+      <figure class="half"><img src="../assets/fertigation/device-configuration.png" alt="Device configuration screens" loading="lazy"></figure>
+      <figure class="half"><img src="../assets/fertigation/schedule-creation.png" alt="Fertigation schedule creation screens" loading="lazy"></figure>
+      <figure class="half"><img src="../assets/fertigation/review-activation.png" alt="Review and activation screen" loading="lazy"></figure>
+      <figure class="full"><img src="../assets/phyfarm.jpg" alt="Green farm fields below mountains, with doodled sheep" loading="lazy"></figure>
+    </div>
+
+  </div>
+</main>
+
+<!-- "Watch the story" opens this project's reel. Reel videos are set in story.js -->
+<script src="../story.js?v=zj"></script>
+<script src="../motion.js"></script>
+</body>
+</html>
