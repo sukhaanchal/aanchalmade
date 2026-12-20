@@ -1,9 +1,9 @@
 /*
   "My monthly favorites" — the little record player on the About page.
 
-  HOW IT WORKS: each song shows album art on a vinyl record. Click the record
-  to play a 30-second preview; the record spins while it plays. The small album
-  covers below switch between songs.
+  HOW IT WORKS: each song shows album art on a record. Click the record to play
+  a 30-second preview; the record spins while it plays. The arrows underneath
+  skip to the previous / next song, like Apple Music.
 
   TO CHANGE THE SONGS: tell Aanchal's helper the song name + artist. The album
   art and a short preview clip get saved into /assets/music automatically, then
@@ -25,6 +25,14 @@ const FAVS = [
 
   const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
   const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+  const prevIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14l-11-7z" fill="currentColor"/></svg>';
+  const nextIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z" fill="currentColor"/></svg>';
+
+  const controls = FAVS.length > 1 ? `
+    <div class="fav-ctrls">
+      <button class="fav-nav" id="recPrev" aria-label="Previous song">${prevIcon}</button>
+      <button class="fav-nav" id="recNext" aria-label="Next song">${nextIcon}</button>
+    </div>` : '';
 
   mount.innerHTML = `
     <button class="record is-paused" id="recBtn" aria-label="Play">
@@ -33,16 +41,13 @@ const FAVS = [
       <span class="record-btn" aria-hidden="true">${playIcon}</span>
     </button>
     <p class="now-track"><b id="recTitle">${esc(FAVS[0].title)}</b><span id="recArtist">${esc(FAVS[0].artist)}</span></p>
-    <div class="fav-picker" role="group" aria-label="Choose a song">
-      ${FAVS.map((t, i) => `<button class="fav-chip${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-label="${esc(t.title)} by ${esc(t.artist)}"${i === 0 ? ' aria-pressed="true"' : ''}><img src="${esc(t.art)}" alt="" draggable="false"></button>`).join('')}
-    </div>`;
+    ${controls}`;
 
   const rec = mount.querySelector('#recBtn');
   const art = mount.querySelector('.record-art');
   const btn = mount.querySelector('.record-btn');
   const titleEl = mount.querySelector('#recTitle');
   const artistEl = mount.querySelector('#recArtist');
-  const chips = [...mount.querySelectorAll('.fav-chip')];
 
   const audio = new Audio();
   audio.preload = 'none';
@@ -56,13 +61,12 @@ const FAVS = [
   };
 
   const load = (i) => {
-    cur = i;
-    const t = FAVS[i];
+    cur = (i + FAVS.length) % FAVS.length;
+    const t = FAVS[cur];
     art.src = t.art;
     titleEl.textContent = t.title;
     artistEl.textContent = t.artist;
     audio.src = t.audio;
-    chips.forEach((c, k) => { c.classList.toggle('is-on', k === i); c.toggleAttribute('aria-pressed', k === i); });
   };
 
   const play = () => { audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); };
@@ -72,11 +76,10 @@ const FAVS = [
     else { audio.pause(); setPlaying(false); }
   });
 
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const i = +chip.dataset.i;
-    if (i === cur && !audio.paused) { audio.pause(); setPlaying(false); return; }
-    load(i); play();
-  }));
+  const prev = mount.querySelector('#recPrev');
+  const next = mount.querySelector('#recNext');
+  if (prev) prev.addEventListener('click', () => { load(cur - 1); play(); });
+  if (next) next.addEventListener('click', () => { load(cur + 1); play(); });
 
   audio.addEventListener('ended', () => setPlaying(false));
   audio.addEventListener('pause', () => setPlaying(false));
