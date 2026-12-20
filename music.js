@@ -23,8 +23,6 @@ const FAVS = [
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-  const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
   const prevIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14l-11-7z" fill="currentColor"/></svg>';
   const nextIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z" fill="currentColor"/></svg>';
 
@@ -38,14 +36,12 @@ const FAVS = [
     <button class="record is-paused" id="recBtn" aria-label="Play">
       <img class="record-art" src="${esc(FAVS[0].art)}" alt="" draggable="false">
       <span class="arm" aria-hidden="true"></span>
-      <span class="record-btn" aria-hidden="true">${playIcon}</span>
     </button>
     <p class="now-track"><b id="recTitle">${esc(FAVS[0].title)}</b><span id="recArtist">${esc(FAVS[0].artist)}</span></p>
     ${controls}`;
 
   const rec = mount.querySelector('#recBtn');
   const art = mount.querySelector('.record-art');
-  const btn = mount.querySelector('.record-btn');
   const titleEl = mount.querySelector('#recTitle');
   const artistEl = mount.querySelector('#recArtist');
 
@@ -56,7 +52,6 @@ const FAVS = [
   const setPlaying = (on) => {
     rec.classList.toggle('is-playing', on);
     rec.classList.toggle('is-paused', !on);
-    btn.innerHTML = on ? pauseIcon : playIcon;
     rec.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + FAVS[cur].title);
   };
 
