@@ -566,7 +566,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   --pdb:#1e3fcf; --pdbt:#e7ecfb; --pdink:#18201c; --pdmut:#7a867e;
   --pdln:#e7eae4; --pddang:#a4493a; --pddangbg:#f8e7e4; --pdpaper:#eaece6;
   position:relative; display:block !important; place-items:unset !important;
-  padding:0 !important; background:var(--pdpaper);
+  padding:0 !important; background:var(--pdpaper) !important;
   font-family:"Inter",system-ui,-apple-system,sans-serif;
 }
 .pd-thumb .pdt-surface{
