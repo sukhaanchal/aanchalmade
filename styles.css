@@ -602,19 +602,19 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 
 /* floating pill BELOW the selection, caret pointing up */
 .pd-thumb .pdt-selwrap{ display:inline-block; position:relative; vertical-align:baseline; }
-.pd-thumb .pdt-pill{ position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%) translateY(-5px) scale(.97); transform-origin:center bottom;
+.pd-thumb .pdt-pill{ position:absolute; left:0; bottom:calc(100% + 8px); transform:translateY(-5px) scale(.97); transform-origin:center bottom;
   background:#1c1c1f; border:1px solid rgba(255,255,255,.08); border-radius:10px; box-shadow:0 12px 28px rgba(0,0,0,.32);
   display:flex; align-items:center; padding:3px; opacity:0; pointer-events:none; white-space:nowrap; z-index:5;
   transition:opacity .2s ease, transform .22s cubic-bezier(.16,1,.3,1); }
-.pd-thumb .pdt-pill::after{ content:""; position:absolute; left:50%; bottom:-5px; transform:translateX(-50%); border:5px solid transparent; border-top-color:#1c1c1f; border-bottom:0; }
+.pd-thumb .pdt-pill::after{ content:""; position:absolute; left:var(--caret-x,50%); bottom:-5px; transform:translateX(-50%); border:5px solid transparent; border-top-color:#1c1c1f; border-bottom:0; }
 .pd-thumb .pdt-pbtn{ display:inline-flex; align-items:center; gap:5px; color:#f3f3f5; font-size:11px; font-weight:500; padding:5px 10px; border-radius:7px; transition:background .16s ease; }
 .pd-thumb .pdt-pbtn svg{ opacity:.9; }
 .pd-thumb .pdt-pdiv{ width:1px; align-self:stretch; margin:5px 1px; background:rgba(255,255,255,.18); }
 .pd-thumb[data-step="pill"] .pdt-pill,
-.pd-thumb[data-step="click"] .pdt-pill{ opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+.pd-thumb[data-step="click"] .pdt-pill{ opacity:1; transform:translateY(0) scale(1); }
 .pd-thumb[data-step="click"] .pdt-pbtn--on{ background:rgba(255,255,255,.2); }
 
-.pd-thumb .pdt-scanning{ position:absolute; left:50%; bottom:calc(100% + 9px); transform:translateX(-50%) translateY(-4px);
+.pd-thumb .pdt-scanning{ position:absolute; left:0; bottom:calc(100% + 8px); transform:translateY(-4px);
   display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--pdln); border-radius:10px;
   box-shadow:0 12px 26px rgba(18,30,22,.14); padding:8px 13px; font-size:11.5px; color:var(--pdmut); white-space:nowrap; z-index:5;
   opacity:0; pointer-events:none; transition:opacity .2s ease; }
@@ -629,18 +629,21 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-cursor{ position:absolute; left:58%; top:80%; z-index:7; pointer-events:none;
   transition:left .62s cubic-bezier(.45,0,.2,1), top .62s cubic-bezier(.45,0,.2,1), opacity .3s ease; }
 .pd-thumb .pdt-cursor svg{ position:absolute; left:0; top:0; display:none; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28)); }
-.pd-thumb .cur-arrow{ display:block; }
-.pd-thumb[data-step="select"] .cur-arrow{ display:none; }
-.pd-thumb[data-step="select"] .cur-ibeam{ display:block; }
+.pd-thumb .pdt-cursor .cur-hand{ display:block; }
+.pd-thumb[data-step="select"] .pdt-cursor .cur-hand{ display:none; }
+.pd-thumb[data-step="select"] .pdt-cursor .cur-ibeam{ display:block; }
 /* the I-beam travels slowly, in sync with the selection highlight */
 .pd-thumb[data-step="select"] .pdt-cursor{ transition:left 1.75s linear, top 1.75s linear, opacity .3s ease; }
-.pd-thumb[data-step="idle"] .pdt-cursor{ left:50%; top:78%; }
-.pd-thumb[data-step="point"] .pdt-cursor{ left:51%; top:41%; }
-.pd-thumb[data-step="select"] .pdt-cursor{ left:76%; top:40%; }
-.pd-thumb[data-step="pill"] .pdt-cursor{ left:49%; top:33%; }
-.pd-thumb[data-step="click"] .pdt-cursor{ left:49%; top:33%; }
-.pd-thumb[data-step="scanning"] .pdt-cursor{ left:49%; top:33%; opacity:0; }
-.pd-thumb[data-step="result"] .pdt-cursor{ left:49%; top:38%; opacity:0; }
+/* snap back to the first frame — no visible de-selection */
+.pd-thumb[data-step="idle"] .pdt-hl,
+.pd-thumb[data-step="idle"] .pdt-cursor{ transition:none; }
+.pd-thumb[data-step="idle"] .pdt-cursor{ left:50%; top:80%; }
+.pd-thumb[data-step="point"] .pdt-cursor{ left:var(--pt-x,51%); top:var(--pt-y,41%); }
+.pd-thumb[data-step="select"] .pdt-cursor{ left:var(--se-x,76%); top:var(--se-y,40%); }
+.pd-thumb[data-step="pill"] .pdt-cursor{ left:var(--pl-x,49%); top:var(--pl-y,33%); }
+.pd-thumb[data-step="click"] .pdt-cursor{ left:var(--pl-x,49%); top:var(--pl-y,33%); }
+.pd-thumb[data-step="scanning"] .pdt-cursor{ left:var(--pl-x,49%); top:var(--pl-y,33%); opacity:0; }
+.pd-thumb[data-step="result"] .pdt-cursor{ left:var(--pl-x,49%); top:var(--pl-y,33%); opacity:0; }
 
 .pd-thumb .pdt-done{ position:absolute; left:50%; bottom:20px; top:auto; transform:translateX(-50%) translateY(6px);
   display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
