@@ -620,7 +620,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-lights i:nth-child(3){ background:#28c840; }
 
 /* ---- Chrome window ---- */
-.pd-thumb .pdt-chromewin{ left:70px; top:52px; width:742px; height:470px; z-index:10;
+.pd-thumb .pdt-chromewin{ left:129px; top:52px; width:742px; height:470px; z-index:10;
   display:flex; flex-direction:column; }
 .pd-thumb .pdt-omni{ flex:1; min-width:0; background:var(--pdsurf); border:1px solid var(--pdln);
   border-radius:999px; padding:6px 13px; font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -713,7 +713,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb[data-step="copy"] .pdt-copy .l-copied{ display:inline-flex; align-items:center; gap:6px; }
 
 /* ---- Claude window (opens from the Dock with a genie zoom) ---- */
-.pd-thumb .pdt-claudewin{ left:150px; top:66px; width:664px; height:420px; z-index:15;
+.pd-thumb .pdt-claudewin{ left:168px; top:66px; width:664px; height:420px; z-index:15;
   transform-origin:var(--gox,50%) var(--goy,100%); opacity:0; transform:scale(.06) translateY(40px);
   transition:transform .52s cubic-bezier(.34,1.1,.5,1), opacity .4s ease; pointer-events:none; }
 .pd-thumb[data-step="genie"] .pdt-claudewin, .pd-thumb[data-step="paste"] .pdt-claudewin,
