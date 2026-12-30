@@ -20,12 +20,58 @@
   var hand = '<svg class="cur-hand" viewBox="0 0 24 26"><path d="M7 2.6c0-1.3 2-1.3 2 0V11l1.2-.1c.1-1.1 2-1 2 .1 0-1.1 2-1 2 .1 0-1 1.9-.9 2 .2l.1 1 .8-.1c.1-1 2-.8 2 .3v4.3c0 2.2-1.2 4-3.8 4.1l-2.6.1c-2 .1-3.1-.8-4-2.2L3.1 15c-.6-1 .9-2.1 1.7-1.2L7 15.9z" fill="#fff" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.1 12.5v3.3M12.2 12.6v3.2M14.3 12.8v3" stroke="#141414" stroke-width="1.1" stroke-linecap="round"/></svg>';
   var ibeam = '<svg class="cur-ibeam" viewBox="0 0 10 20"><path d="M2 2h6M2 18h6M5 2v16" stroke="#141414" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
   var substack = '<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#FF6719"/><rect x="6" y="6" width="12" height="1.9" fill="#fff"/><rect x="6" y="9.6" width="12" height="1.9" fill="#fff"/><path d="M6 13.2h12V19l-6-3.1L6 19v-5.8Z" fill="#fff"/></svg>';
-  var claudeMark = '<svg viewBox="0 0 24 24" fill="none"><g stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M12 3.5v6.2M12 14.3v6.2M3.5 12h6.2M14.3 12h6.2M6.1 6.1l4.3 4.3M13.6 13.6l4.3 4.3M17.9 6.1l-4.3 4.3M6.1 17.9l4.3-4.3"/></g></svg>';
-  var claudeInk = '<svg viewBox="0 0 24 24" fill="none"><g stroke="#d97757" stroke-width="2.1" stroke-linecap="round"><path d="M12 3.5v6.2M12 14.3v6.2M3.5 12h6.2M14.3 12h6.2M6.1 6.1l4.3 4.3M13.6 13.6l4.3 4.3M17.9 6.1l-4.3 4.3M6.1 17.9l4.3-4.3"/></g></svg>';
-  var gMsg = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 4C6.9 4 3 7.5 3 11.7c0 2.3 1.2 4.4 3.1 5.8-.1 1-.6 2.3-1.4 3.2 1.6-.2 3.3-.9 4.4-1.7.9.2 1.9.4 2.9.4 5.1 0 9-3.5 9-7.7S17.1 4 12 4Z"/></svg>';
-  var gMail = '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6" width="17" height="12" rx="2.4" fill="#fff"/><path d="M4.5 7.5 12 12.7l7.5-5.2" stroke="#1f7df0" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
-  var gFinder = '<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="10" r="1.1" fill="#fff"/><circle cx="15" cy="10" r="1.1" fill="#fff"/><path d="M9 14.5c1.2 1.2 4.8 1.2 6 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  var gFig = '<svg viewBox="0 0 24 24" fill="none"><circle cx="9.3" cy="6.6" r="2.3" fill="#ff7262"/><circle cx="14.7" cy="6.6" r="2.3" fill="#a259ff"/><circle cx="9.3" cy="12" r="2.3" fill="#1abcfe"/><circle cx="14.7" cy="12" r="2.3" fill="#0acf83"/><circle cx="9.3" cy="17.4" r="2.3" fill="#f24e1e"/></svg>';
+  // Claude sunburst mark (11 rounded spokes radiating from centre)
+  function burst(cx, cy, ri, ro, color, sw) {
+    var s = '', n = 11;
+    for (var a = 0; a < n; a++) {
+      var th = (a / n) * Math.PI * 2 - Math.PI / 2;
+      s += '<line x1="' + (cx + ri * Math.cos(th)).toFixed(1) + '" y1="' + (cy + ri * Math.sin(th)).toFixed(1) +
+           '" x2="' + (cx + ro * Math.cos(th)).toFixed(1) + '" y2="' + (cy + ro * Math.sin(th)).toFixed(1) + '"/>';
+    }
+    return '<g stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round">' + s + '</g>';
+  }
+  var claudeMark = '<svg viewBox="0 0 24 24" fill="none">' + burst(12, 12, 3.2, 10.5, '#fff', 2) + '</svg>';
+  var claudeInk = '<svg viewBox="0 0 24 24" fill="none">' + burst(12, 12, 3.2, 10.5, '#d97757', 2) + '</svg>';
+
+  // ---- realistic Dock icons (full-bleed macOS squircles) ----
+  var icFinder = '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#28a8ee"/>' +
+    '<path d="M25 0h12a11 11 0 0 1 11 11v26a11 11 0 0 1-11 11H25Z" fill="#1a86db"/>' +
+    '<rect x="15.3" y="15" width="2.7" height="8.6" rx="1.35" fill="#fff"/>' +
+    '<rect x="30" y="15" width="2.7" height="8.6" rx="1.35" fill="#fff"/>' +
+    '<path d="M15.8 30.5c3.8 4.6 12.6 4.6 16.4 0" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>';
+  var icMsg = '<svg viewBox="0 0 48 48"><defs><linearGradient id="pdmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bf675"/><stop offset="1" stop-color="#1ec24a"/></linearGradient></defs>' +
+    '<rect width="48" height="48" rx="11" fill="url(#pdmg)"/>' +
+    '<path d="M24 12.5c-7.3 0-13.2 5-13.2 11.1 0 3.5 2 6.6 5 8.6-.2 1.9-1.1 3.8-2.6 5.2 3-.3 5.5-1.4 7.3-2.8 1.1.2 2.3.4 3.5.4 7.3 0 13.2-5 13.2-11.1S31.3 12.5 24 12.5Z" fill="#fff"/></svg>';
+  var icMusic = '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#fff"/>' +
+    '<defs><linearGradient id="pdmu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fc5c74"/><stop offset="1" stop-color="#fa2338"/></linearGradient></defs>' +
+    '<path d="M31.4 12.6 19 15.3a1.8 1.8 0 0 0-1.4 1.8V30a4.2 4.2 0 1 0 2.6 3.9V22.1l9.6-2.1v6.2a4.2 4.2 0 1 0 2.6 3.9V14.4a1.8 1.8 0 0 0-2-1.8Z" fill="url(#pdmu)"/></svg>';
+  var icFig = '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#fff"/>' +
+    '<g transform="translate(16.2,11.5) scale(0.44)">' +
+    '<path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1abcfe"/>' +
+    '<path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0acf83"/>' +
+    '<path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#ff7262"/>' +
+    '<path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#f24e1e"/>' +
+    '<path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#a259ff"/>' +
+    '</g></svg>';
+  var icSlack = '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#fff"/>' +
+    '<g transform="translate(13,13)">' +
+    '<rect x="11" y="0" width="4.6" height="9" rx="2.3" fill="#36C5F0"/>' +
+    '<rect x="13" y="11" width="9" height="4.6" rx="2.3" fill="#2EB67D"/>' +
+    '<rect x="6.4" y="13" width="4.6" height="9" rx="2.3" fill="#ECB22E"/>' +
+    '<rect x="0" y="6.4" width="9" height="4.6" rx="2.3" fill="#E01E5A"/>' +
+    '</g></svg>';
+  var icTerm = '<svg viewBox="0 0 48 48"><defs><linearGradient id="pdtm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#1b1b1d"/></linearGradient></defs>' +
+    '<rect width="48" height="48" rx="11" fill="url(#pdtm)"/>' +
+    '<rect x="7.5" y="9.5" width="33" height="29" rx="4" fill="#0b0b0c"/>' +
+    '<path d="M12.5 16.5l6 4.8-6 4.8" stroke="#4fd36a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<rect x="21" y="25.6" width="10" height="2.4" rx="1.2" fill="#e8e8e8"/></svg>';
+  var icClaude = '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#d97757"/>' + burst(24, 24, 4, 13, '#fff', 3.3) + '</svg>';
+
+  // ---- menu-bar status icons ----
+  var mbBatt = '<svg viewBox="0 0 28 14" fill="none"><rect x="1" y="2.4" width="22" height="9.2" rx="2.6" stroke="#fff" stroke-width="1.4"/><rect x="3" y="4.4" width="15" height="5.2" rx="1.1" fill="#fff"/><path d="M25 5v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var mbWifi = '<svg viewBox="0 0 20 15" fill="#fff"><path d="M10 3C6 3 2.5 4.6 0 7.1l2 2C4 7.1 6.9 5.8 10 5.8s6 1.3 8 3.3l2-2C17.5 4.6 14 3 10 3Z"/><path d="M10 7.9c-2.3 0-4.4.9-6 2.5l2 2c1-1 2.4-1.6 4-1.6s3 .6 4 1.6l2-2c-1.6-1.6-3.7-2.5-6-2.5Z"/><circle cx="10" cy="13" r="1.5"/></svg>';
+  var mbSpot = '<svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 16 16" stroke-linecap="round"/></svg>';
+  var mbCtrl = '<svg viewBox="0 0 18 18" fill="none"><rect x="1.8" y="3.2" width="14.4" height="4.8" rx="2.4" stroke="#fff" stroke-width="1.4"/><rect x="1.8" y="10" width="14.4" height="4.8" rx="2.4" stroke="#fff" stroke-width="1.4"/><circle cx="5.5" cy="5.6" r="1.5" fill="#fff"/><circle cx="12.5" cy="12.4" r="1.5" fill="#fff"/></svg>';
 
   var LOGO = '/pd-logo.png';
 
@@ -43,8 +89,13 @@
     '<div class="pdt-screen"><div class="pdt-desk">' +
       '<div class="pdt-menubar"><span class="apple">' + apple + '</span>' +
         '<b class="mb-app"><span class="mb-chrome">Chrome</span><span class="mb-claude">Claude</span></b>' +
-        '<span>File</span><span>Edit</span><span>View</span>' +
-        '<span class="mb-sp"></span><span class="clock">1:51 PM</span></div>' +
+        '<span class="mb-m">File</span><span class="mb-m">Edit</span><span class="mb-m">View</span><span class="mb-m">Window</span><span class="mb-m">Help</span>' +
+        '<span class="mb-sp"></span>' +
+        '<span class="mb-ic">' + mbBatt + '</span>' +
+        '<span class="mb-ic">' + mbWifi + '</span>' +
+        '<span class="mb-ic">' + mbSpot + '</span>' +
+        '<span class="mb-ic">' + mbCtrl + '</span>' +
+        '<span class="clock">Wed 30 Dec\u2002\u20021:51 PM</span></div>' +
 
       // ---- Chrome window ----
       '<div class="pdt-win pdt-chromewin">' +
@@ -107,12 +158,14 @@
 
       // ---- Dock ----
       '<div class="pdt-dock">' +
-        dock('di-finder', gFinder) +
+        dock('di-finder', icFinder) +
         dock('di-chrome', '<span class="chrome-g"></span>') +
-        dock('di-msg', gMsg) +
-        dock('di-fig', gFig) +
-        dock('di-claude', claudeMark) +
-        dock('di-mail', gMail) +
+        dock('di-msg', icMsg) +
+        dock('di-music', icMusic) +
+        dock('di-fig', icFig) +
+        dock('di-slack', icSlack) +
+        dock('di-term', icTerm) +
+        dock('di-claude', icClaude) +
       '</div>' +
 
       '<div class="pdt-cursor">' + hand + ibeam + '</div>' +
@@ -171,7 +224,7 @@
       hnd('ptx', 'pty', regL + 8, regT + 16);
       var ex = bq ? DX(bq.left) + 150 : regR - 40, ey = bq ? DY(bq.top) + 9 : regB - 14;
       setXY('sex', 'sey', ex - IX, ey - IY);
-      hnd('c0x', 'c0y', (regL + regR) / 2 + 40, regB + 60);
+      hnd('c0x', 'c0y', regR - 30, regT + 18);
     }
     if (scan) hnd('scx', 'scy', DX(scan.left + scan.width / 2), DY(scan.top + scan.height / 2));
     if (copy) hnd('cpx', 'cpy', DX(copy.left + copy.width / 2), DY(copy.top + copy.height / 2));
