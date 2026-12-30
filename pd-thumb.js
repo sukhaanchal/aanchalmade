@@ -226,6 +226,8 @@
     '</div></div>';
 
   var STEPS = [
+    ['boot', 1500],
+    ['openchrome', 800],
     ['idle', 1100],
     ['point', 850],
     ['select', 1700],
@@ -292,6 +294,13 @@
     if (ph) hnd('cix', 'ciy', DX(ph.left) + 26, DY(ph.top + ph.height / 2));
     if (snd) hnd('snx', 'sny', DX(snd.left + snd.width / 2), DY(snd.top + snd.height / 2));
     if (dk) hnd('dkx', 'dky', DX(dk.left + dk.width / 2), DY(dk.top + dk.height / 2) - 4);
+    // chrome dock icon (cursor target) + chrome window genie origin
+    var dkc = R('.di-chrome'), chw = R('.pdt-chromewin'), chEl = m.querySelector('.pdt-chromewin');
+    if (dkc) hnd('dcx', 'dcy', DX(dkc.left + dkc.width / 2), DY(dkc.top + dkc.height / 2) - 4);
+    if (dkc && chw && chEl) {
+      chEl.style.setProperty('--cgox', (DX(dkc.left + dkc.width / 2) - DX(chw.left)) + 'px');
+      chEl.style.setProperty('--cgoy', (DY(dkc.top + dkc.height / 2) - DY(chw.top)) + 'px');
+    }
     if (dk && cwin) {
       var cw = m.querySelector('.pdt-claudewin');
       cw.style.setProperty('--gox', (DX(dk.left + dk.width / 2) - DX(cwin.left)) + 'px');

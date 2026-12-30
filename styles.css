@@ -570,7 +570,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   --pdln:#e3e7e0; --pdln2:#d6dbd3; --pdsurf:#fff; --pdsurf2:#f5f7f2;
   --pddel:#a4493a; --pddelbg:#f8e7e4; --claude:#d97757;
   position:relative; display:block !important; place-items:unset !important;
-  padding:0 !important; overflow:hidden; background:#f7f7f9 !important;
+  padding:0 !important; overflow:hidden; background:#FFD894 !important;
   font-family:"Inter",system-ui,-apple-system,sans-serif;
 }
 .pd-thumb .pdt-screen{ position:absolute; left:var(--ox,0px); top:var(--oy,0px); width:1000px; height:625px;
@@ -688,8 +688,11 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb[data-step="scanning"] .pdt-selhi, .pd-thumb[data-step="result"] .pdt-selhi,
 .pd-thumb[data-step="copy"] .pdt-selhi{ clip-path:inset(0 0 -3% 0); }
 
-/* raise/lower chrome window when Claude is open */
-.pd-thumb .pdt-chromewin{ transition:filter .4s ease; }
+/* chrome window opens (genie from the dock), then dims when Claude is open */
+.pd-thumb .pdt-chromewin{ transform-origin:var(--cgox,16%) var(--cgoy,118%);
+  opacity:0; transform:scale(.06) translateY(40px);
+  transition:transform .5s cubic-bezier(.34,1.1,.5,1), opacity .38s ease, filter .4s ease; }
+.pd-thumb:not([data-step="boot"]) .pdt-chromewin{ opacity:1; transform:none; }
 .pd-thumb[data-step="movebox"] .pdt-chromewin,
 .pd-thumb[data-step="paste"] .pdt-chromewin,
 .pd-thumb[data-step="clicksend"] .pdt-chromewin,
@@ -855,6 +858,10 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb[data-step="movebox"] .pdt-cursor, .pd-thumb[data-step="paste"] .pdt-cursor{ left:var(--cix); top:var(--ciy); }
 .pd-thumb[data-step="clicksend"] .pdt-cursor, .pd-thumb[data-step="send"] .pdt-cursor, .pd-thumb[data-step="hold"] .pdt-cursor{ left:var(--snx); top:var(--sny); }
 .pd-thumb[data-step="idle"] .pdt-selhi, .pd-thumb[data-step="idle"] .pdt-cursor{ transition:none; }
+/* opening beats: bare desktop, then the cursor clicks Chrome in the dock */
+.pd-thumb[data-step="boot"] .pdt-cursor{ opacity:0; }
+.pd-thumb[data-step="openchrome"] .pdt-cursor{ left:var(--dcx,120px); top:var(--dcy,585px); }
+.pd-thumb[data-step="openchrome"] .pdt-dockicon.di-chrome{ animation:pdt-bounce .5s ease 2; }
 
 @media (prefers-reduced-motion: reduce){
   .pd-thumb *{ transition:none !important; animation:none !important; }
