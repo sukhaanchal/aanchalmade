@@ -603,9 +603,10 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb[data-step="chat"] .pdt-article{ opacity:0; }
 .pd-thumb .pdt-art-inner{ max-width:620px; margin:0 auto; padding:0 30px; }
 .pd-thumb .pdt-pub{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--pdb); }
-.pd-thumb .pdt-title{ font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.18; margin:10px 0 8px; color:var(--pdink); }
+.pd-thumb .pdt-title{ font-family:"Inter",system-ui,-apple-system,sans-serif; font-size:28px; font-weight:700;
+  letter-spacing:-.02em; line-height:1.22; margin:10px 0 8px; color:var(--pdink); }
 .pd-thumb .pdt-meta{ font-size:13px; color:var(--pdmut); margin:0 0 22px; }
-.pd-thumb .pdt-ap{ font-size:16px; line-height:1.72; color:#2a332e; margin:0 0 18px; }
+.pd-thumb .pdt-ap{ font-size:16px; line-height:1.75; color:#2a332e; margin:0 0 18px; }
 .pd-thumb .pdt-bq{ margin:0; padding:4px 0 4px 18px; border-left:3px solid var(--pdln2);
   color:#4a544e; font-style:italic; font-size:16px; line-height:1.6; }
 .pd-thumb .pdt-selregion{ border-radius:6px; padding:3px 5px; margin:0 -5px;
