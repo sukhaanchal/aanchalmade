@@ -663,7 +663,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
    shows through the semi-transparent tint underneath. */
 .pd-thumb .pdt-selhi{ position:absolute; inset:0; z-index:2; pointer-events:none;
   color:transparent; clip-path:inset(0 0 100% 0); }
-.pd-thumb .pdt-selhi .hl{ background:rgba(250,178,108,.62); border-radius:2px;
+.pd-thumb .pdt-selhi .hl{ background:rgba(74,116,232,.28); border-radius:2px;
   box-decoration-break:clone; -webkit-box-decoration-break:clone;
   padding:1px 1px; -webkit-text-fill-color:transparent; }
 .pd-thumb[data-step="select"] .pdt-selhi{ clip-path:inset(0 0 -3% 0); transition:clip-path 1.6s linear; }
