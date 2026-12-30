@@ -17,7 +17,9 @@
   var list = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>';
   var send = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66l-80,80a8,8,0,0,1-11.32-11.32L180.69,120H40a8,8,0,0,1,0-16H180.69L114.34,37.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,205.66,117.66Z"/></svg>';
   var apple = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.19c0,29.54,10.21,60.54,28,85.07C56.69,225.74,72.49,236,88,236c13,0,22.34-4.72,30.49-8.88C125.67,223.49,131.4,221,139.5,221s13.83,2.49,21,6.14C168.66,231.28,178,236,191,236c15.51,0,31.31-10.26,44-28.74a149.73,149.73,0,0,0,20.14-42.5A8,8,0,0,0,223.3,169.59ZM168,32a56.09,56.09,0,0,1,35.76,12.83A56.14,56.14,0,0,0,168,80a8,8,0,0,0,0,16,40,40,0,0,1,38.44,29.21C182.59,118.6,168,101.34,168,80A8,8,0,0,0,152,80,56.06,56.06,0,0,0,168,32Z"/></svg>';
-  var hand = '<svg class="cur-hand" viewBox="0 0 24 26"><path d="M7 2.6c0-1.3 2-1.3 2 0V11l1.2-.1c.1-1.1 2-1 2 .1 0-1.1 2-1 2 .1 0-1 1.9-.9 2 .2l.1 1 .8-.1c.1-1 2-.8 2 .3v4.3c0 2.2-1.2 4-3.8 4.1l-2.6.1c-2 .1-3.1-.8-4-2.2L3.1 15c-.6-1 .9-2.1 1.7-1.2L7 15.9z" fill="#fff" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.1 12.5v3.3M12.2 12.6v3.2M14.3 12.8v3" stroke="#141414" stroke-width="1.1" stroke-linecap="round"/></svg>';
+  var hand = '<svg class="cur-hand" viewBox="0 0 120 128">' +
+    '<path d="M38 20 C38 8 54 8 54 21 C54 33 53 43 53 50 C56 44 66 44 67 51 C69 44 79 44 80 50 C82 45 92 45 94 52 C101 54 104 60 102 68 C101 80 99 88 95 95 C93 101 86 103 84 96 C82 101 74 103 72 96 C70 101 60 103 57 97 C53 102 47 101 44 97 C37 92 30 92 26 84 C22 77 21 70 26 64 C30 58 36 55 37 49 C37 39 37 29 38 20 Z" fill="#fff" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="M51 63 v29 M63 63 v29 M75 63 v29" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/></svg>';
   var ibeam = '<svg class="cur-ibeam" viewBox="0 0 10 20"><path d="M2 2h6M2 18h6M5 2v16" stroke="#141414" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
   var substack = '<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#FF6719"/><rect x="6" y="6" width="12" height="1.9" fill="#fff"/><rect x="6" y="9.6" width="12" height="1.9" fill="#fff"/><path d="M6 13.2h12V19l-6-3.1L6 19v-5.8Z" fill="#fff"/></svg>';
   // Claude sunburst mark (11 rounded spokes radiating from centre)
@@ -216,7 +218,7 @@
   ];
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HX = 9, HY = 2;   // hand fingertip hotspot
+  var HX = 11, HY = 3;  // hand fingertip hotspot
   var IX = 5, IY = 11;  // I-beam hotspot
 
   function layout(m) {

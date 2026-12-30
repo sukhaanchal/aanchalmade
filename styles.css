@@ -805,7 +805,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-cursor{ position:absolute; left:var(--c0x,500px); top:var(--c0y,500px); z-index:60;
   pointer-events:none; transition:left .6s cubic-bezier(.45,0,.2,1), top .6s cubic-bezier(.45,0,.2,1), opacity .3s ease; }
 .pd-thumb .pdt-cursor svg{ display:none; filter:drop-shadow(0 1px 1.4px rgba(0,0,0,.3)); }
-.pd-thumb .pdt-cursor .cur-hand{ width:27px; height:29px; }
+.pd-thumb .pdt-cursor .cur-hand{ width:29px; height:31px; }
 .pd-thumb .pdt-cursor .cur-ibeam{ width:10px; height:22px; }
 .pd-thumb .pdt-cursor .cur-hand{ display:block; }
 .pd-thumb[data-step="select"] .pdt-cursor .cur-hand{ display:none; }
