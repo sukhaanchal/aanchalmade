@@ -400,16 +400,16 @@ body.is-home main { border-radius: 0; padding-bottom: 0; }
 
 /* ---- Notes card: ruled notebook paper (the paper IS the card) ---- */
 .gallery .pd-notes { container-type: inline-size; overflow: hidden; position: relative;
-  border-radius: 0 !important; background: #efece3 !important; }
+  border-radius: 0 !important; background: #ececee !important; }
 .pd-notes .pdn-paper { --rule: 7.4cqi; --pt: 6cqi; position: relative; width: 100%; height: 100%;
   padding: var(--pt) 9% 8% 17%; line-height: var(--rule);
   background-image: repeating-linear-gradient(to bottom,
     transparent 0, transparent calc(var(--rule) - 1.1px),
     rgba(72,94,116,.30) calc(var(--rule) - 1.1px), rgba(72,94,116,.30) var(--rule));
   background-position: 0 var(--pt); }
-.pd-notes .pdn-clip { position: absolute; top: 2%; left: 5%; width: 11%; color: #abaeb3; }
+.pd-notes .pdn-clip { position: absolute; top: 2.5%; left: 5.5%; width: 9%; transform: rotate(-4deg); }
 .pd-notes .pdn-clip svg { width: 100%; height: auto; display: block;
-  filter: drop-shadow(0 1.5px 1px rgba(0,0,0,.28)); }
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
 .pd-notes .pdn-kicker { font: 600 3.1cqi/var(--rule) "Geist Mono", var(--mono);
   letter-spacing: .14em; text-transform: uppercase; color: #b06a4a; margin: 0; }
 .pd-notes .pdn-text { font: 400 4.3cqi/var(--rule) "Geist Mono", var(--mono);
