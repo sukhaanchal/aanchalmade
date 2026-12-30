@@ -1048,7 +1048,9 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-workspace .wp-redact{ color:#5c6a62; line-height:1.75; }
 .pd-workspace .wp-ph{ color:#5c6a62; }
 .pd-workspace .wp-pfoot{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-top:1px solid rgba(21,32,25,.08); font-size:12px; color:#5c6a62; }
-.pd-workspace .wp-acts{ display:flex; gap:8px; align-items:center; }
+.pd-workspace .wp-pfoot > span{ min-width:0; }
+.pd-workspace .wp-acts{ display:flex; gap:8px; align-items:center; flex:none; }
+.pd-workspace .copybtn{ flex:none; white-space:nowrap; }
 .pd-workspace .wp-dl{ padding:9px 11px; flex:none; width:auto; }
 .pd-workspace .wp-dl svg{ width:16px; height:16px; }
 .pd-workspace .copybtn{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
