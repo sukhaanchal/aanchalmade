@@ -579,9 +579,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 
 /* ---- desktop + wallpaper ---- */
 .pd-thumb .pdt-desk{ position:absolute; inset:0; overflow:hidden;
-  background:
-    radial-gradient(90% 80% at 78% 8%, rgba(255,221,170,.9) 0%, rgba(255,170,150,.25) 38%, rgba(255,170,150,0) 60%),
-    linear-gradient(158deg, #3a3e8f 0%, #6b53b0 40%, #b96ba3 70%, #f0a27a 100%); }
+  background:#8a7d74 url(assets/pd-wallpaper.jpg) center 45% / cover no-repeat; }
 .pd-thumb .pdt-desk::after{ content:""; position:absolute; left:-10%; bottom:-30%; width:120%; height:70%;
   background:radial-gradient(60% 100% at 30% 100%, rgba(20,20,60,.35), rgba(20,20,60,0) 70%); }
 .pd-thumb .pdt-menubar{ position:absolute; top:0; left:0; right:0; height:25px; z-index:5;
