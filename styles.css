@@ -618,16 +618,13 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb[data-step="hold"] .pdt-deskdim{ opacity:1; }
 
 /* ---- windows (shared) ---- */
-.pd-thumb .pdt-win{ position:absolute; background:var(--pdsurf); border-radius:12px; overflow:hidden;
+.pd-thumb .pdt-win{ position:absolute; background:var(--pdsurf); border-radius:15px; overflow:hidden;
   border:1px solid rgba(20,22,40,.10);
   box-shadow:0 26px 55px -24px rgba(12,14,30,.5), 0 6px 16px -10px rgba(12,14,30,.3); }
-.pd-thumb .pdt-titlebar{ display:flex; align-items:center; gap:12px; padding:0 13px; height:38px;
-  background:var(--pdsurf2); border-bottom:1px solid var(--pdln); flex:none; }
-.pd-thumb .pdt-lights{ display:flex; gap:7px; flex:none; }
-.pd-thumb .pdt-lights i{ width:11px; height:11px; border-radius:50%; background:#dcdce3; }
-.pd-thumb .pdt-lights i:nth-child(1){ background:#ff5f57; }
-.pd-thumb .pdt-lights i:nth-child(2){ background:#febc2e; }
-.pd-thumb .pdt-lights i:nth-child(3){ background:#28c840; }
+.pd-thumb .pdt-titlebar{ display:flex; align-items:center; gap:12px; padding:0 14px; height:40px;
+  background:#f2f0ea; border-bottom:1px solid var(--pdln); flex:none; }
+.pd-thumb .pdt-lights{ display:flex; gap:8px; flex:none; }
+.pd-thumb .pdt-lights i{ width:12px; height:12px; border-radius:50%; background:#c7c7cd; }
 
 /* ---- Chrome window ---- */
 .pd-thumb .pdt-chromewin{ left:129px; top:52px; width:742px; height:470px; z-index:10;
@@ -737,8 +734,8 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   transition:transform .52s cubic-bezier(.34,1.1,.5,1), opacity .4s ease; pointer-events:none; }
 .pd-thumb[data-step="genie"] .pdt-claudewin, .pd-thumb[data-step="movebox"] .pdt-claudewin, .pd-thumb[data-step="paste"] .pdt-claudewin, .pd-thumb[data-step="clicksend"] .pdt-claudewin,
 .pd-thumb[data-step="send"] .pdt-claudewin, .pd-thumb[data-step="hold"] .pdt-claudewin{ opacity:1; transform:none; }
-.pd-thumb .pdt-cl-title{ display:flex; align-items:center; gap:11px; padding:0 13px; height:34px;
-  background:#f5f4ef; border-bottom:1px solid var(--pdln); flex:none; }
+.pd-thumb .pdt-cl-title{ display:flex; align-items:center; gap:11px; padding:0 14px; height:36px;
+  background:#f2f0ea; border-bottom:1px solid var(--pdln); flex:none; }
 .pd-thumb .pdt-cl-title .cl-side-ic{ display:inline-flex; color:#8a8980; }
 .pd-thumb .pdt-cl-title .cl-side-ic svg{ width:15px; height:15px; }
 .pd-thumb .pdt-cl-wrap{ position:absolute; top:34px; left:0; right:0; bottom:0; display:flex; background:#fff; }
