@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261221m">
+  <link rel="stylesheet" href="../styles.css?v=20261221o">
 </head>
 <body class="is-home is-project">
 
@@ -36,12 +36,20 @@
     </aside>
 
     <!-- RIGHT: product images. Use class "full" for a wide image, "half" for two side by side. -->
-    <div class="gallery">
-      <figure class="full pd-thumb" data-pd-thumb aria-hidden="true" style="aspect-ratio: 16 / 10"></figure>
-      <figure class="box pd-dash" data-pd-dash aria-hidden="true" style="aspect-ratio: 16 / 10"></figure>
-      <figure class="box pd-workspace" data-pd-workspace aria-hidden="true" style="aspect-ratio: 16 / 10"></figure>
-      <figure class="box pd-popup" data-pd-popup aria-hidden="true" style="aspect-ratio: 16 / 10"></figure>
-      <figure class="box ph-shape" style="aspect-ratio: 16 / 10"><span>More · next</span></figure>
+    <div class="gallery gallery--bento">
+      <figure class="g-thumb pd-thumb" data-pd-thumb aria-hidden="true"></figure>
+      <figure class="g-dash pd-dash" data-pd-dash aria-hidden="true"></figure>
+      <figure class="g-notes pd-notes">
+        <div class="pdn-paper">
+          <span class="pdn-clip" aria-hidden="true"><svg viewBox="0 0 44 120" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M31 30 V88 a13 13 0 0 1 -26 0 V22 a9.5 9.5 0 0 1 19 0 V82 a4.5 4.5 0 0 1 -9 0 V34"/></svg></span>
+          <div class="pdn-kicker">A note</div>
+          <p class="pdn-text">[Placeholder] A short note goes here &mdash; a line from user testing, a decision I made, or why this project mattered. I&rsquo;ll replace this with the real words.</p>
+          <div class="pdn-sign"><b>[Name]</b><span>[Role]</span></div>
+        </div>
+      </figure>
+      <figure class="g-work pd-workspace" data-pd-workspace aria-hidden="true"></figure>
+      <figure class="g-pop pd-popup" data-pd-popup aria-hidden="true"></figure>
+      <figure class="g-more ph-shape"><span>More · next</span></figure>
     </div>
 
   </div>

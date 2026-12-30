@@ -384,6 +384,38 @@ body.is-home main { border-radius: 0; padding-bottom: 0; }
 .gallery .ph-shape span { font: 400 11px/16px "Geist Mono", var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .gallery .ph-shape:not(.ph-only) { display: grid; }
 
+/* ===== Bento layout (Prompt Defender gallery) ===== */
+.gallery--bento { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gallery--bento .g-thumb { grid-column: 1 / -1; aspect-ratio: 16 / 10; border-radius: 14px; }
+.gallery--bento .g-dash  { grid-column: 1 / 3;  aspect-ratio: 16 / 10; border-radius: 14px; }
+.gallery--bento .g-notes { grid-column: 3 / 4;  align-self: stretch;   border-radius: 14px; }
+.gallery--bento .g-work  { grid-column: 1 / 2;  aspect-ratio: 4 / 3;   border-radius: 14px; }
+.gallery--bento .g-pop   { grid-column: 2 / 3;  aspect-ratio: 4 / 3;   border-radius: 14px; }
+.gallery--bento .g-more  { grid-column: 3 / 4;  aspect-ratio: 4 / 3;   border-radius: 14px; }
+@media (max-width: 699px) {
+  .gallery--bento { grid-template-columns: 1fr; }
+  .gallery--bento > figure { grid-column: 1 / -1 !important; }
+  .gallery--bento .g-notes { aspect-ratio: 5 / 6; }
+}
+
+/* ---- Notes card: a single paper held by a paperclip ---- */
+.pd-notes { container-type: inline-size; background: #eceae3 !important; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 8% 9%; }
+.pd-notes .pdn-paper { position: relative; width: 100%; background: #faf6ec;
+  border: 1px solid rgba(0,0,0,.05); border-radius: 3px; padding: 15% 13% 13%;
+  transform: rotate(-1.4deg); transform-origin: center;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 24px -12px rgba(20,20,20,.4), 0 2px 5px -3px rgba(20,20,20,.25); }
+.pd-notes .pdn-clip { position: absolute; top: -8%; right: 12%; left: auto; width: 12.5%; color: #abaeb3;
+  transform: rotate(9deg); }
+.pd-notes .pdn-clip svg { width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 1.5px 1px rgba(0,0,0,.28)); }
+.pd-notes .pdn-kicker { font: 600 clamp(8px, 2.6cqi, 11px)/1 "Geist Mono", var(--mono);
+  letter-spacing: .14em; text-transform: uppercase; color: #b06a4a; margin-bottom: 7%; }
+.pd-notes .pdn-text { font: 400 clamp(10px, 3.6cqi, 14px)/1.7 "Geist Mono", var(--mono);
+  color: #3a3732; margin: 0 0 9%; }
+.pd-notes .pdn-sign b { display: block; font: 700 clamp(9px, 3cqi, 12px)/1.35 var(--sans); color: #1a1a1a; }
+.pd-notes .pdn-sign span { font: italic 400 clamp(8px, 2.7cqi, 11px)/1.35 var(--sans); color: #6f6d68; }
+
 /* ============ Motion (like Luno, subtle) ============ */
 /* Entrance: content starts a little lower and invisible, then glides up (motion.js adds .reveal / .in) */
 .reveal { opacity: 0; transform: translateY(32px); }
