@@ -1,9 +1,9 @@
 /* Prompt Defender — workspace frame ("Workspace / Review & clean")
-   A faithful reproduction of the Vercel prototype page: title, tabs, and the
-   side-by-side review — pasted text on the left, cleaned on the right. On
-   view it runs the clean: names and emails are redacted, the hidden
-   instruction is struck, the badge reads "3 REDACTED" and Copy lights up.
-   Built at a fixed design size and scaled to fit. Static for reduced-motion. */
+   The Vercel prototype page, animated: the left panel starts empty, the
+   pasted text drops in, Prompt Defender reviews it, and the cleaned version
+   appears on the right with names/emails redacted and the hidden instruction
+   struck. Built at a fixed design size and scaled to fit. Static for
+   reduced-motion. */
 (function () {
   var mounts = [].slice.call(document.querySelectorAll('[data-pd-workspace]'));
   if (!mounts.length) return;
@@ -40,14 +40,14 @@
         '<div class="pdv-cols">' +
           '<div class="pdv-col">' +
             '<div class="pdv-ch"><b>Pasted text</b><span class="pdv-chip">FROM THE WEB</span></div>' +
-            '<div class="pdv-body"><p>' + RAW + '</p></div>' +
-            '<div class="pdv-foot"><span class="pdv-meta">232 / 100,000 characters</span><span class="pdv-ic">' + reset + '</span></div>' +
+            '<div class="pdv-body"><span class="pdv-ph pdv-ph-l">Paste text, or drop a file\u2026</span><p class="pdv-raw">' + RAW + '</p></div>' +
+            '<div class="pdv-foot"><span class="pdv-meta"><span class="ccn">232</span><span class="cc0">0</span> / 100,000 characters</span><span class="pdv-ic">' + reset + '</span></div>' +
           '</div>' +
           '<div class="pdv-col pdv-clean">' +
             '<div class="pdv-ch"><b>Cleaned</b>' +
               '<span class="pdv-badge"><span class="bv b-scan">REVIEWING\u2026</span><span class="bv b-done">3 REDACTED</span></span>' +
             '</div>' +
-            '<div class="pdv-body"><div class="pdv-scanline"></div><p>' + CLEAN + '</p></div>' +
+            '<div class="pdv-body"><div class="pdv-scanline"></div><span class="pdv-ph pdv-ph-r">Cleaned text appears here\u2026</span><p class="pdv-clean-txt">' + CLEAN + '</p></div>' +
             '<div class="pdv-foot"><span class="pdv-meta">Hidden instructions removed \u00b7 secrets masked.</span>' +
               '<span class="pdv-copy">' + copy + 'COPY</span><span class="pdv-ic pdv-dl">' + download + '</span></div>' +
           '</div>' +
@@ -56,8 +56,10 @@
     '</div>';
 
   var STEPS = [
-    ['scan', 1600],
-    ['done', 3000]
+    ['empty', 1200],
+    ['paste', 1500],
+    ['scan', 1300],
+    ['done', 2800]
   ];
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,7 +77,7 @@
 
     if (reduce) { m.setAttribute('data-step', 'done'); layout(m); return; }
 
-    m.setAttribute('data-step', 'scan');
+    m.setAttribute('data-step', 'empty');
     var i = 0, timer = null, running = false;
 
     function tick() {
@@ -85,7 +87,7 @@
       timer = window.setTimeout(tick, step[1]);
     }
     function start() { if (running) return; running = true; layout(m); i = 0; tick(); }
-    function stop() { running = false; window.clearTimeout(timer); m.setAttribute('data-step', 'scan'); }
+    function stop() { running = false; window.clearTimeout(timer); m.setAttribute('data-step', 'empty'); }
 
     layout(m);
     window.addEventListener('load', function () { layout(m); });

@@ -1077,3 +1077,20 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 /* Prompt Defender — workspace shown as the real Vercel screenshot (pixel-for-pixel) */
 .gallery .pd-review{ background:#f6f6f6; }
 .gallery .pd-review img{ width:100%; height:100%; object-fit:contain; display:block; }
+
+/* workspace frame — paste -> clean animation states */
+.pd-workspace .pdv-ph{ display:none; font-size:11.5px; font-style:italic; color:#b6b6ae; }
+.pd-workspace .pdv-raw, .pd-workspace .pdv-clean-txt{ display:none; }
+.pd-workspace .ccn{ display:inline; } .pd-workspace .cc0{ display:none; }
+.pd-workspace[data-step="empty"] .pdv-ph-l,
+.pd-workspace[data-step="empty"] .pdv-ph-r,
+.pd-workspace[data-step="paste"] .pdv-ph-r{ display:inline; }
+.pd-workspace[data-step="empty"] .ccn{ display:none; }
+.pd-workspace[data-step="empty"] .cc0{ display:inline; }
+.pd-workspace[data-step="paste"] .pdv-raw,
+.pd-workspace[data-step="scan"] .pdv-raw,
+.pd-workspace[data-step="done"] .pdv-raw{ display:block; }
+.pd-workspace[data-step="paste"] .pdv-raw{ animation:pdv-paste .7s ease; border-radius:4px; }
+@keyframes pdv-paste{ 0%{ background:rgba(30,63,207,.12); box-shadow:0 0 0 4px rgba(30,63,207,.12); } 100%{ background:transparent; box-shadow:0 0 0 4px rgba(30,63,207,0); } }
+.pd-workspace[data-step="done"] .pdv-clean-txt{ display:block; animation:pdv-fade .55s ease; }
+@keyframes pdv-fade{ 0%{ opacity:0; transform:translateY(3px); } 100%{ opacity:1; transform:none; } }
