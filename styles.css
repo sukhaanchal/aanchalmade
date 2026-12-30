@@ -1073,3 +1073,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   .pd-popup .pdp-scanline, .pd-popup .pdp-spin{ animation:none !important; }
   .pd-workspace .pdv-scanline{ animation:none !important; }
 }
+
+/* Prompt Defender — workspace shown as the real Vercel screenshot (pixel-for-pixel) */
+.gallery .pd-review{ background:#f6f6f6; }
+.gallery .pd-review img{ width:100%; height:100%; object-fit:contain; display:block; }
