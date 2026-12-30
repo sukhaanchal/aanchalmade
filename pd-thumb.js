@@ -16,13 +16,20 @@
   var check = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>';
   var list = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>';
   var send = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,117.66l-80,80a8,8,0,0,1-11.32-11.32L180.69,120H40a8,8,0,0,1,0-16H180.69L114.34,37.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,205.66,117.66Z"/></svg>';
-  var apple = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.19c0,29.54,10.21,60.54,28,85.07C56.69,225.74,72.49,236,88,236c13,0,22.34-4.72,30.49-8.88C125.67,223.49,131.4,221,139.5,221s13.83,2.49,21,6.14C168.66,231.28,178,236,191,236c15.51,0,31.31-10.26,44-28.74a149.73,149.73,0,0,0,20.14-42.5A8,8,0,0,0,223.3,169.59ZM168,32a56.09,56.09,0,0,1,35.76,12.83A56.14,56.14,0,0,0,168,80a8,8,0,0,0,0,16,40,40,0,0,1,38.44,29.21C182.59,118.6,168,101.34,168,80A8,8,0,0,0,152,80,56.06,56.06,0,0,0,168,32Z"/></svg>';
+  // Apple logo: Simple Icons (CC0)
+  var apple = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
   // Hand cursor: Font Awesome Free "hand-pointer" (icons CC BY 4.0, code MIT) —
   // solid glyph as the white fill, regular glyph as the black outline + finger lines.
   var hand = '<svg class="cur-hand" viewBox="0 0 448 512">' +
     '<path fill="#fff" d="M128 40c0-22.1 17.9-40 40-40s40 17.9 40 40l0 148.2c8.5-7.6 19.7-12.2 32-12.2 20.6 0 38.2 13 45 31.2 8.8-9.3 21.2-15.2 35-15.2 25.3 0 46 19.5 47.9 44.3 8.5-7.7 19.8-12.3 32.1-12.3 26.5 0 48 21.5 48 48l0 112c0 70.7-57.3 128-128 128l-85.3 0c-5 0-9.9-.3-14.7-1-55.3-5.6-106.2-34-140-79L8 336c-13.3-17.7-9.7-42.7 8-56s42.7-9.7 56 8l56 74.7 0-322.7z"/>' +
     '<path fill="#141414" d="M160 64c0-8.8 7.2-16 16-16s16 7.2 16 16l0 136c0 10.3 6.6 19.5 16.4 22.8s20.6-.1 26.8-8.3c3-3.9 7.6-6.4 12.8-6.4 8.8 0 16 7.2 16 16 0 10.3 6.6 19.5 16.4 22.8s20.6-.1 26.8-8.3c3-3.9 7.6-6.4 12.8-6.4 7.8 0 14.3 5.6 15.7 13 1.6 8.2 7.3 15.1 15.1 18s16.7 1.6 23.3-3.6c2.7-2.1 6.1-3.4 9.9-3.4 8.8 0 16 7.2 16 16l0 120c0 39.8-32.2 72-72 72l-116.6 0c-37.4 0-72.4-18.7-93.2-49.9L50.7 312.9c-4.9-7.4-2.9-17.3 4.4-22.2s17.3-2.9 22.2 4.4L116 353.2c5.9 8.8 16.8 12.7 26.9 9.7s17-12.4 17-23L160 64zM176 0c-35.3 0-64 28.7-64 64l0 197.7C91.2 238 55.5 232.8 28.5 250.7-.9 270.4-8.9 310.1 10.8 339.5L78.3 440.8c29.7 44.5 79.6 71.2 133.1 71.2L328 512c66.3 0 120-53.7 120-120l0-120c0-35.3-28.7-64-64-64-4.5 0-8.8 .5-13 1.3-11.7-15.4-30.2-25.3-51-25.3-6.9 0-13.5 1.1-19.7 3.1-11.6-16.4-30.7-27.1-52.3-27.1-2.7 0-5.4 .2-8 .5L240 64c0-35.3-28.7-64-64-64zm48 304c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 96c0 8.8 7.2 16 16 16s16-7.2 16-16l0-96zm48-16c-8.8 0-16 7.2-16 16l0 96c0 8.8 7.2 16 16 16s16-7.2 16-16l0-96c0-8.8-7.2-16-16-16zm80 16c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 96c0 8.8 7.2 16 16 16s16-7.2 16-16l0-96z"/></svg>';
   var ibeam = '<svg class="cur-ibeam" viewBox="0 0 10 20"><path d="M2 2h6M2 18h6M5 2v16" stroke="#141414" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+  // Chrome toolbar glyphs
+  var navBack = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  var navFwd = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  var navReload = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 0-1 4.5"/><path d="M20 4.5v6h-6"/></svg>';
+  var tabX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var tabPlus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   var substack = '<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#FF6719"/><rect x="6" y="6" width="12" height="1.9" fill="#fff"/><rect x="6" y="9.6" width="12" height="1.9" fill="#fff"/><path d="M6 13.2h12V19l-6-3.1L6 19v-5.8Z" fill="#fff"/></svg>';
   // Claude sunburst mark (11 rounded spokes radiating from centre)
   function burst(cx, cy, ri, ro, color, sw) {
@@ -116,7 +123,14 @@
 
       // ---- Chrome window ----
       '<div class="pdt-win pdt-chromewin">' +
-        '<div class="pdt-titlebar"><span class="pdt-lights"><i></i><i></i><i></i></span>' +
+        '<div class="pdt-tabstrip"><span class="pdt-lights"><i></i><i></i><i></i></span>' +
+          '<span class="pdt-tab"><span class="pdt-tab-fav">' + substack + '</span>' +
+            '<span class="pdt-tab-ttl">The quiet threat hiding in your copy-paste</span>' +
+            '<span class="pdt-tab-x">' + tabX + '</span></span>' +
+          '<span class="pdt-tab-new">' + tabPlus + '</span>' +
+        '</div>' +
+        '<div class="pdt-toolbar">' +
+          '<span class="pdt-nav"><span class="nav-b">' + navBack + '</span><span class="nav-b nav-fwd">' + navFwd + '</span><span class="nav-b">' + navReload + '</span></span>' +
           '<span class="pdt-omni">' +
             '<span class="u-art">' + lock + 'the-signal.substack.com</span></span>' +
           '<span class="pdt-ext"><img src="' + LOGO + '" alt=""></span>' +
