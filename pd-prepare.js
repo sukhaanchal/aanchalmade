@@ -181,21 +181,21 @@
     }
     STEPS.push([sHold, 3200]);
 
+    var Hfinal = 0;
     function layout() {
       var W = 720;
-      k = m.clientWidth / W; if (!k || !isFinite(k)) { k = 1; return; }
-      // measure the final (tallest) state height once
-      var H = panel.offsetHeight || 760;
+      if (!Hfinal) Hfinal = panel.offsetHeight || 600;
+      var cw = m.clientWidth, ch = m.clientHeight;
+      k = Math.min(cw / W, ch / Hfinal); if (!k || !isFinite(k)) { k = 1; return; }
       screen.style.setProperty('--k', k);
-      screen.style.setProperty('--ox', '0px');
-      screen.style.setProperty('--oy', '0px');
-      m.style.height = Math.round(H * k) + 'px';
+      screen.style.setProperty('--ox', ((cw - W * k) / 2) + 'px');
+      screen.style.setProperty('--oy', ((ch - Hfinal * k) / 2) + 'px');
     }
 
     function measureFinal(done) {
-      // render the tallest state so the card height fits everything
+      // render the tallest state so the fitted scale accounts for everything
       sPaste(); sApply(ITEMS.length - 1); els.hlBtn.classList.add('on');
-      requestAnimationFrame(function () { layout(); done && done(); });
+      requestAnimationFrame(function () { Hfinal = panel.offsetHeight || 600; layout(); done && done(); });
     }
 
     if (reduce) {
