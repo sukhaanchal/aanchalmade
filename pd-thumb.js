@@ -198,12 +198,10 @@
 
       // ---- Dock ----
       '<div class="pdt-dock">' +
-        dock('di-finder', icFinder) +
         dock('di-chrome', icChrome) +
         dock('di-msg', icMsg) +
         dock('di-music', icMusic) +
         dock('di-fig', icFig) +
-        dock('di-slack', icSlack) +
         dock('di-term', icTerm) +
         dock('di-claude', icClaude) +
       '</div>' +
