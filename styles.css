@@ -1010,64 +1010,62 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 
 /* ===================== Prompt Defender — workspace frame ===================== */
 .pd-workspace{
-  --pdb:#1e3fcf; --pdink:#152019; --pdmut:#5c6a62; --pdln:#e6e6e3; --pddang:#c0384a;
-  --pddangt:#f8e3e6; --pdsafe:#1f7a4d; --pdsafet:#e4f3ea;
+  --pdb:#1e3fcf; --pdink:#141412; --pdmut:#6a6a64; --pdln:#e6e6e2; --pddang:#c0384a;
+  --pddangt:#f8e3e6; --pdsafe:#2f7a4d; --pdsafet:#e3f3ea;
   position:relative; display:block !important; place-items:unset !important;
   padding:0 !important; overflow:hidden; background:#f7f7f9 !important;
   font-family:"Inter",system-ui,-apple-system,sans-serif;
 }
 .pd-workspace .pdv-screen{ position:absolute; top:0; left:0; width:760px; height:475px;
-  transform-origin:top left; transform:scale(var(--k,1));
-  display:flex; align-items:center; justify-content:center; padding:22px; }
-.pd-workspace .pdv-card{ width:100%; height:100%; background:#fff; border:1px solid var(--pdln);
-  border-radius:16px; box-shadow:0 18px 40px -22px rgba(20,22,40,.26), 0 3px 10px -8px rgba(20,22,40,.1);
-  display:flex; flex-direction:column; overflow:hidden; }
-.pd-workspace .pdv-bar{ display:flex; align-items:center; gap:10px; padding:0 18px; height:52px;
-  border-bottom:1px solid var(--pdln); flex:none; }
-.pd-workspace .pdv-tabs{ display:inline-flex; align-items:center; gap:22px; height:52px; }
-.pd-workspace .pdv-tab{ display:inline-flex; align-items:center; height:52px; font-size:14px; font-weight:500;
-  color:var(--pdmut); position:relative; }
+  transform-origin:top left; transform:scale(var(--k,1)); }
+.pd-workspace .pdv-page{ width:100%; height:100%; padding:30px 34px 28px; display:flex; flex-direction:column; }
+.pd-workspace .pdv-title{ margin:0; font-size:30px; font-weight:600; letter-spacing:-.015em; color:var(--pdink); line-height:1.1; }
+.pd-workspace .pdv-sub{ margin:8px 0 0; font-size:14px; color:var(--pdmut); }
+.pd-workspace .pdv-bar{ display:flex; align-items:center; margin-top:20px; padding-bottom:12px; border-bottom:1px solid var(--pdln); }
+.pd-workspace .pdv-tabs{ display:inline-flex; align-items:center; gap:26px; }
+.pd-workspace .pdv-tab{ position:relative; font-size:14px; font-weight:500; color:var(--pdmut); padding-bottom:12px; }
 .pd-workspace .pdv-tab.on{ color:var(--pdink); font-weight:600; }
-.pd-workspace .pdv-tab.on::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2.5px;
-  background:var(--pdb); border-radius:2px; }
-.pd-workspace .pdv-acts{ margin-left:auto; display:inline-flex; gap:9px; }
-.pd-workspace .pdv-pill{ display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 13px;
-  border:1px solid var(--pdln); border-radius:999px; font-size:11px; font-weight:600; color:#55544f;
-  letter-spacing:.06em; text-transform:uppercase; }
-.pd-workspace .pdv-pill svg{ width:14px; height:14px; }
-.pd-workspace .pdv-cols{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:18px; min-height:0; }
+.pd-workspace .pdv-tab.on::after{ content:""; position:absolute; left:0; right:0; bottom:-13px; height:2.5px; background:var(--pdink); border-radius:2px; }
+.pd-workspace .pdv-acts{ margin-left:auto; display:inline-flex; gap:10px; }
+.pd-workspace .pdv-pill{ display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 15px;
+  border:1px solid #d9d9d4; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:.07em;
+  text-transform:uppercase; color:#3a3a35; }
+.pd-workspace .pdv-pill svg{ width:15px; height:15px; }
+.pd-workspace .pdv-help{ margin:14px 0 0; max-width:560px; font-size:13px; line-height:1.5; color:#9a9a92; }
+.pd-workspace .pdv-cols{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; min-height:0; }
 .pd-workspace .pdv-col{ display:flex; flex-direction:column; min-height:0; border:1px solid var(--pdln);
-  border-radius:13px; background:#fcfcfb; overflow:hidden; }
-.pd-workspace .pdv-ch{ display:flex; align-items:center; gap:9px; padding:13px 15px 9px; }
-.pd-workspace .pdv-ch b{ font-size:14px; font-weight:600; color:var(--pdink); flex:1; }
-.pd-workspace .pdv-chip{ font-size:10px; font-weight:600; letter-spacing:.07em; color:#8a897f;
-  background:#fff; border:1px solid var(--pdln); border-radius:999px; padding:3px 9px; }
-.pd-workspace .pdv-badge{ font-size:10.5px; font-weight:600; letter-spacing:.04em; border-radius:999px; padding:3px 9px; }
+  border-radius:14px; background:#fcfcfb; overflow:hidden; }
+.pd-workspace .pdv-ch{ display:flex; align-items:center; gap:10px; padding:14px 16px 0; }
+.pd-workspace .pdv-ch b{ font-size:15px; font-weight:600; color:var(--pdink); flex:1; }
+.pd-workspace .pdv-chip{ font-size:10px; font-weight:600; letter-spacing:.08em; color:#8a8a82;
+  background:#fff; border:1px solid #e3e3df; border-radius:999px; padding:4px 10px; }
+.pd-workspace .pdv-badge{ font-size:10px; font-weight:700; letter-spacing:.08em; border-radius:999px; padding:4px 10px; }
 .pd-workspace .bv{ display:none; }
-.pd-workspace .b-scan{ color:var(--pdb); background:rgba(30,63,207,.09); }
+.pd-workspace .b-scan{ color:var(--pdb); background:rgba(30,63,207,.08); }
 .pd-workspace .b-done{ color:var(--pddang); background:var(--pddangt); }
 .pd-workspace[data-step="scan"] .b-scan{ display:inline; }
 .pd-workspace[data-step="done"] .b-done{ display:inline; }
-.pd-workspace .pdv-body{ position:relative; flex:1; padding:4px 15px 12px; overflow:hidden; }
-.pd-workspace .pdv-body p{ margin:0; font-size:12.5px; line-height:1.62; color:#3a443e; }
-.pd-workspace .pdv-clean .pdv-body p{ color:#6a736c; }
+.pd-workspace .pdv-body{ position:relative; flex:1; padding:12px 16px; overflow:hidden; }
+.pd-workspace .pdv-body p{ margin:0; font-size:11.5px; line-height:1.62; color:#2f2f2b; }
+.pd-workspace .pdv-clean .pdv-body p{ color:#9a9a92; }
 .pd-workspace .pdv-r .pdv-n{ display:none; }
 .pd-workspace[data-step="done"] .pdv-r .pdv-o{ text-decoration:line-through; text-decoration-color:var(--pddang);
   color:var(--pddang); background:var(--pddangt); border-radius:3px; padding:0 2px; }
 .pd-workspace[data-step="done"] .pdv-r .pdv-n{ display:inline; color:var(--pdsafe); background:var(--pdsafet);
-  border-radius:3px; padding:0 4px; margin-left:3px; font-weight:500; }
+  border-radius:3px; padding:0 4px; margin-left:4px; }
 .pd-workspace .pdv-scanline{ position:absolute; left:0; right:0; top:-28px; height:28px; opacity:0;
-  background:linear-gradient(180deg, rgba(30,63,207,.14), rgba(30,63,207,0));
+  background:linear-gradient(180deg, rgba(30,63,207,.13), rgba(30,63,207,0));
   border-top:1.5px solid rgba(30,63,207,.5); }
 .pd-workspace[data-step="scan"] .pdv-scanline{ opacity:1; animation:pdv-scan 1.5s cubic-bezier(.4,0,.5,1) forwards; }
 @keyframes pdv-scan{ 0%{ top:-28px; } 100%{ top:100%; } }
-.pd-workspace .pdv-foot{ display:flex; align-items:center; gap:8px; padding:9px 13px; border-top:1px solid var(--pdln); }
-.pd-workspace .pdv-meta{ font-size:10.5px; color:#9a988f; flex:1; }
-.pd-workspace .pdv-ic{ width:24px; height:24px; display:grid; place-items:center; border:1px solid var(--pdln);
-  border-radius:50%; color:#8a897f; flex:none; }
-.pd-workspace .pdv-ic svg{ width:14px; height:14px; }
-.pd-workspace .pdv-copy{ display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 14px;
-  border-radius:8px; background:#c9cdd6; color:#fff; font-size:12px; font-weight:600; transition:background .35s ease; }
+.pd-workspace .pdv-foot{ display:flex; align-items:center; gap:10px; padding:11px 15px; border-top:1px solid #ededea; }
+.pd-workspace .pdv-meta{ flex:1; font-size:10.5px; line-height:1.35; color:#9a9a92; }
+.pd-workspace .pdv-ic{ width:30px; height:30px; display:grid; place-items:center; border:1px solid #dcdcd6;
+  border-radius:50%; color:#8a8a82; flex:none; }
+.pd-workspace .pdv-ic svg{ width:15px; height:15px; }
+.pd-workspace .pdv-copy{ display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 16px;
+  border-radius:9px; background:#c9cdd6; color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.06em;
+  transition:background .35s ease; }
 .pd-workspace .pdv-copy svg{ width:14px; height:14px; }
 .pd-workspace[data-step="done"] .pdv-copy{ background:var(--pdb); }
 
