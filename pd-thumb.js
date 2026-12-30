@@ -115,7 +115,7 @@
     var W = m.clientWidth, H = m.clientHeight;
     if (!W) return;
     // Nest the browser window inside, leaving a #f7f7f9 backdrop around it.
-    var pad = W * 0.05;
+    var pad = W * 0.08;
     var k = (W - pad * 2) / 960;
     screen.style.setProperty('--k', k);
     screen.style.setProperty('--ox', ((W - 960 * k) / 2) + 'px');

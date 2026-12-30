@@ -575,22 +575,22 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 
 /* ---- browser frame (nested desktop window) ---- */
 .pd-thumb .pdt-frame{ position:absolute; inset:0; background:var(--pdsurf); display:flex; flex-direction:column;
-  border-radius:16px; overflow:hidden; border:1px solid #e7e7ec;
-  box-shadow:0 30px 60px -28px rgba(20,22,40,.30), 0 6px 16px -8px rgba(20,22,40,.12); }
-.pd-thumb .pdt-chrome{ display:flex; align-items:center; gap:14px; padding:12px 16px;
+  border-radius:14px; overflow:hidden; border:1px solid #e7e7ec;
+  box-shadow:0 10px 26px -18px rgba(20,22,40,.16), 0 2px 6px -4px rgba(20,22,40,.06); }
+.pd-thumb .pdt-chrome{ display:flex; align-items:center; gap:12px; padding:8px 13px;
   background:var(--pdsurf2); border-bottom:1px solid var(--pdln); flex:none; z-index:40; }
-.pd-thumb .pdt-lights{ display:flex; gap:8px; flex:none; }
-.pd-thumb .pdt-lights i{ width:12px; height:12px; border-radius:50%; background:var(--pdln2); }
+.pd-thumb .pdt-lights{ display:flex; gap:7px; flex:none; }
+.pd-thumb .pdt-lights i{ width:10px; height:10px; border-radius:50%; background:var(--pdln2); }
 .pd-thumb .pdt-omni{ flex:1; min-width:0; background:var(--pdsurf); border:1px solid var(--pdln);
-  border-radius:999px; padding:8px 16px; font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  font-size:13px; color:var(--pdmut); display:flex; align-items:center; gap:8px; overflow:hidden; white-space:nowrap; }
-.pd-thumb .pdt-omni svg{ width:13px; height:13px; flex:none; }
+  border-radius:999px; padding:5px 13px; font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-size:12px; color:var(--pdmut); display:flex; align-items:center; gap:7px; overflow:hidden; white-space:nowrap; }
+.pd-thumb .pdt-omni svg{ width:12px; height:12px; flex:none; }
 .pd-thumb .pdt-omni .u-chat{ display:none; }
 .pd-thumb[data-step="chat"] .pdt-omni .u-art{ display:none; }
 .pd-thumb[data-step="chat"] .pdt-omni .u-chat{ display:inline-flex; align-items:center; gap:8px; }
-.pd-thumb .pdt-ext{ flex:none; display:grid; place-items:center; width:34px; height:34px;
-  border-radius:9px; border:1px solid transparent; transition:background .2s ease, border-color .2s ease; }
-.pd-thumb .pdt-ext img{ width:22px; height:22px; object-fit:contain; display:block; }
+.pd-thumb .pdt-ext{ flex:none; display:grid; place-items:center; width:28px; height:28px;
+  border-radius:8px; border:1px solid transparent; transition:background .2s ease, border-color .2s ease; }
+.pd-thumb .pdt-ext img{ width:19px; height:19px; object-fit:contain; display:block; }
 .pd-thumb[data-step="click"] .pdt-ext,
 .pd-thumb[data-step="scanning"] .pdt-ext,
 .pd-thumb[data-step="result"] .pdt-ext,
