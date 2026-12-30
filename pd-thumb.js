@@ -226,8 +226,9 @@
     '</div></div>';
 
   var STEPS = [
-    ['boot', 1500],
-    ['openchrome', 800],
+    ['boot', 3000],
+    ['movechrome', 1200],
+    ['openchrome', 850],
     ['idle', 1100],
     ['point', 850],
     ['select', 1700],
