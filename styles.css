@@ -1222,9 +1222,9 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-prepare .wp-red-x{ width:22px; height:22px; border-radius:50%; border:1px solid #e3e7e0; display:inline-flex; align-items:center; justify-content:center; line-height:0; color:#5c6a62; background:transparent; cursor:default; flex:none; padding:0; }
 .pd-prepare .wp-red-x svg{ width:11px; height:11px; }
 /* hand cursor */
-.pd-prepare .pdp-cursor{ position:absolute; left:372px; top:452px; width:26px; height:auto; z-index:40; pointer-events:none;
-  transition:left .55s cubic-bezier(.4,.02,.2,1), top .55s cubic-bezier(.4,.02,.2,1); filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
-.pd-prepare .pdp-cursor .cur-hand{ display:block; width:100%; height:auto; }
+.pd-prepare .pdp-cursor{ position:absolute; left:372px; top:452px; z-index:40; pointer-events:none;
+  transition:left .55s cubic-bezier(.4,.02,.2,1), top .55s cubic-bezier(.4,.02,.2,1); filter:drop-shadow(0 1px 1.4px rgba(0,0,0,.3)); }
+.pd-prepare .pdp-cursor .cur-hand{ display:block; width:27px; height:31px; }
 
 @media (prefers-reduced-motion: reduce){
   .pd-popup .pdp-scanline, .pd-popup .pdp-spin{ animation:none !important; }
