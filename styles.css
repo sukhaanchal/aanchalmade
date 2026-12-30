@@ -321,6 +321,9 @@ body.is-home main { border-radius: 0; padding-bottom: 0; }
 .gallery figure { margin: 0; background: #f5f5f3; overflow: hidden; }
 .gallery .full { grid-column: 1 / -1; }
 .gallery .full img { width: 100%; height: auto; }
+/* feature boxes: a 2x2 grid of equal frames below the hero thumbnail */
+.gallery .box { grid-column: span 1; border-radius: 14px; }
+.gallery .pd-thumb { border-radius: 14px; }
 .gallery .full.fit { padding: 6% 8%; }
 .gallery .full.fit img { box-shadow: 0 12px 32px rgba(0,0,0,.12); }
 .gallery .half { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 6%; }
@@ -845,7 +848,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 /* ===================== Prompt Defender — activity dashboard frame ===================== */
 .pd-dash{
   --pdb:#1e3fcf; --pdbt:#e7ecfb; --pdink:#152019; --pdmut:#5c6a62; --pdfaint:#93a099;
-  --pdln:#e3e7e0; --pdsurf:#fff; --pdsurf2:#f5f7f2; --pdpaper:#eceee8;
+  --pdln:#e3e7e0; --pdsurf:#fff; --pdsurf2:#f5f7f2; --pdpaper:#f7f7f9;
   --pddang:#c0384a; --pddangt:#f9e2e5;
   position:relative; display:block !important; place-items:unset !important;
   padding:0 !important; overflow:hidden; background:var(--pdpaper) !important;
