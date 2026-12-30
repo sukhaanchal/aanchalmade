@@ -1013,7 +1013,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   --pdb:#1e3fcf; --pdink:#141412; --pdmut:#6a6a64; --pdln:#e6e6e2; --pddang:#c0384a;
   --pddangt:#f8e3e6; --pdsafe:#2f7a4d; --pdsafet:#e3f3ea;
   position:relative; display:block !important; place-items:unset !important;
-  padding:0 !important; overflow:hidden; background:#f7f7f9 !important;
+  padding:0 !important; overflow:hidden; background:#f6f6f6 !important;
   font-family:"Inter",system-ui,-apple-system,sans-serif;
 }
 .pd-workspace .pdv-screen{ position:absolute; top:0; left:0; width:760px; height:475px;
@@ -1034,7 +1034,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-workspace .pdv-help{ margin:14px 0 0; max-width:560px; font-size:13px; line-height:1.5; color:#9a9a92; }
 .pd-workspace .pdv-cols{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; min-height:0; }
 .pd-workspace .pdv-col{ display:flex; flex-direction:column; min-height:0; border:1px solid var(--pdln);
-  border-radius:14px; background:#fcfcfb; overflow:hidden; }
+  border-radius:14px; background:#fff; overflow:hidden; }
 .pd-workspace .pdv-ch{ display:flex; align-items:center; gap:10px; padding:14px 16px 0; }
 .pd-workspace .pdv-ch b{ font-size:15px; font-weight:600; color:var(--pdink); flex:1; }
 .pd-workspace .pdv-chip{ font-size:10px; font-weight:600; letter-spacing:.08em; color:#8a8a82;
@@ -1079,18 +1079,20 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .gallery .pd-review img{ width:100%; height:100%; object-fit:contain; display:block; }
 
 /* workspace frame — paste -> clean animation states */
-.pd-workspace .pdv-ph{ display:none; font-size:11.5px; font-style:italic; color:#b6b6ae; }
+.pd-workspace .pdv-ph{ display:none; font-size:11.5px; line-height:1.55; color:#9b9b92; }
+.pd-workspace .pdv-meta-done{ display:none; }
+.pd-workspace[data-step="done"] .pdv-meta-empty{ display:none; }
+.pd-workspace[data-step="done"] .pdv-meta-done{ display:inline; }
 .pd-workspace .pdv-raw, .pd-workspace .pdv-clean-txt{ display:none; }
 .pd-workspace .ccn{ display:inline; } .pd-workspace .cc0{ display:none; }
 .pd-workspace[data-step="empty"] .pdv-ph-l,
 .pd-workspace[data-step="empty"] .pdv-ph-r,
-.pd-workspace[data-step="paste"] .pdv-ph-r{ display:inline; }
+.pd-workspace[data-step="paste"] .pdv-ph-r{ display:block; }
 .pd-workspace[data-step="empty"] .ccn{ display:none; }
 .pd-workspace[data-step="empty"] .cc0{ display:inline; }
 .pd-workspace[data-step="paste"] .pdv-raw,
 .pd-workspace[data-step="scan"] .pdv-raw,
 .pd-workspace[data-step="done"] .pdv-raw{ display:block; }
-.pd-workspace[data-step="paste"] .pdv-raw{ animation:pdv-paste .7s ease; border-radius:4px; }
-@keyframes pdv-paste{ 0%{ background:rgba(30,63,207,.12); box-shadow:0 0 0 4px rgba(30,63,207,.12); } 100%{ background:transparent; box-shadow:0 0 0 4px rgba(30,63,207,0); } }
+.pd-workspace[data-step="paste"] .pdv-raw{ animation:pdv-fade .4s ease; }
 .pd-workspace[data-step="done"] .pdv-clean-txt{ display:block; animation:pdv-fade .55s ease; }
 @keyframes pdv-fade{ 0%{ opacity:0; transform:translateY(3px); } 100%{ opacity:1; transform:none; } }

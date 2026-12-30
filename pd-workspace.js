@@ -40,15 +40,15 @@
         '<div class="pdv-cols">' +
           '<div class="pdv-col">' +
             '<div class="pdv-ch"><b>Pasted text</b><span class="pdv-chip">FROM THE WEB</span></div>' +
-            '<div class="pdv-body"><span class="pdv-ph pdv-ph-l">Paste text, or drop a file\u2026</span><p class="pdv-raw">' + RAW + '</p></div>' +
+            '<div class="pdv-body"><span class="pdv-ph pdv-ph-l">Paste your text here \u2014 or upload a text document (.txt, .md) with the Upload button above.</span><p class="pdv-raw">' + RAW + '</p></div>' +
             '<div class="pdv-foot"><span class="pdv-meta"><span class="ccn">232</span><span class="cc0">0</span> / 100,000 characters</span><span class="pdv-ic">' + reset + '</span></div>' +
           '</div>' +
           '<div class="pdv-col pdv-clean">' +
             '<div class="pdv-ch"><b>Cleaned</b>' +
               '<span class="pdv-badge"><span class="bv b-scan">REVIEWING\u2026</span><span class="bv b-done">3 REDACTED</span></span>' +
             '</div>' +
-            '<div class="pdv-body"><div class="pdv-scanline"></div><span class="pdv-ph pdv-ph-r">Cleaned text appears here\u2026</span><p class="pdv-clean-txt">' + CLEAN + '</p></div>' +
-            '<div class="pdv-foot"><span class="pdv-meta">Hidden instructions removed \u00b7 secrets masked.</span>' +
+            '<div class="pdv-body"><div class="pdv-scanline"></div><span class="pdv-ph pdv-ph-r">The safe version appears here\u2026</span><p class="pdv-clean-txt">' + CLEAN + '</p></div>' +
+            '<div class="pdv-foot"><span class="pdv-meta pdv-meta-empty">No hidden instructions found.</span><span class="pdv-meta pdv-meta-done">Hidden instructions removed \u00b7 secrets masked.</span>' +
               '<span class="pdv-copy">' + copy + 'COPY</span><span class="pdv-ic pdv-dl">' + download + '</span></div>' +
           '</div>' +
         '</div>' +
