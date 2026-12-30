@@ -593,11 +593,13 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-menubar .clock{ opacity:.98; font-variant-numeric:tabular-nums; letter-spacing:.01em; }
 .pd-thumb .pdt-menubar .mb-app .mb-claude{ display:none; }
 .pd-thumb[data-step="genie"] .pdt-menubar .mb-chrome,
+.pd-thumb[data-step="movebox"] .pdt-menubar .mb-chrome,
 .pd-thumb[data-step="paste"] .pdt-menubar .mb-chrome,
 .pd-thumb[data-step="clicksend"] .pdt-menubar .mb-chrome,
 .pd-thumb[data-step="send"] .pdt-menubar .mb-chrome,
 .pd-thumb[data-step="hold"] .pdt-menubar .mb-chrome{ display:none; }
 .pd-thumb[data-step="genie"] .pdt-menubar .mb-claude,
+.pd-thumb[data-step="movebox"] .pdt-menubar .mb-claude,
 .pd-thumb[data-step="paste"] .pdt-menubar .mb-claude,
 .pd-thumb[data-step="clicksend"] .pdt-menubar .mb-claude,
 .pd-thumb[data-step="send"] .pdt-menubar .mb-claude,
@@ -609,6 +611,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-deskdim{ position:absolute; inset:0; background:rgba(10,10,25,.3); opacity:0; z-index:13;
   transition:opacity .45s ease; pointer-events:none; }
 .pd-thumb[data-step="genie"] .pdt-deskdim,
+.pd-thumb[data-step="movebox"] .pdt-deskdim,
 .pd-thumb[data-step="paste"] .pdt-deskdim,
 .pd-thumb[data-step="clicksend"] .pdt-deskdim,
 .pd-thumb[data-step="send"] .pdt-deskdim,
@@ -652,17 +655,25 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-ap{ font-size:14.5px; line-height:1.7; color:#2a332e; margin:0 0 15px; }
 .pd-thumb .pdt-bq{ margin:0; padding:3px 0 3px 16px; border-left:3px solid var(--pdln2);
   color:#4a544e; font-style:italic; font-size:14.5px; line-height:1.55; }
-.pd-thumb .pdt-selregion{ position:relative; border-radius:6px; padding:3px 6px; margin:0 -6px; }
-.pd-thumb .pdt-selregion > *{ position:relative; z-index:1; }
-.pd-thumb .pdt-selhi{ position:absolute; inset:0; z-index:0; background:rgba(30,63,207,.20);
-  border-radius:6px; transform:scaleY(0); transform-origin:top center; }
-.pd-thumb[data-step="select"] .pdt-selhi{ transform:scaleY(1); transition:transform 1.6s linear; }
+.pd-thumb .pdt-selregion{ position:relative; }
+.pd-thumb .pdt-seltext{ position:relative; z-index:1; }
+/* highlight overlay: a duplicate of the text whose inline runs carry a warm
+   selection tint (box-decoration-break clone => ragged, text-hugging shape,
+   like a real browser selection). Text itself is transparent; the real text
+   shows through the semi-transparent tint underneath. */
+.pd-thumb .pdt-selhi{ position:absolute; inset:0; z-index:2; pointer-events:none;
+  color:transparent; clip-path:inset(0 0 100% 0); }
+.pd-thumb .pdt-selhi .hl{ background:rgba(250,178,108,.62); border-radius:2px;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone;
+  padding:1px 1px; -webkit-text-fill-color:transparent; }
+.pd-thumb[data-step="select"] .pdt-selhi{ clip-path:inset(0 0 -3% 0); transition:clip-path 1.6s linear; }
 .pd-thumb[data-step="pill"] .pdt-selhi, .pd-thumb[data-step="click"] .pdt-selhi,
 .pd-thumb[data-step="scanning"] .pdt-selhi, .pd-thumb[data-step="result"] .pdt-selhi,
-.pd-thumb[data-step="copy"] .pdt-selhi{ transform:scaleY(1); }
+.pd-thumb[data-step="copy"] .pdt-selhi{ clip-path:inset(0 0 -3% 0); }
 
 /* raise/lower chrome window when Claude is open */
 .pd-thumb .pdt-chromewin{ transition:filter .4s ease; }
+.pd-thumb[data-step="movebox"] .pdt-chromewin,
 .pd-thumb[data-step="paste"] .pdt-chromewin,
 .pd-thumb[data-step="clicksend"] .pdt-chromewin,
 .pd-thumb[data-step="send"] .pdt-chromewin,
@@ -724,7 +735,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-claudewin{ left:160px; top:60px; width:680px; height:432px; z-index:15;
   transform-origin:var(--gox,50%) var(--goy,100%); opacity:0; transform:scale(.06) translateY(40px);
   transition:transform .52s cubic-bezier(.34,1.1,.5,1), opacity .4s ease; pointer-events:none; }
-.pd-thumb[data-step="genie"] .pdt-claudewin, .pd-thumb[data-step="paste"] .pdt-claudewin, .pd-thumb[data-step="clicksend"] .pdt-claudewin,
+.pd-thumb[data-step="genie"] .pdt-claudewin, .pd-thumb[data-step="movebox"] .pdt-claudewin, .pd-thumb[data-step="paste"] .pdt-claudewin, .pd-thumb[data-step="clicksend"] .pdt-claudewin,
 .pd-thumb[data-step="send"] .pdt-claudewin, .pd-thumb[data-step="hold"] .pdt-claudewin{ opacity:1; transform:none; }
 .pd-thumb .pdt-cl-title{ display:flex; align-items:center; gap:11px; padding:0 13px; height:34px;
   background:#f5f4ef; border-bottom:1px solid var(--pdln); flex:none; }
@@ -750,7 +761,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-cl-greet{ display:none; flex:1; align-items:center; justify-content:center; gap:10px;
   font-family:Georgia,"Times New Roman",serif; font-size:23px; color:var(--pdink); letter-spacing:.01em; }
 .pd-thumb .pdt-cl-greet svg{ width:26px; height:26px; flex:none; }
-.pd-thumb[data-step="genie"] .pdt-cl-greet, .pd-thumb[data-step="paste"] .pdt-cl-greet, .pd-thumb[data-step="clicksend"] .pdt-cl-greet{ display:flex; }
+.pd-thumb[data-step="genie"] .pdt-cl-greet, .pd-thumb[data-step="movebox"] .pdt-cl-greet, .pd-thumb[data-step="paste"] .pdt-cl-greet, .pd-thumb[data-step="clicksend"] .pdt-cl-greet{ display:flex; }
 
 .pd-thumb .pdt-cl-scroll{ display:none; flex:1; overflow:hidden; padding:22px 0 0; }
 .pd-thumb[data-step="send"] .pdt-cl-scroll, .pd-thumb[data-step="hold"] .pdt-cl-scroll{ display:block; }
@@ -800,6 +811,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb .pdt-dockicon .run{ position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.9); opacity:0; }
 .pd-thumb .pdt-dockicon.di-chrome .run{ opacity:1; }
 .pd-thumb[data-step="genie"] .pdt-dockicon.di-claude .run,
+.pd-thumb[data-step="movebox"] .pdt-dockicon.di-claude .run,
 .pd-thumb[data-step="paste"] .pdt-dockicon.di-claude .run,
 .pd-thumb[data-step="clicksend"] .pdt-dockicon.di-claude .run,
 .pd-thumb[data-step="send"] .pdt-dockicon.di-claude .run,
@@ -823,7 +835,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pd-thumb[data-step="scanning"] .pdt-cursor{ left:var(--scx); top:var(--scy); }
 .pd-thumb[data-step="result"] .pdt-cursor, .pd-thumb[data-step="copy"] .pdt-cursor{ left:var(--cpx); top:var(--cpy); }
 .pd-thumb[data-step="dock"] .pdt-cursor, .pd-thumb[data-step="genie"] .pdt-cursor{ left:var(--dkx); top:var(--dky); }
-.pd-thumb[data-step="paste"] .pdt-cursor{ left:var(--cix); top:var(--ciy); }
+.pd-thumb[data-step="movebox"] .pdt-cursor, .pd-thumb[data-step="paste"] .pdt-cursor{ left:var(--cix); top:var(--ciy); }
 .pd-thumb[data-step="clicksend"] .pdt-cursor, .pd-thumb[data-step="send"] .pdt-cursor, .pd-thumb[data-step="hold"] .pdt-cursor{ left:var(--snx); top:var(--sny); }
 .pd-thumb[data-step="idle"] .pdt-selhi, .pd-thumb[data-step="idle"] .pdt-cursor{ transition:none; }
 

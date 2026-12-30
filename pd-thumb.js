@@ -123,9 +123,15 @@
             '<h2 class="pdt-title">The quiet threat hiding in your copy-paste</h2>' +
             '<div class="pdt-meta">Mira Chen \u00b7 6 min read</div>' +
             '<p class="pdt-ap">Every day we paste text into AI assistants without a second thought \u2014 a line from an email, a quote from an article. Most of it is harmless. Some of it is not.</p>' +
-            '<div class="pdt-selregion"><span class="pdt-selhi"></span>' +
-              '<p class="pdt-ap">' + selBodyText + '</p>' +
-              '<blockquote class="pdt-bq">' + injLine + '</blockquote>' +
+            '<div class="pdt-selregion">' +
+              '<div class="pdt-seltext">' +
+                '<p class="pdt-ap">' + selBodyText + '</p>' +
+                '<blockquote class="pdt-bq">' + injLine + '</blockquote>' +
+              '</div>' +
+              '<div class="pdt-selhi" aria-hidden="true">' +
+                '<p class="pdt-ap"><span class="hl">' + selBodyText + '</span></p>' +
+                '<blockquote class="pdt-bq"><span class="hl">' + injLine + '</span></blockquote>' +
+              '</div>' +
             '</div>' +
           '</div></div>' +
           '<div class="pdt-pill">' +
@@ -214,6 +220,7 @@
     ['copy', 1000],
     ['dock', 1150],
     ['genie', 650],
+    ['movebox', 700],
     ['paste', 1100],
     ['clicksend', 750],
     ['send', 850],
