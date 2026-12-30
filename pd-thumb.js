@@ -75,7 +75,7 @@
 
   // ---- menu-bar status icons ----
   var mbBatt = '<svg viewBox="0 0 28 14" fill="none"><rect x="1" y="2.4" width="22" height="9.2" rx="2.6" stroke="#fff" stroke-width="1.4"/><rect x="3" y="4.4" width="15" height="5.2" rx="1.1" fill="#fff"/><path d="M25 5v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  var mbWifi = '<svg viewBox="0 0 20 15" fill="#fff"><path d="M10 3C6 3 2.5 4.6 0 7.1l2 2C4 7.1 6.9 5.8 10 5.8s6 1.3 8 3.3l2-2C17.5 4.6 14 3 10 3Z"/><path d="M10 7.9c-2.3 0-4.4.9-6 2.5l2 2c1-1 2.4-1.6 4-1.6s3 .6 4 1.6l2-2c-1.6-1.6-3.7-2.5-6-2.5Z"/><circle cx="10" cy="13" r="1.5"/></svg>';
+  var mbWifi = '<svg viewBox="0 0 20 15" fill="#fff"><path d="M10 13.6 2.75 6.35a10.25 10.25 0 0 1 14.5 0L10 13.6Z"/></svg>';
   var mbSpot = '<svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="7.6" cy="7.6" r="5"/><path d="M11.3 11.3 16 16" stroke-linecap="round"/></svg>';
   var mbCtrl = '<svg viewBox="0 0 18 18" fill="none"><rect x="1.8" y="3.2" width="14.4" height="4.8" rx="2.4" stroke="#fff" stroke-width="1.4"/><rect x="1.8" y="10" width="14.4" height="4.8" rx="2.4" stroke="#fff" stroke-width="1.4"/><circle cx="5.5" cy="5.6" r="1.5" fill="#fff"/><circle cx="12.5" cy="12.4" r="1.5" fill="#fff"/></svg>';
 
@@ -106,11 +106,13 @@
         '<b class="mb-app"><span class="mb-chrome">Chrome</span><span class="mb-claude">Claude</span></b>' +
         '<span class="mb-m">File</span><span class="mb-m">Edit</span><span class="mb-m">View</span><span class="mb-m">Window</span><span class="mb-m">Help</span>' +
         '<span class="mb-sp"></span>' +
-        '<span class="mb-ic">' + mbBatt + '</span>' +
-        '<span class="mb-ic">' + mbWifi + '</span>' +
-        '<span class="mb-ic">' + mbSpot + '</span>' +
-        '<span class="mb-ic">' + mbCtrl + '</span>' +
-        '<span class="clock">Wed 30 Dec\u2002\u20021:51 PM</span></div>' +
+        '<span class="mb-sys">' +
+          '<span class="mb-ic">' + mbBatt + '</span>' +
+          '<span class="mb-ic">' + mbWifi + '</span>' +
+          '<span class="mb-ic">' + mbSpot + '</span>' +
+          '<span class="mb-ic">' + mbCtrl + '</span>' +
+          '<span class="clock">Wed 30 Dec\u2002\u20021:51 PM</span>' +
+        '</span></div>' +
 
       // ---- Chrome window ----
       '<div class="pdt-win pdt-chromewin">' +
