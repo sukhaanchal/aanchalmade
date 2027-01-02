@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20270102c">
+  <link rel="stylesheet" href="../styles.css?v=20270102d">
 </head>
 <body class="is-home is-project">
 
@@ -41,15 +41,18 @@
         <div class="pc-browser">
           <div class="pc-bar" aria-hidden="true"><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-url">purecipher.com</span></div>
           <div class="pc-screen">
-            <video class="pc-vid pc-vid-new is-on" data-ver="new" src="../assets/pc-new.mp4?v=2" poster="../assets/pc-new-poster.jpg?v=2" muted loop autoplay playsinline preload="auto" aria-label="The rebranded PureCipher site scrolling, with its parallax hero"></video>
-            <video class="pc-vid pc-vid-old" data-ver="old" src="../assets/pc-old.mp4" poster="../assets/pc-old-poster.jpg" muted loop playsinline preload="none" aria-label="The old PureCipher site scrolling"></video>
+            <div class="pc-stage">
+              <iframe class="pc-frame-v pc-frame-new is-on" data-ver="new" src="site-new/index.html" title="Rebranded PureCipher site — scroll to explore" scrolling="yes"></iframe>
+              <iframe class="pc-frame-v pc-frame-old" data-ver="old" data-src="site-old/index.html" title="Old PureCipher site — scroll to explore" scrolling="yes"></iframe>
+            </div>
+            <span class="pc-hint">Scroll inside to explore ↕</span>
           </div>
         </div>
         <div class="pc-toggle" role="group" aria-label="Choose which version to view">
           <button type="button" class="pc-btn is-on" data-pc-ver="new" aria-pressed="true">Rebrand</button>
           <button type="button" class="pc-btn" data-pc-ver="old" aria-pressed="false">Old site</button>
         </div>
-        <p class="pc-cap">The rebranded site scrolling — watch the parallax in the hero. Tap “Old site” to see where it started.</p>
+        <p class="pc-cap">This is the real site, running live — scroll inside the window to move through it and watch the parallax in the hero. Switch to “Old site” to see where it started.</p>
       </figure>
     </div>
 
@@ -63,16 +66,25 @@
 (function () {
   var show = document.querySelector('[data-pc]');
   if (!show) return;
-  var vids = {}, btns = show.querySelectorAll('[data-pc-ver]');
-  show.querySelectorAll('.pc-vid').forEach(function (v) { vids[v.getAttribute('data-ver')] = v; });
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var screen = show.querySelector('.pc-screen');
+  var frames = {}, btns = show.querySelectorAll('[data-pc-ver]');
+  var DESIGN_W = 1440; // the width the embedded site renders at (desktop layout)
+  show.querySelectorAll('.pc-frame-v').forEach(function (f) { frames[f.getAttribute('data-ver')] = f; });
+
+  // Scale the embedded desktop-width site down to fit the screen.
+  function fit() {
+    var k = screen.clientWidth / DESIGN_W;
+    show.style.setProperty('--k', k);
+  }
+  fit();
+  if ('ResizeObserver' in window) { new ResizeObserver(fit).observe(screen); }
+  else { window.addEventListener('resize', fit); }
 
   function select(ver) {
-    Object.keys(vids).forEach(function (k) {
-      var v = vids[k], on = (k === ver);
-      v.classList.toggle('is-on', on);
-      if (on) { v.currentTime = 0; if (!reduce) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } }
-      else { v.pause(); }
+    Object.keys(frames).forEach(function (k) {
+      var f = frames[k], on = (k === ver);
+      if (on && !f.src && f.dataset.src) { f.src = f.dataset.src; } // lazy-load on first view
+      f.classList.toggle('is-on', on);
     });
     btns.forEach(function (b) {
       var on = b.getAttribute('data-pc-ver') === ver;
@@ -81,19 +93,10 @@
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { select(b.getAttribute('data-pc-ver')); }); });
 
-  // Only play the active video while it's on screen (saves battery / data).
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var active = show.querySelector('.pc-vid.is-on');
-        if (!active) return;
-        if (e.isIntersecting && !reduce) { var pr = active.play(); if (pr && pr.catch) pr.catch(function(){}); }
-        else { active.pause(); }
-      });
-    }, { threshold: 0.25 });
-    io.observe(show);
-  }
-  if (reduce) { Object.keys(vids).forEach(function (k) { vids[k].pause(); }); }
+  // Hide the "scroll inside" hint once the user interacts with the window.
+  ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
+    screen.addEventListener(ev, function () { show.classList.add('touched'); }, { once: true, passive: true });
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -150 900 900" width="900" height="900" fill="none">
+  <defs>
+    <filter id="s1" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="9" stdDeviation="13" flood-color="#0b1030" flood-opacity="0.17"/>
+    </filter>
+    <style>
+      .p{fill:#fff;stroke:rgba(26,26,26,0.07)}
+      .t{fill:#EEF0FB}
+      .i{stroke:#26337A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .ln{stroke:#C9D0E2;stroke-width:2.4;stroke-linecap:round;fill:none}
+      .tx{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:500;fill:#26337A}
+    </style>
+  </defs>
+
+  <path class="ln" d="M268 206 H330" stroke-dasharray="6 7"/>
+  <path class="ln" d="M570 206 H632" stroke-dasharray="6 7"/>
+
+  <!-- the document -->
+  <g filter="url(#s1)"><rect class="p" x="104" y="124" width="164" height="164" rx="18"/></g>
+  <g transform="translate(152,160)">
+    <path class="i" d="M8 0 H48 L68 20 V84 A8 8 0 0 1 60 92 H8 A8 8 0 0 1 0 84 V8 A8 8 0 0 1 8 0 Z"/>
+    <path class="i" d="M48 0 V20 H68"/>
+    <path class="i" d="M15 46 H53 M15 62 H53 M15 78 H38"/>
+  </g>
+
+  <!-- the scan -->
+  <g filter="url(#s1)"><rect class="p" x="330" y="104" width="240" height="204" rx="22"/></g>
+  <rect class="t" x="368" y="130" width="164" height="94" rx="14"/>
+  <g transform="translate(424,148)">
+    <path class="i" d="M26 0 L52 11 V30 C52 47 40 60 26 66 C12 60 0 47 0 30 V11 Z"/>
+    <path class="i" d="M15 32 L23 40 L39 23"/>
+  </g>
+  <rect x="368" y="244" width="110" height="12" rx="6" fill="#E4556B" opacity="0.3"/>
+  <path class="i" stroke="#E4556B" d="M498 243 L518 263 M518 243 L498 263"/>
+
+  <!-- the assistant -->
+  <g filter="url(#s1)"><rect class="p" x="632" y="124" width="164" height="164" rx="18"/></g>
+  <g transform="translate(676,160)">
+    <rect class="i" x="0" y="4" width="92" height="66" rx="15"/>
+    <path class="i" d="M26 70 L26 88 L48 70"/>
+    <path class="i" d="M22 28 H70 M22 46 H54"/>
+  </g>
+
+  <!-- chips -->
+  <g filter="url(#s1)"><rect class="p" x="72" y="408" width="756" height="110" rx="22"/></g>
+  <g transform="translate(110,436)">
+    <rect class="t" x="0" y="0" width="52" height="52" rx="14"/>
+    <path class="i" d="M16 26 L23 33 L37 19"/>
+    <text class="tx" x="68" y="33">Document scanned</text>
+  </g>
+  <path d="M358 436 V488" stroke="rgba(26,26,26,0.08)" stroke-width="2"/>
+  <g transform="translate(386,436)">
+    <rect class="t" x="0" y="0" width="52" height="52" rx="14"/>
+    <path class="i" d="M18 18 L34 34 M34 18 L18 34"/>
+    <text class="tx" x="68" y="33">Injection removed</text>
+  </g>
+  <path d="M608 436 V488" stroke="rgba(26,26,26,0.08)" stroke-width="2"/>
+  <g transform="translate(636,436)">
+    <rect class="t" x="0" y="0" width="52" height="52" rx="14"/>
+    <path class="i" d="M14 26 H38 M30 18 L38 26 L30 34"/>
+    <text class="tx" x="68" y="33">Clean handoff</text>
+  </g>
+</svg>

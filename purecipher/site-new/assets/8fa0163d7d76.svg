@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -150 900 900" width="900" height="900" fill="none">
+  <defs>
+    <filter id="s3" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="9" stdDeviation="13" flood-color="#0b1030" flood-opacity="0.17"/>
+    </filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9" fill="none" stroke="#26337A" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .p{fill:#fff;stroke:rgba(26,26,26,0.07)}
+      .t{fill:#EEF0FB}
+      .i{stroke:#26337A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .ln{stroke:#C9D0E2;stroke-width:2.4;stroke-linecap:round;fill:none}
+      .tx{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:500;fill:#26337A}
+      .cap{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:500;fill:rgba(38,51,122,0.66)}
+    </style>
+  </defs>
+
+  <!-- publish, then install -->
+  <path class="ln" d="M258 196 H330" stroke-dasharray="6 7" marker-end="url(#ar)"/>
+  <path class="ln" d="M570 196 H642" stroke-dasharray="6 7" marker-end="url(#ar)"/>
+
+  <!-- the developer -->
+  <g filter="url(#s3)"><rect class="p" x="94" y="118" width="164" height="178" rx="18"/></g>
+  <g transform="translate(130,150)">
+    <rect class="i" x="0" y="0" width="92" height="66" rx="10"/>
+    <path class="i" d="M0 18 H92"/>
+    <circle cx="12" cy="9" r="2.4" fill="#26337A" stroke="none"/>
+    <circle cx="22" cy="9" r="2.4" fill="#26337A" stroke="none"/>
+    <path class="i" d="M30 34 L22 42 L30 50 M62 34 L70 42 L62 50 M52 32 L40 52"/>
+  </g>
+  <text class="cap" x="176" y="272" text-anchor="middle">builds a tool</text>
+
+  <!-- the registry -->
+  <g filter="url(#s3)"><rect class="p" x="330" y="96" width="240" height="200" rx="22"/></g>
+  <rect class="t" x="376" y="124" width="148" height="104" rx="14"/>
+  <g transform="translate(414,146)">
+    <path class="i" d="M36 0 L72 15 L36 30 L0 15 Z"/>
+    <path class="i" d="M0 30 L36 45 L72 30"/>
+    <path class="i" d="M0 45 L36 60 L72 45"/>
+  </g>
+  <text class="tx" x="450" y="266" text-anchor="middle">Registry</text>
+
+  <!-- the person running an agent -->
+  <g filter="url(#s3)"><rect class="p" x="642" y="118" width="164" height="178" rx="18"/></g>
+  <g transform="translate(682,148)">
+    <rect class="i" x="0" y="10" width="84" height="60" rx="14"/>
+    <circle cx="26" cy="36" r="4" fill="#26337A" stroke="none"/>
+    <circle cx="58" cy="36" r="4" fill="#26337A" stroke="none"/>
+    <path class="i" d="M30 54 H54"/>
+    <path class="i" d="M42 0 V10"/>
+    <circle cx="42" cy="0" r="3.4" fill="#26337A" stroke="none"/>
+  </g>
+  <text class="cap" x="724" y="272" text-anchor="middle">runs an agent</text>
+
+  <!-- chips -->
+  <g filter="url(#s3)"><rect class="p" x="72" y="408" width="756" height="110" rx="22"/></g>
+  <g transform="translate(110,436)">
+    <rect class="t" x="0" y="0" width="52" height="52" rx="14"/>
+    <path class="i" d="M26 36 V17 M18 25 L26 17 L34 25"/>
+    <text class="tx" x="68" y="33">Published</text>
+  </g>
+  <path d="M310 436 V488" stroke="rgba(26,26,26,0.08)" stroke-width="2"/>
+  <g transform="translate(338,436)">
+    <rect class="t" x="0" y="0" width="52" height="52" rx="14"/>
+    <path class="i" d="M26 14 L38 19 V28 C38 35 32 40 26 42 C20 40 14 35 14 28 V19 Z"/>
+    <path class="i" d="M21 28 L25 32 L32 24"/>
+    <text class="tx" x="68" y="33">Checked</text>
+  </g>
+  <path d="M530 436 V488" stroke="rgba(26,26,26,0.08)" stroke-width="2"/>
+  <g transform="translate(558,436)">
+    <rect class="t" x="0" y="0" width="52" height="52" rx="14"/>
+    <path class="i" d="M26 16 V35 M18 27 L26 35 L34 27"/>
+    <text class="tx" x="68" y="33">Installed with its policy</text>
+  </g>
+</svg>

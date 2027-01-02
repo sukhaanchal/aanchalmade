@@ -1245,9 +1245,15 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   letter-spacing: .02em; color: #8a8a86; background: #fff; border: 1px solid rgba(0,0,0,.06);
   padding: 4px 16px; border-radius: 999px; }
 .pc-show .pc-screen { position: relative; aspect-ratio: 16 / 9; background: #0b0f1c; overflow: hidden; }
-.pc-show .pc-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-  opacity: 0; transition: opacity .45s ease; pointer-events: none; }
-.pc-show .pc-vid.is-on { opacity: 1; }
+.pc-show .pc-stage { position: absolute; inset: 0; }
+.pc-show .pc-frame-v { position: absolute; top: 0; left: 0; width: 1440px; height: 810px; border: 0;
+  transform-origin: top left; transform: scale(var(--k, 0.5)); display: none; background: #0b0f1c; }
+.pc-show .pc-frame-v.is-on { display: block; }
+.pc-show .pc-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3;
+  font: 600 10px/1 "Geist Mono", var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  background: rgba(10,10,10,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  padding: 7px 13px; border-radius: 999px; pointer-events: none; transition: opacity .3s ease; }
+.pc-show.touched .pc-hint { opacity: 0; }
 .pc-show .pc-toggle { display: inline-flex; gap: 3px; margin-top: 14px; padding: 3px;
   background: #ededea; border-radius: 999px; }
 .pc-show .pc-btn { appearance: none; border: 0; cursor: pointer; background: transparent; color: #6a6a66;
@@ -1255,4 +1261,3 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   padding: 9px 16px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
 .pc-show .pc-btn.is-on { background: #16161a; color: #fff; }
 .pc-show .pc-cap { margin: 10px 2px 0; font: 400 13px/1.45 var(--sans, inherit); color: var(--muted); }
-@media (prefers-reduced-motion: reduce){ .pc-show .pc-vid { transition: none; } }
