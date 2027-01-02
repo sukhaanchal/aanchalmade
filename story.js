@@ -7,7 +7,7 @@
   `image` is shown while a project has no video yet. Without a video, the reel shows a placeholder frame.
 */
 const STORY_REELS = [
-  { id: 'prompt-defender',    title: 'Prompt Defender',    line: 'AI security, designed for people', page: 'prompt-defender/', video: 'assets/design-story.mp4' },
+  { id: 'prompt-defender',    title: 'Prompt Defender',    line: 'AI security, designed for people', page: 'prompt-defender/', video: 'assets/prompt-defender.mp4' },
   { id: 'purecipher',         title: 'PureCipher',         line: 'Website branding & revamp', page: 'purecipher/', video: 'assets/design-story.mp4' },
   { id: 'mareechi',           title: 'Mareechi',           line: 'A Vedic astrology app', page: 'mareechi/', video: 'assets/design-story.mp4' },
   { id: 'compra-surveys',     title: 'Compra Surveys',     line: 'Designing feedback that people finish', page: 'compra-surveys/', video: 'assets/design-story.mp4' },
