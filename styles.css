@@ -1293,13 +1293,14 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 @media (prefers-reduced-motion: reduce){
   .pc-show .pc-cue-hand { animation: none; transform: rotate(-18deg); }
   .pc-show .pc-cue-arrows { animation: none; } }
-.pc-show .pc-toggle { display: inline-flex; gap: 3px; margin-top: 14px; padding: 3px;
+.pc-show .pc-toolbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.pc-show .pc-toggle { display: inline-flex; gap: 3px; margin-top: 0; padding: 3px;
   background: #ededea; border-radius: 999px; }
 .pc-show .pc-btn { appearance: none; border: 0; cursor: pointer; background: transparent; color: #6a6a66;
   font: 600 11px/1 "Geist Mono", var(--mono); letter-spacing: .1em; text-transform: uppercase;
   padding: 9px 16px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
 .pc-show .pc-btn.is-on { background: #16161a; color: #fff; }
-.pc-show .pc-cap { margin: 10px 2px 0; font: 400 13px/1.45 var(--sans, inherit); color: var(--muted); }
+.pc-show .pc-cap { margin: 12px 2px 0; font: 400 12px/1.4 var(--sans, inherit); color: var(--muted); }
 
 /* ============ Home card: PureCipher browser mockup on a colored mat ============ */
 .home .card .pic.pc-mock { background: #efe7ff !important; padding: clamp(16px, 4.2%, 30px);

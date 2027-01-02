@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20270102u">
+  <link rel="stylesheet" href="../styles.css?v=20270102v">
 </head>
 <body class="is-home is-project">
 
@@ -38,6 +38,12 @@
     <!-- RIGHT: the site scrolling (real parallax), with a toggle between the rebrand and the old site. -->
     <div class="gallery gallery--bento">
       <figure class="full pc-show" data-pc>
+        <div class="pc-toolbar">
+          <div class="pc-toggle" role="group" aria-label="Choose which version to view">
+            <button type="button" class="pc-btn is-on" data-pc-ver="new" aria-pressed="true">Rebrand</button>
+            <button type="button" class="pc-btn" data-pc-ver="old" aria-pressed="false">Old site</button>
+          </div>
+        </div>
         <div class="pc-mat">
         <div class="pc-browser">
           <div class="pc-bar" aria-hidden="true"><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-url">purecipher.com</span></div>
@@ -56,11 +62,7 @@
           </div>
         </div>
         </div>
-        <div class="pc-toggle" role="group" aria-label="Choose which version to view">
-          <button type="button" class="pc-btn is-on" data-pc-ver="new" aria-pressed="true">Rebrand</button>
-          <button type="button" class="pc-btn" data-pc-ver="old" aria-pressed="false">Old site</button>
-        </div>
-        <p class="pc-cap">This is the real site, running live — scroll inside the window to move through it and watch the parallax in the hero. Switch to “Old site” to see where it started.</p>
+        <p class="pc-cap">Scroll to see the website.</p>
       </figure>
       <figure class="g-dash pc-embed" data-embed>
         <iframe class="pc-embed-frame" src="site-new/trustarc.html?v=4" title="PureCipher TrustArc page — scroll to explore" scrolling="yes"></iframe>
