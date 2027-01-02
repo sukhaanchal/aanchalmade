@@ -1235,9 +1235,11 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 
 /* ============ Site-scroll showcase: browser frame + version toggle (PureCipher) ============ */
 .gallery .pc-show { grid-column: 1 / -1; background: transparent; overflow: visible; display: block; }
-/* note cards below the embed (same treatment as the Prompt Defender page) */
-.gallery .pc-note { aspect-ratio: 5 / 4; }
-@media (max-width: 699px){ .gallery .pc-note { aspect-ratio: 4 / 3; } }
+/* placeholder tiles in the PureCipher bento — swap for real images later */
+.gallery--bento .pc-ph { background: #f0f0ee; border: 2px dashed #cfcfca; border-radius: 14px;
+  display: grid; place-items: center; text-align: center; padding: 16px; }
+.gallery--bento .pc-ph span { font: 600 11px/1.6 "Geist Mono", var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; color: #a3a39e; max-width: 22ch; }
 .pc-show .pc-browser { border-radius: 14px; overflow: hidden; background: #fff;
   box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 48px rgba(20,24,40,.16); border: 1px solid rgba(0,0,0,.07); }
 .pc-show .pc-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px;
