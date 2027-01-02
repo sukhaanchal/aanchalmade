@@ -1244,7 +1244,7 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pc-show .pc-url { margin: 0 auto; transform: translateX(-16px); font: 500 11px/1 "Geist Mono", var(--mono);
   letter-spacing: .02em; color: #8a8a86; background: #fff; border: 1px solid rgba(0,0,0,.06);
   padding: 4px 16px; border-radius: 999px; }
-.pc-show .pc-screen { position: relative; aspect-ratio: 16 / 10; background: #0b0f1c; overflow: hidden; }
+.pc-show .pc-screen { position: relative; aspect-ratio: 16 / 9; background: #0b0f1c; overflow: hidden; }
 .pc-show .pc-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
   opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 .pc-show .pc-vid.is-on { opacity: 1; }
