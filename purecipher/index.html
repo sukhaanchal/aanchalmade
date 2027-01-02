@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20270102r">
+  <link rel="stylesheet" href="../styles.css?v=20270102s">
 </head>
 <body class="is-home is-project">
 
@@ -61,13 +61,8 @@
         <p class="pc-cap">This is the real site, running live — scroll inside the window to move through it and watch the parallax in the hero. Switch to “Old site” to see where it started.</p>
       </figure>
       <figure class="g-dash pc-embed" data-embed>
-        <div class="pc-browser">
-          <div class="pc-bar" aria-hidden="true"><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-url">purecipher.com/trustarc</span></div>
-          <div class="pc-screen">
-            <iframe class="pc-embed-frame" src="site-new/trustarc.html" title="PureCipher TrustArc page — scroll to explore" scrolling="yes"></iframe>
-            <span class="pc-embed-hint">Scroll ↕</span>
-          </div>
-        </div>
+        <iframe class="pc-embed-frame" src="site-new/trustarc.html" title="PureCipher TrustArc page — scroll to explore" scrolling="yes"></iframe>
+        <span class="pc-embed-hint">Scroll ↕</span>
       </figure>
       <figure class="g-notes pd-notes">
         <div class="pdn-paper">
@@ -85,7 +80,10 @@
           <div class="pdn-sign"><b>[Name]</b><span>[Role]</span></div>
         </div>
       </figure>
-      <figure class="g-work pc-ph" aria-hidden="true"><span>Your image — e.g. logo / colours / before-after</span></figure>
+      <figure class="g-work pc-embed" data-embed>
+        <iframe class="pc-embed-frame" src="site-new/omniseal.html" title="PureCipher OmniSeal page — scroll to explore" scrolling="yes"></iframe>
+        <span class="pc-embed-hint">Scroll ↕</span>
+      </figure>
     </div>
 
   </div>
@@ -148,9 +146,9 @@
 
   // Live page embeds inside bento tiles (e.g. the TrustArc page): scale to desktop width + scrollable.
   document.querySelectorAll('[data-embed]').forEach(function (fig) {
-    var scr = fig.querySelector('.pc-screen');
+    var scr = fig.querySelector('.pc-screen') || fig;
     var frame = fig.querySelector('.pc-embed-frame');
-    if (!scr || !frame) return;
+    if (!frame) return;
     function efit() { fig.style.setProperty('--k', scr.clientWidth / DESIGN_W); }
     efit();
     if ('ResizeObserver' in window) { new ResizeObserver(efit).observe(scr); }
