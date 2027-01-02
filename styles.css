@@ -1249,8 +1249,8 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 .pc-show .pc-frame-v { position: absolute; top: 0; left: 0; width: 1440px; height: 810px; border: 0;
   transform-origin: top left; transform: scale(var(--k, 0.5)); display: none; background: #0b0f1c; }
 .pc-show .pc-frame-v.is-on { display: block; }
-.pc-show .pc-scrollcue { position: absolute; left: 50%; bottom: 20%; transform: translateX(-50%); z-index: 4;
-  display: flex; flex-direction: column; align-items: center; gap: 11px; pointer-events: none;
+.pc-show .pc-scrollcue { position: absolute; right: 20px; bottom: 18px; z-index: 4;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 11px; pointer-events: none;
   transition: opacity .4s ease; }
 .pc-show.touched .pc-scrollcue { opacity: 0; }
 .pc-show .pc-cue-tip { font: 600 11px/1 "Geist Mono", var(--mono); letter-spacing: .12em; text-transform: uppercase;
