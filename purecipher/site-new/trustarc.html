@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustARC - Onboard Judgment for Autonomous Systems | PureCipher</title>
+<meta name="description" content="TrustARC gives an autonomous system onboard judgment: it recognises more than a fixed list, changes while deployed, and reasons on board with no link home.">
+<!-- canonical + link previews -->
+<link rel="canonical" href="https://purecipher.com/trustarc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PureCipher">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://purecipher.com/trustarc">
+<meta property="og:title" content="TrustARC - Onboard Judgment for Autonomous Systems | PureCipher">
+<meta property="og:description" content="TrustARC gives an autonomous system onboard judgment: it recognises more than a fixed list, changes while deployed, and reasons on board with no link home.">
+<meta property="og:image" content="https://purecipher.com/assets/og-df11e386c928.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TrustARC - Onboard Judgment for Autonomous Systems | PureCipher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrustARC - Onboard Judgment for Autonomous Systems | PureCipher">
+<meta name="twitter:description" content="TrustARC gives an autonomous system onboard judgment: it recognises more than a fixed list, changes while deployed, and reasons on board with no link home.">
+<meta name="twitter:image" content="https://purecipher.com/assets/og-df11e386c928.png">
+<!-- /canonical + link previews -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "SoftwareApplication",
+    "Product"
+   ],
+   "@id": "https://purecipher.com/trustarc#product",
+   "name": "TrustARC",
+   "url": "https://purecipher.com/trustarc",
+   "description": "TrustARC gives an autonomous system onboard judgment: it recognises more than a fixed list, changes while deployed, and reasons on board with no link home.",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Cross-platform",
+   "publisher": {
+    "@id": "https://purecipher.com/#organization"
+   },
+   "provider": {
+    "@id": "https://purecipher.com/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://purecipher.com/#website"
+   },
+   "isRelatedTo": [
+    {
+     "@id": "https://purecipher.com/nbc#product"
+    },
+    {
+     "@id": "https://purecipher.com/securemcp#product"
+    },
+    {
+     "@id": "https://purecipher.com/zeai#product"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<!-- Google tag (gtag.js) --><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<script src="assets/consent-76d6e083ce64.js" defer></script>
+<script src="assets/scramble-88e93b80961f.js" defer></script>
+
+<script src="assets/8fe7df74405f.js"></script>
+<style>
+/* ── sticky header ──────────────────────────────────────────────────────
+   Pinned with fixed. The bar appears only once the page has moved, so the
+   hero stays clean at rest. */
+nav[data-m] {
+  position: fixed !important; top: 0; left: 0; right: 0;
+  z-index: 900 !important;
+  transition: background-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
+}
+/* The bar only needs a surface where it has links to carry. On a phone it
+   holds the mark and the hamburger, so it stays transparent and the page
+   shows through; each page keeps its own nav colours there. */
+/* Nav colours adapt to the section behind the bar (JS sets on-dark / on-light
+   at every width). Transparent at rest; a frosted-glass bar — tinted DARK over
+   dark sections, LIGHT over light sections — fades in on scroll. */
+nav[data-m].on-dark > a > span,
+nav[data-m].on-dark [data-m$="nav-links"],
+nav[data-m].on-dark [data-m$="nav-links"] > a,
+nav[data-m].on-dark [data-m$="nav-links"] > div,
+nav[data-m].on-dark [data-m$="nav-login"] { color: #ffffff !important; }
+nav[data-m].on-dark [data-m$="nav-login"] { border-color: rgba(255,255,255,0.4) !important; }
+nav[data-m].on-dark [data-m$="hamburger"] span { background: #ffffff !important; }
+nav[data-m].on-light > a > span,
+nav[data-m].on-light [data-m$="nav-links"],
+nav[data-m].on-light [data-m$="nav-links"] > a,
+nav[data-m].on-light [data-m$="nav-links"] > div,
+nav[data-m].on-light [data-m$="nav-login"] { color: #1a1a1a !important; }
+nav[data-m].on-light [data-m$="nav-login"] { border-color: rgba(26,26,26,0.35) !important; }
+nav[data-m].on-light [data-m$="hamburger"] span { background: #1a1a1a !important; }
+/* Nav-link hover: a dimmed tone of the current colour instead of the inline
+   flip to black, which disappears over a dark section. Not applied to the
+   dropdown-panel items, which keep their own (white-panel) hover. */
+nav[data-m].on-dark [data-m$="nav-links"] a:not(.sol-item):hover { color: rgba(255,255,255,0.6) !important; }
+nav[data-m].on-light [data-m$="nav-links"] a:not(.sol-item):hover { color: rgba(26,26,26,0.55) !important; }
+nav[data-m].is-stuck.on-dark {
+  background: rgba(14,14,16,0.5) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  box-shadow: none !important;
+}
+nav[data-m].is-stuck.on-light {
+  background: rgba(244,244,246,0.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  nav[data-m] { transition: none; }
+}
+</style>
+<script>
+(function () {
+  // Injected in <head>, so the nav does not exist yet: look it up lazily, and
+  // again if the component runtime has since replaced the node.
+  var nav = null;
+  function find() {
+    if (!nav || !nav.isConnected) nav = document.querySelector('nav[data-m]');
+    return nav;
+  }
+  var queued = false;
+  function update() {
+    queued = false;
+    var el = find();
+    if (!el) return;
+    var past = (window.scrollY || document.documentElement.scrollTop || 0) > 8;
+    if (el.classList.contains('is-stuck') !== past) el.classList.toggle('is-stuck', past);
+    tone(el);
+  }
+
+  // What is under the bar? The frosted-glass bar is tinted to the section at
+  // every width, so the colour behind it is sampled on desktop and mobile alike.
+  function tone(el) {
+    // The open menu is a near-white sheet directly under the bar. It is
+    // display:flex either way and hidden with opacity, so openness is read
+    // off pointer-events, which is none while it is shut.
+    var ov = document.querySelector('[data-m$="mobile-nav"]');
+    if (ov) {
+      var ocs = getComputedStyle(ov);
+      var shut = ocs.display === 'none' || ocs.visibility === 'hidden'
+        || (ocs.pointerEvents === 'none' && parseFloat(ocs.opacity) < 0.5);
+      if (!shut) {
+        el.classList.remove('on-dark');
+        el.classList.add('on-light');
+        return;
+      }
+    }
+    var r = el.getBoundingClientRect();
+    var x = Math.round(r.left + 28), y = Math.round(r.top + r.height / 2);
+    var vis = el.style.visibility;
+    el.style.visibility = 'hidden';
+    // Decorative layers opt out of hit-testing; force it on so the sample
+    // finds the layer that is actually painted under the bar.
+    var pe = document.createElement('style');
+    pe.textContent = '*{pointer-events:auto!important}';
+    document.head.appendChild(pe);
+    var node = document.elementFromPoint(x, y);
+    pe.remove();
+    el.style.visibility = vis;
+    var dark = null;
+    while (node && dark === null) {
+      var cs = getComputedStyle(node);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') { dark = true; break; }
+      var m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
+      if (m) {
+        var p = m[1].split(',').map(parseFloat);
+        if (p.length < 4 || p[3] > 0.5) {
+          dark = (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]) < 140;
+          break;
+        }
+      }
+      node = node.parentElement;
+    }
+    // An iframe or canvas reports no background of its own; those are the
+    // dark illustration bands, so default to the light-on-dark treatment.
+    if (dark === null) dark = true;
+    el.classList.toggle('on-dark', dark);
+    el.classList.toggle('on-light', !dark);
+  }
+  // Scroll fires far more often than the class needs to change, so the work
+  // is coalesced into one frame.
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // Some pages scroll an inner container, which never reaches window.
+  // Scroll does not bubble but it does capture, so this sees them all.
+  document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+  // Opening the menu does not scroll, so re-check after a click; twice,
+  // to catch the state once any open/close transition has settled.
+  document.addEventListener('click', function () {
+    onScroll(); setTimeout(onScroll, 60); setTimeout(onScroll, 320);
+  }, true);
+  window.addEventListener('resize', onScroll, { passive: true });
+  document.addEventListener('DOMContentLoaded', onScroll);
+  window.addEventListener('load', onScroll);
+  // The component runtime re-renders parts of the page after load, and a
+  // replacement nav arrives without the class. Watching the tree puts it back
+  // without waiting for the next scroll.
+  if (window.MutationObserver) {
+    var start = function () {
+      new MutationObserver(onScroll).observe(document.body, { childList: true, subtree: true });
+      onScroll();
+    };
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start);
+  }
+  update();
+})();
+</script>
+
+
+<style>
+/* ── doc-spine sections ──────────────────────────────────────────────────
+   A fixed 240px label column leaves nothing for the copy once the viewport
+   narrows, so the label sits above the text instead of beside it, and the
+   section gutters come in with it. */
+@media (max-width: 1200px) and (min-width: 1025px) {
+  [data-m="tarc-breaks-grid"], [data-m="tarc-adds-grid"],
+  [data-m="tarc-sits-grid"], [data-m="tarc-runs-grid"] {
+    grid-template-columns: 160px minmax(0, 1fr) !important;
+    gap: 44px !important;
+  }
+  [data-m="tarc-breaks"], [data-m="tarc-adds"],
+  [data-m="tarc-sits"], [data-m="tarc-runs"] { padding: 90px 60px !important; }
+}
+@media (max-width: 1024px) {
+  [data-m="tarc-breaks-grid"], [data-m="tarc-adds-grid"],
+  [data-m="tarc-sits-grid"], [data-m="tarc-runs-grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+  [data-m="tarc-breaks"], [data-m="tarc-adds"],
+  [data-m="tarc-sits"], [data-m="tarc-runs"] { padding: 64px 24px !important; }
+}
+</style>
+
+<style>
+/* ── the ocean scene ─────────────────────────────────────────────────────
+   The hero is a stack of absolutely positioned layers placed as a
+   percentage of the stage box, so the whole composition scales with the
+   viewport instead of being laid out. */
+[data-m="layer"] { position: absolute; transform: translate(-50%, -50%); height: auto; pointer-events: none; user-select: none; }
+@keyframes dashflow { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-m="links"] g { animation: none !important; }
+}
+@media (max-width: 1024px) {
+  [data-m="soar-hero-copy"] { top: 96px !important; left: 24px !important; right: 24px !important; max-width: none !important; gap: 20px !important; margin-top: 0 !important; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  [data-m="soar-hero-copy"] { top: 128px !important; left: 60px !important; right: 60px !important; }
+}
+/* The ocean "links" SVG uses a 960-wide viewBox, so its 2px dotted strokes
+   shrink below 1px once the illustration scales down on a phone and disappear.
+   Thicken the stroke at small widths so the dotted connection lines stay visible. */
+@media (max-width: 600px) {
+  [data-m="links"] line { stroke-width: 5 !important; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  [data-m="links"] line { stroke-width: 3.5 !important; }
+}
+</style>
+
+<style>[aria-label*="consent" i]{display:none!important}</style><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(a)e.preventDefault();},true);</script></head>
+<body>
+
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/a04fc7ed18a8.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/6ee678c33f38.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/a8c4bd7cd707.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/60c06664b5a9.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fccca918fea4.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/aebf2ab4a4ce.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/a2e2c783ca6f.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/46dd4cdca58c.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/8db00ff46c67.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/a28eb6d3ccb5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/c940764593d0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fccca918fea4.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/aebf2ab4a4ce.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/a2e2c783ca6f.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/46dd4cdca58c.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/8db00ff46c67.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/a28eb6d3ccb5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/c940764593d0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fccca918fea4.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/aebf2ab4a4ce.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/a2e2c783ca6f.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/46dd4cdca58c.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/8db00ff46c67.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/a28eb6d3ccb5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/c940764593d0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fccca918fea4.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/aebf2ab4a4ce.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/a2e2c783ca6f.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/46dd4cdca58c.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/8db00ff46c67.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/a28eb6d3ccb5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/c940764593d0.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/9343de2ca5d9.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/4995a9a43ac6.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/49c3da6c9a2b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/d44eb1936043.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/9c38cb2d0d2d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/2c32b9b3ee35.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/9343de2ca5d9.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/4995a9a43ac6.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/49c3da6c9a2b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/d44eb1936043.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/9c38cb2d0d2d.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/2c32b9b3ee35.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<script src="assets/978450a5e763.js"></script>
+<script src="assets/fff26d081c8d.js"></script>
+<style>
+  body { margin: 0; background: #000000; font-family: 'Inter', system-ui, sans-serif; color: #1a1a1a; }
+  a { color: inherit; text-decoration: none; }
+  a.os-tertiary:hover .os-tert-arrow { opacity: 1 !important; transform: translate(0, 0) !important; }
+  a.os-tertiary:hover { border-bottom-color: rgba(255,255,255,0.7) !important; }
+  a.os-tertiary:hover .os-tert-label { border-bottom-color: transparent !important; }
+  a:hover { color: rgba(26,26,26,0.6); }
+  footer a:hover { color: rgba(255,255,255,0.6); }
+  #solutions-menu .sol-panel { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 200ms ease, transform 220ms cubic-bezier(0.2,0.7,0.2,1); }
+  #solutions-menu.open .sol-panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #solutions-menu.open .sol-chev { transform: rotate(180deg); }
+  #solutions-menu .sol-chev { transition: transform 200ms ease; }
+  #secure-comms-menu .sc-panel { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 200ms ease, transform 220ms cubic-bezier(0.2,0.7,0.2,1); }
+  #secure-comms-menu.open .sc-panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #secure-comms-menu.open .sc-chev { transform: rotate(180deg); }
+  #secure-comms-menu .sc-chev { transition: transform 200ms ease; }
+  #company-menu .co-panel { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 200ms ease, transform 220ms cubic-bezier(0.2,0.7,0.2,1); }
+  #company-menu.open .co-panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #company-menu.open .co-chev { transform: rotate(180deg); }
+  #company-menu .co-chev { transition: transform 200ms ease; }
+  #consumer-menu .cons-panel { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 200ms ease, transform 220ms cubic-bezier(0.2,0.7,0.2,1); }
+  #consumer-menu.open .cons-panel { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #consumer-menu.open .cons-chev { transform: rotate(180deg); }
+  #consumer-menu .cons-chev { transition: transform 200ms ease; }
+  #solutions-menu .sol-item:hover { background: rgba(26,26,26,0.04); }
+  #os-faq .os-faq-item { transition: background 300ms cubic-bezier(0.22,1,0.36,1); }
+  [data-m="os-hamburger"] { display: none; margin-left: auto; }
+  [data-m="os-nav-links"] { display: flex; }
+  [data-m$="nav-login"] { display: inline-flex; }
+  .os-primary-cta {
+    position: relative;
+    background-color: #1567FE;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.07) 88.5%, rgba(255,255,255,0.18) 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.30),
+      inset 2px 0 0 rgba(255,255,255,0.24),
+      inset -2px 0 0 rgba(255,255,255,0.24),
+      inset 0 1px 0 rgba(6,32,102,1),
+      inset 0 -1px 0 rgba(6,32,102,1);
+    transition: background-color 140ms ease, box-shadow 140ms ease, background-image 140ms ease;
+  }
+  .os-primary-cta::before, .os-primary-cta::after { content: none; }
+  .os-tertiary-cta {
+    background-color: rgba(26,26,26,0.06);
+    color: #1a1a1a;
+    border-radius: 12px;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .os-tertiary-cta:hover { background-color: rgba(26,26,26,0.10); color: #1a1a1a; }
+  .os-tertiary-cta:active { background-color: rgba(26,26,26,0.14); color: #1a1a1a; }
+  .os-secondary-cta {
+    position: relative;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 #E3E3E3,
+      inset 1px 0 0 #E3E3E3,
+      inset -1px 0 0 #E3E3E3,
+      inset 0 -1px 0 #B5B5B5;
+    transition: background-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+  }
+  .os-secondary-cta:hover {
+    color: #1a1a1a;
+    background-color: #FAFAFA;
+    box-shadow:
+      inset 0 1px 0 #EBEBEB,
+      inset 1px 0 0 #EBEBEB,
+      inset -1px 0 0 #EBEBEB,
+      inset 0 -1px 0 #CCCCCC;
+  }
+  .os-secondary-cta:active {
+    color: #1a1a1a;
+    background-color: #CCCCCC;
+    box-shadow:
+      inset 0 2px 3px rgba(26,26,26,0.20),
+      inset 1px 0 2px rgba(26,26,26,0.12),
+      inset -1px 0 2px rgba(26,26,26,0.12);
+  }
+  .os-primary-cta:hover {
+    color: #ffffff;
+    background-color: #0F4FD1;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.07) 88.5%, rgba(255,255,255,0.18) 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,0.28),
+      inset 2px 0 0 rgba(255,255,255,0.22),
+      inset -2px 0 0 rgba(255,255,255,0.22),
+      inset 0 1px 0 rgba(4,22,74,1),
+      inset 0 -1px 0 rgba(4,22,74,1);
+    transform: none;
+  }
+  .os-primary-cta:active {
+    color: #ffffff;
+    background-color: #1567FE;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%);
+    box-shadow: inset 0 3px 0 rgba(4,22,74,1);
+    transform: none;
+  }
+  #os-faq .os-faq-answer-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22,1,0.36,1), margin-top 520ms cubic-bezier(0.22,1,0.36,1);
+    overflow: hidden;
+    margin-top: 0;
+    will-change: grid-template-rows;
+  }
+  #os-faq .os-faq-answer-wrap > .os-faq-answer {
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 320ms cubic-bezier(0.22,1,0.36,1), transform 460ms cubic-bezier(0.22,1,0.36,1);
+    transition-delay: 0ms;
+  }
+  #os-faq .os-faq-item[data-open="true"] .os-faq-answer-wrap { grid-template-rows: 1fr; margin-top: 12px; }
+  #os-faq .os-faq-item[data-open="true"] .os-faq-answer-wrap > .os-faq-answer {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 120ms;
+  }
+  #os-faq .os-faq-icon { transition: transform 460ms cubic-bezier(0.22,1,0.36,1); }
+  #os-faq .os-faq-item[data-open="true"] .os-faq-icon { transform: rotate(135deg); }
+
+</style>
+<script>
+  document.addEventListener('click', function(e) {
+    var menu = document.getElementById('solutions-menu');
+    if (!menu) return;
+    var toggle = e.target.closest && e.target.closest('#solutions-toggle');
+    if (toggle) { e.preventDefault(); menu.classList.toggle('open'); return; }
+    if (!e.target.closest || !e.target.closest('#solutions-menu')) { menu.classList.remove('open'); }
+  });
+</script>
+<style>
+  @keyframes seal-glow { 0%,100% { box-shadow: 0 0 40px 4px rgba(15,121,255,0.18), 0 20px 60px rgba(26,26,26,0.35); } 50% { box-shadow: 0 0 60px 8px rgba(15,121,255,0.32), 0 20px 60px rgba(26,26,26,0.35); } }
+  @keyframes dash-flow { to { stroke-dashoffset: -24; } }
+
+  /* ============ MOBILE + TABLET ============ */
+  @media (max-width: 1024px) {
+    /* NAV */
+    [data-m="os-nav"] { padding: 12px 20px !important; }
+    [data-m="os-nav-links"] { display: none !important; }
+    nav[data-m] [data-m$="nav-login"] { display: none !important; }
+    [data-m="os-hamburger"] { display: flex !important; }
+    [data-m="os-mobile-nav"] { padding-left: 24px !important; padding-right: 24px !important; }
+
+    /* HERO */
+    [data-m="os-hero"] { padding: 0 !important; min-height: 0 !important; height: 538px !important; overflow: hidden !important; }
+    [data-m="soar-hero-copy"] { padding: 32px 0 64px !important; }
+    [data-m="os-hero-grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-m="soar-hero-copy"] h1 { font-size: 32px !important; }
+    [data-m="os-hero-building"] { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 150% !important; max-width: none !important; margin-left: -25% !important; margin-right: 0 !important; }
+    /* Drone/camera scene: stack illustration -> copy -> illustration -> copy */
+    [data-m="soar-scene"] { display: flex !important; flex-direction: column !important; }
+    [data-m="soar-drone-illo"] { order: 1 !important; aspect-ratio: 4 / 3 !important; transform: translateX(22%) scale(1.5) !important; transform-origin: center center !important; }
+    [data-m="soar-drone-copy"] { position: static !important; order: 2 !important; top: auto !important; right: auto !important; left: auto !important; transform: none !important; max-width: none !important; padding: 24px 24px 40px !important; }
+    [data-m="soar-camera-illo"] { order: 3 !important; margin-top: 8px !important; aspect-ratio: 4 / 3 !important; transform: translateX(-22%) scale(1.9) !important; transform-origin: 72% 44% !important; }
+    [data-m="soar-camera-copy"] { position: static !important; order: 4 !important; top: auto !important; left: auto !important; right: auto !important; transform: none !important; max-width: none !important; padding: 24px 24px 48px !important; }
+
+    /* DARK VIDEO SECTION */
+    [data-m="os-video-section"] { padding: 64px 24px 80px !important; }
+    [data-m="os-illus-section"] { padding: 0 !important; }
+    [data-m="os-video-grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    /* Two-engines diagrams: JS (_fitEngineDiagrams) renders each iframe at desktop
+       width and scales it down evenly so the console keeps its proportions. */
+    [data-m="os-video-grid"] > div > div:first-child { overflow: hidden !important; }
+    [data-m="os-video-section"] h2 { font-size: 28px !important; }
+    [data-m="os-video-section"] div[style*="sticky"] { position: static !important; }
+    [data-m="os-video-frame"] { width: 100% !important; margin-right: 0 !important; border-radius: 16px !important; }
+    [data-m="os-video-titlebar"] { padding: 10px 14px !important; }
+    [data-m="os-video-titlebar"] > div { width: 10px !important; height: 10px !important; }
+    [data-m="os-video-frame"] > div:last-child { aspect-ratio: 1120/700 !important; }
+    [data-m="os-video-frame"] > div:last-child iframe { width: 100% !important; height: 100% !important; }
+
+    /* SEALING THE CHAIN */
+    [data-m="os-chain-section"] { padding: 64px 24px 80px !important; }
+    [data-m="os-chain-grid"] { grid-template-columns: 1fr !important; gap: 40px !important; }
+    [data-m="os-chain-section"] h2 { font-size: 28px !important; }
+    [data-m="os-chain-section"] div[style*="sticky"] { position: static !important; }
+    [data-m="os-steps-grid"] { grid-template-columns: 1fr 1fr !important; gap: 0 !important; }
+    [data-m="os-steps-grid"] > div { padding: 24px 0 !important; min-height: auto !important; gap: 20px !important; border-left: none !important; border-top: none !important; }
+    /* plus-shaped grid: vertical centre line */
+    [data-m="os-steps-grid"] > div:nth-child(odd) { padding-right: 16px !important; }
+    [data-m="os-steps-grid"] > div:nth-child(even) { border-left: 1px solid rgba(26,26,26,0.08) !important; padding-left: 16px !important; }
+    /* plus-shaped grid: horizontal lines between the three rows */
+    [data-m="os-steps-grid"] > div:nth-child(n+3) { border-top: 1px solid rgba(26,26,26,0.08) !important; padding-top: 24px !important; }
+    [data-m="os-steps-grid"] > div img, [data-m="os-steps-grid"] > div svg { width: 132px !important; height: 132px !important; }
+    [data-m="os-steps-grid"] > div p { font-size: 12px !important; }
+    [data-m="os-steps-grid"] > div [style*="font-size: 14px"] { font-size: 13px !important; }
+
+    /* FAQ */
+    [data-m="os-faq-section"] { padding: 64px 24px 80px !important; }
+    [data-m="os-faq-grid"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-m="os-faq-section"] h2 { font-size: 28px !important; }
+
+    /* CTA */
+    [data-m="os-cta-section"] { padding: 80px 24px !important; }
+    [data-m="os-cta-section"] h2 { font-size: 28px !important; }
+
+    /* FOOTER */
+    footer { padding: 60px 24px 32px !important; overflow: hidden !important; }
+    [data-m="os-footer-grid"] { grid-template-columns: 1fr 1fr !important; gap: 32px 24px !important; }
+    [data-m="os-footer-grid"] > div:first-child { grid-column: 1 / -1 !important; }
+    [data-m="os-footer-grid"] > div:first-child > p { display: none !important; }
+    [data-m="os-footer-grid"] > div:first-child img { width: 44px !important; height: 44px !important; }
+    [data-m="os-footer-bottom"] { margin-top: 24px !important; gap: 24px !important; padding-bottom: 48px !important; }
+
+    /* Floating CTA */
+    [data-m="os-float-cta"] { bottom: 12px !important; display: inline-flex !important; width: auto !important; max-width: none !important; padding: 6px !important; white-space: nowrap !important; flex-wrap: nowrap !important; }
+    [data-m="os-float-cta"] a { flex: none !important; white-space: nowrap !important; }
+  }
+  /* TABLET OVERRIDES */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    [data-m="os-nav"] { padding: 16px 60px !important; }
+    /* Collapse to the hamburger across the tablet range, like the other pages */
+    [data-m="os-nav-links"] { display: none !important; }
+    nav[data-m] [data-m$="nav-login"] { display: none !important; }
+    [data-m="os-hamburger"] { display: flex !important; }
+    /* Every section shares the 60px tablet side padding (covers the tarc-* sections) */
+    section[data-m] { padding-left: 60px !important; padding-right: 60px !important; }
+    [data-m="os-hero"] { padding: 0 !important; min-height: 0 !important; }
+    [data-m="soar-hero-copy"] { padding: 32px 0 96px !important; }
+    [data-m="os-hero-grid"] { grid-template-columns: minmax(340px, 1fr) 1.4fr !important; gap: 0 !important; }
+    [data-m="soar-hero-copy"] h1 { font-size: 36px !important; }
+    [data-m="os-hero-diagram"] { height: auto !important; width: 100% !important; margin-right: 0 !important; margin-left: 0 !important; }
+    [data-m="os-hero-diagram"] svg { transform: none !important; }
+    [data-m="os-hero"] img[aria-hidden] { display: block !important; width: 900px !important; height: auto !important; top: auto !important; bottom: -40px !important; left: -80px !important; opacity: 0.45 !important; }
+    [data-m="os-video-section"] { padding: 80px 60px 100px !important; }
+    [data-m="os-illus-section"] { padding: 0 !important; }
+    [data-m="os-video-section"] h2 { font-size: 32px !important; }
+    [data-m="os-chain-section"] { padding: 80px 60px 100px !important; }
+    [data-m="os-chain-section"] h2 { font-size: 32px !important; }
+    [data-m="os-chain-grid"] { grid-template-columns: minmax(280px, 1fr) 1.6fr !important; gap: 60px !important; }
+    [data-m="os-chain-section"] div[style*="sticky"] { position: sticky !important; }
+    [data-m="os-steps-grid"] > div:nth-child(1), [data-m="os-steps-grid"] > div:nth-child(2) { border-top: none !important; }
+    [data-m="os-faq-section"] { padding: 80px 60px 100px !important; }
+    [data-m="os-faq-section"] h2 { font-size: 32px !important; }
+    [data-m="os-faq-grid"] { grid-template-columns: minmax(240px, 1fr) 1.6fr !important; gap: 60px !important; }
+    [data-m="os-cta-section"] { padding: 100px 60px !important; }
+    [data-m="os-cta-section"] h2 { font-size: 32px !important; }
+    footer { padding: 80px 60px 40px !important; }
+    [data-m="os-footer-grid"] { grid-template-columns: 1fr 1fr 1fr 1fr !important; gap: 40px 24px !important; }
+    [data-m="os-footer-grid"] > div:first-child { grid-column: auto !important; }
+    [data-m="os-footer-grid"] > div:first-child > p { display: block !important; }
+    [data-m="os-footer-grid"] > div:first-child img { width: 58px !important; height: 58px !important; }
+    [data-m="os-footer-bottom"] { padding-bottom: 56px !important; }
+  }
+  /* iPad Pro 13" (1032px CSS width) sits above 1024: keep the hamburger and the
+     60px tablet side padding up to 1199px so the nav and sections stay consistent. */
+  @media (min-width: 1025px) and (max-width: 1199px) {
+    nav[data-m] [data-m$="nav-links"] { display: none !important; }
+    nav[data-m] [data-m$="nav-login"] { display: none !important; }
+    nav[data-m] [data-m$="hamburger"] { display: flex !important; }
+    nav[data-m] { padding-left: 60px !important; padding-right: 60px !important; }
+    section[data-m] { padding-left: 60px !important; padding-right: 60px !important; }
+    [data-m$="mobile-nav"] { padding-left: 60px !important; padding-right: 60px !important; }
+    footer { padding-left: 60px !important; padding-right: 60px !important; }
+    /* Align the hero header/description to the same 60px as the sections */
+    [data-m="soar-hero-copy"] { left: 60px !important; right: 60px !important; }
+  }
+  /* iPad Mini / small tablets (601-768px): 60px side padding + 3-col footer */
+  @media (min-width: 601px) and (max-width: 768px) {
+    [data-m="os-nav"] { padding-left: 60px !important; padding-right: 60px !important; }
+    [data-m$="mobile-nav"] { padding-left: 60px !important; padding-right: 60px !important; }
+    section[data-m] { padding-left: 60px !important; padding-right: 60px !important; }
+    footer { padding-left: 60px !important; padding-right: 60px !important; }
+    [data-m="os-footer-grid"] { grid-template-columns: 1fr 1fr 1fr !important; }
+    [data-m="os-footer-grid"] > div:first-child { grid-column: 1 / -1 !important; }
+    /* Align the hero header/description to the same 60px as the sections */
+    [data-m="soar-hero-copy"] { left: 60px !important; right: 60px !important; }
+  }
+
+/* ── hero callouts on a phone ─────────────────────────────────────────────
+   The chips are positioned as a percentage of the hero artwork's box, which
+   this breakpoint widens and pulls left to crop the illustration, so they
+   land off the right edge and in the same band as the CTAs. Stacking them
+   along the bottom fitted them but cost the hero 168px of height to do it.
+   There is no room for them on a phone, so they stand down and the hero
+   keeps the height it was drawn with. The same three claims are made by the
+   sections below. */
+@media (max-width: 1024px) {
+  [data-m="os-callout"] { display: none !important; }
+  /* The scene's labels are fixed 12px and nowrap, but the stage they sit on
+     is sized by viewport width, so below about 870px they crowd the vessels
+     and "Coastal operations center" runs off the right edge. They stand down
+     with the hero chips; the artwork still reads without them. */
+  [data-m="tags"] { display: none !important; }
+  /* the dot and the arms are a separate overlay; without this they
+     stay behind, pointing at nothing. */
+  [data-m="os-hero-building"] svg { display: none !important; }
+}
+</style>
+</helmet>
+
+<div id="os-content-wrap" style="position: relative; z-index: 1; background: #000000; border-radius: 0; overflow: clip; width: 100%; color: #1a1a1a;">
+
+  <!-- NAV -->
+  <nav data-m="os-nav" style="position: absolute; top: 0; left: 0; right: 0; z-index: 101; background: transparent; display: flex; align-items: center; justify-content: space-between; padding: 10px 120px;">
+    <a href="/" style="display: flex; align-items: center; gap: 12px; transform-origin: left center; transition: transform 200ms ease;" style-hover="transform: scale(0.94);">
+      <img src="assets/4b2b19d2756a.webp" alt="" style="width: 28px; height: 28px; display: block;">
+      <span style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.005em; color: #18181A;">PureCipher</span>
+    </a>
+    <div data-m="os-nav-links" style="display: flex; align-items: center; gap: 44px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #1a1a1a;">
+      <div id="solutions-menu" style="position: relative; font-size: 12px; font-weight: 400; color: #1a1a1a">
+        <a href="#" sc-camel-on-click="{{ aiSecurityToggle }}" style="display: inline-flex; align-items: center; gap: 6px; transition: color 160ms ease; font-size: 12px" style-hover="color: #1a1a1a;">AI Safety
+          <svg class="sol-chev" width="10" height="10" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"></path></svg>
+        </a>
+        <div class="sol-panel" style="position: absolute; top: calc(100% + 14px); left: -14px; width: 280px; padding: 6px; background: #ffffff; border: 1px solid rgba(26,26,26,0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 2px; z-index: 20;">
+          <a class="sol-item" href="/omniseal" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">OmniSeal®</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Cryptographic sealing for every asset.</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/securemcp" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">SecureMCP</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Trusted model context protocol.</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/ai-persona-engine" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">AI Persona Engine</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Multiverse identities for every context.</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/zeai" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">ZeroExposure AI™</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Inference on encrypted data.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div id="secure-comms-menu" style="position: relative; font-size: 12px; font-weight: 400; color: #1a1a1a">
+        <a href="#" sc-camel-on-click="{{ secureCommsToggle }}" style="display: inline-flex; align-items: center; gap: 6px; transition: color 160ms ease; font-size: 12px" style-hover="color: #1a1a1a;">TrustEdge
+          <svg class="sc-chev" width="10" height="10" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"></path></svg>
+        </a>
+        <div class="sc-panel" style="position: absolute; top: calc(100% + 14px); left: -14px; width: 280px; padding: 6px; background: #ffffff; border: 1px solid rgba(26,26,26,0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 2px; z-index: 20;">
+          <a class="sol-item" href="/nbc" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">Noise Based Communication</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Covert channels hidden in signal noise.</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/soar" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">SOAR</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Secure camera and drone networks.</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/trustedge" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">TrustEdge™</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Protected organizational messaging.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <a href="/trustarc" style="font-size: 12px; font-weight: 400; color: #1a1a1a; transition: color 160ms ease" style-hover="color: #1a1a1a;">TrustARC</a>
+      <div id="consumer-menu" style="position: relative; font-size: 12px; font-weight: 400; color: #1a1a1a">
+        <a href="#" sc-camel-on-click="{{ consumerToggle }}" style="display: inline-flex; align-items: center; gap: 6px; transition: color 160ms ease; font-size: 12px" style-hover="color: #1a1a1a;">For Individuals
+          <svg class="cons-chev" width="10" height="10" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"></path></svg>
+        </a>
+        <div class="cons-panel" style="position: absolute; top: calc(100% + 14px); left: -14px; width: 280px; padding: 6px; background: #ffffff; border: 1px solid rgba(26,26,26,0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 2px; z-index: 20;">
+          <a class="sol-item" href="/promptdefender" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">Prompt Defender</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Hidden instructions and secrets, caught.</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/personal-boss" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">Personal Boss</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Seal and verify your own files.</span>
+            </span>
+          </a>
+            <a class="sol-item" href="/securemcp-registry" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">SecureMCP Registry</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">A governed catalogue of MCP servers.</span>
+            </span>
+          </a>
+            <a class="sol-item" href="/pricing" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">OmniSeal® API</span>
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; color: rgba(26,26,26,0.6); line-height: 1.35;">Call OmniSeal directly from your code.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div id="company-menu" style="position: relative; font-size: 12px; font-weight: 400; color: #1a1a1a">
+        <a href="#" sc-camel-on-click="{{ companyToggle }}" style="display: inline-flex; align-items: center; gap: 6px; transition: color 160ms ease; font-size: 12px" style-hover="color: #1a1a1a;">Company
+          <svg class="co-chev" width="10" height="10" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"></path></svg>
+        </a>
+        <div class="co-panel" style="position: absolute; top: calc(100% + 14px); right: -14px; width: 280px; padding: 6px; background: #ffffff; border: 1px solid rgba(26,26,26,0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 2px; z-index: 20;">
+          
+          <a class="sol-item" href="/news" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">Newsroom</span>
+            </span>
+          </a>
+            <a class="sol-item" href="/blog" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">Blog</span>
+            </span>
+          </a>
+          <a class="sol-item" href="/our-team" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #1a1a1a; text-transform: none; letter-spacing: normal;" style-hover="background: rgba(26,26,26,0.04);">
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #1a1a1a; letter-spacing: -0.005em">Our Team</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <button data-m="os-hamburger" sc-camel-on-click="{{ hamburgerToggle }}" style="width: 44px; height: 44px; border: none; background: none; cursor: pointer; display: none; align-items: center; justify-content: center; padding: 0;">
+      <div style="width: 20px; height: 10px; position: relative;">
+        <span style="position: absolute; left: 0; right: 0; height: 1.5px; background: #18181A; border-radius: 1px; transition: all 320ms cubic-bezier(0.4,0,0.2,1); top: {{ line1Top }}; transform: {{ line1Transform }}; transform-origin: center center;"></span>
+        <span style="position: absolute; left: 0; right: 0; height: 1.5px; background: #18181A; border-radius: 1px; transition: all 320ms cubic-bezier(0.4,0,0.2,1); bottom: {{ line2Bottom }}; transform: {{ line2Transform }}; transform-origin: center center;"></span>
+      </div>
+    </button>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <a class="scramble-text" href="https://app.purecipher.com/login" data-m="os-primary-nav-login" style="display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 6px; height: 42px; box-sizing: border-box; background: transparent; color: rgba(26,26,26,0.85); transition: color 160ms ease;" style-hover="color: #1a1a1a;">Log in</a>
+      <a class="scramble-text" href="/contact" data-m="os-cta-nav-login" style="display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 18px; height: 42px; box-sizing: border-box; border-radius: 999px; background: transparent; color: #18181A; border: 1px solid rgba(26,26,26,0.35); transition: border-color 160ms ease, background 160ms ease;" style-hover="border-color: #1a1a1a; background: rgba(26,26,26,0.04);">Contact us</a>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV DROPDOWN -->
+  <div data-m="os-mobile-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 60px 20px 32px; box-sizing: border-box; max-width: 100vw; max-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 0; transform: {{ mobileNavTransform }}; opacity: {{ mobileNavOpacity }}; transition: transform 360ms cubic-bezier(0.4,0,0.2,1), opacity 260ms ease; pointer-events: {{ mobileNavPointer }}; box-shadow: 0 8px 32px rgba(0,0,0,0.08);">
+    <div style="padding: 18px 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26,26,26,0.4);">AI Safety</div>
+    <a href="/omniseal" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">OmniSeal®</a>
+    <a href="/securemcp" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">SecureMCP</a>
+    <a href="/ai-persona-engine" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">AI Persona Engine</a>
+    <a href="/zeai" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">ZeroExposure AI™</a>
+    <div style="padding: 18px 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26,26,26,0.4);">TrustEdge</div>
+    <a href="/nbc" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">Noise Based Communication</a>
+    <a href="/soar" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">SOAR</a>
+    <a href="/trustedge" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">TrustEdge™</a>
+    <a href="/trustarc" style="padding: 18px 0 12px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">TrustARC</a>
+    <div style="padding: 18px 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26,26,26,0.4);">For Individuals</div>
+    <a href="/promptdefender" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">Prompt Defender</a>
+    <a href="/personal-boss" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">Personal Boss</a>
+      <a href="/securemcp-registry" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">SecureMCP Registry</a>
+      <a href="/pricing" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">OmniSeal® API</a>
+    <div style="padding: 18px 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26,26,26,0.4);">Company</div>
+    
+    <a href="/news" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">Newsroom</a>
+            <a href="/blog" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030; border-bottom: 1px solid rgba(26,26,26,0.06);">Blog</a>
+    <a href="/our-team" style="padding: 12px 0; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: #303030;">Our Team</a>
+    <div style="display: flex; gap: 10px; margin-top: 16px;">
+      <a href="https://app.purecipher.com/login" style="flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 13px 16px; border-radius: 999px; box-sizing: border-box; background: transparent; color: #18181A; border: 1px solid rgba(26,26,26,0.35); transition: border-color 160ms ease, background 160ms ease;" style-hover="border-color: #1a1a1a; background: rgba(26,26,26,0.04);">Log in</a>
+      <a href="/contact" style="flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 13px 16px; border-radius: 999px; box-sizing: border-box; background: #1E3FCF; color: #ffffff; transition: background 160ms ease;" style-hover="background: #1836B5;">Contact us</a>
+    </div>
+  </div>
+
+  <!-- HERO: the ocean scene from the TrustARC export -->
+  <!-- HERO (cloudy sky) + OCEAN COMPOSITION (one continuous scene) -->
+  <div data-m="soar-scene" style="position: relative; overflow: hidden; width: 100%; height: calc(71vw + max(340px, 20vw));">
+    <iframe src="assets/soar-demo-10aa53065e43" title="" aria-hidden="true" scrolling="no" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none;"></iframe>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, rgba(40,90,190,0.62) 0%, rgba(30,70,160,0.45) 50%, rgba(25,55,130,0.55) 100%); mix-blend-mode: soft-light; pointer-events: none;"></div>
+    <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 150px; background: linear-gradient(to bottom, rgba(8,16,34,0.6) 0%, rgba(8,16,34,0.26) 46%, rgba(8,16,34,0) 100%); z-index: 5; pointer-events: none;"></div>
+
+    <div data-m="soar-hero-copy" style="position: absolute; z-index: 6; top: clamp(120px, 15vw, 190px); left: clamp(24px, 8vw, 120px); right: 24px; max-width: 560px; display: flex; flex-direction: column; gap: 28px;">
+        <div data-m="hero-head" style="display: flex; flex-direction: column; gap: 14px;">
+          <h1 style="margin: 0; font-family: 'Inter', sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.0; color: #000000; text-wrap: pretty">TrustARC</h1>
+          <p data-m="hero-subhead" style="margin: 0; font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; color: rgba(0,0,0,0.9);">Give every vessel an onboard Mission XO</p>
+        </div>
+
+        <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.55; color: rgba(0,0,0,0.82); max-width: 400px">The intelligence layer that enables autonomous systems to adapt to unforeseen conditions and remain operationally effective.</p>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
+          <a class="scramble-text" href="/contact" style="display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 28px; height: 40px; box-sizing: border-box; border-radius: 999px; background: #1E3FCF; color: #ffffff; transition: background 160ms ease;" style-hover="background: #1836B5;">Request a demo</a>
+          <a class="scramble-text" href="#tarc-how" style="display: inline-flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 28px; height: 40px; box-sizing: border-box; border-radius: 999px; background: #ffffff; color: #18181A; border: 1px solid #ffffff; transition: background 160ms ease, border-color 160ms ease;" style-hover="background: rgba(255,255,255,0.88); border-color: rgba(255,255,255,0.88);">How it works</a>
+        </div>
+
+    </div>
+
+    <div data-m="ocean-stage" style="position: relative; z-index: 1; width: 100%; aspect-ratio: 960 / 768; margin: max(340px, 20vw) auto 0; background: linear-gradient(to bottom, transparent 76%, #0E0E10 80%);">
+      <img data-m="layer" src="assets/tarc-ocean-cross-section-4be76d27a405.webp" alt="Ocean cross-section" style="left: 50%; top: 57%; width: 110%; z-index: 1;">
+      <img data-m="layer" src="assets/tarc-tanker-bce49451e204.webp" alt="Tanker" style="left: 44%; top: 37%; width: 21%; z-index: 4;">
+      <img data-m="layer" src="assets/tarc-naval-patrol-ship-355e72b9b826.webp" alt="Naval patrol ship" style="left: 20%; top: 41%; width: 20%; z-index: 5;">
+      <img data-m="layer" src="assets/tarc-unmanned-patrol-vessel-85e912b22118.webp" alt="Unmanned patrol vessel" style="left: 62%; top: 43%; width: 14.5%; z-index: 5;">
+      <img data-m="layer" src="assets/tarc-coastal-operations-centre-368c1d5be12c.webp" alt="Coastal operations centre" style="left: 92%; top: 39%; width: 21%; z-index: 4;">
+      <img data-m="layer" src="assets/tarc-weather-buoy-2197da9bde41.webp" alt="Weather buoy" style="left: 42%; top: 50%; width: 11%; z-index: 7;">
+      <img data-m="layer" src="assets/tarc-quarantine-buoy-fde6aaec8997.webp" alt="Quarantine buoy" style="left: 65%; top: 52%; width: 11.5%; z-index: 7;">
+      <img data-m="layer" src="assets/tarc-seabed-mound-7f3350843091.webp" alt="Seabed mound" style="left: 66%; top: 79%; width: 24%; z-index: 2;">
+      <img data-m="layer" src="assets/tarc-autonomous-underwater-vehicl-a2a02f0cb741.webp" alt="Autonomous underwater vehicle" style="left: 52%; top: 66%; width: 15%; z-index: 3; transform: translate(-50%, -50%) rotate(13deg);">
+      <svg data-m="links" sc-camel-view-box="0 0 960 768" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible;">
+        <defs><filter id="lineGlow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="0" sc-camel-std-deviation="1.8" flood-color="#06142e" flood-opacity="0.45"></feDropShadow></filter></defs>
+        <g fill="none" stroke-linecap="round" filter="url(#lineGlow)" style="animation: dashflow 1s linear infinite;">
+          <line x1="330" y1="150" x2="215" y2="302" stroke="#1e8cff" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="330" y1="150" x2="426" y2="282" stroke="#1e8cff" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="215" y1="302" x2="426" y2="282" stroke="#1e8cff" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="215" y1="302" x2="403" y2="376" stroke="#1e8cff" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="403" y1="376" x2="499" y2="500" stroke="#1e8cff" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="215" y1="302" x2="499" y2="500" stroke="#1e8cff" stroke-width="2" stroke-dasharray="0.5 8"></line>
+        </g>
+        <g fill="none" stroke-linecap="round" filter="url(#lineGlow)" style="animation: dashflow 1.2s linear infinite;">
+          <line x1="500" y1="312" x2="595" y2="330" stroke="#ffb01f" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="403" y1="376" x2="595" y2="330" stroke="#ffb01f" stroke-width="2" stroke-dasharray="0.5 8"></line>
+          <line x1="505" y1="292" x2="865" y2="304" stroke="#ffb01f" stroke-width="2" stroke-dasharray="0.5 8"></line>
+        </g>
+        <g fill="none" stroke-linecap="round" filter="url(#lineGlow)" style="animation: dashflow 1.1s linear infinite;">
+          <line x1="595" y1="330" x2="865" y2="304" stroke="#ff2a2a" stroke-width="2" stroke-dasharray="0.5 8"></line>
+        </g>
+        <g fill="none" stroke-linecap="round" filter="url(#lineGlow)" style="animation: dashflow 1.6s linear infinite;">
+          <line x1="865" y1="304" x2="650" y2="375" stroke="#eef3fb" stroke-width="2" stroke-dasharray="0.5 8"></line>
+        </g>
+      </svg>
+      <svg data-m="mound-ring" sc-camel-view-box="0 0 960 768" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible;">
+        <ellipse cx="636" cy="628" rx="86" ry="29" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="9 8"></ellipse>
+      </svg>
+      <svg data-m="link-nodes" sc-camel-view-box="0 0 960 768" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; overflow: visible;">
+        <circle cx="330" cy="150" r="3" fill="#ffffff" stroke="#1e8cff" stroke-width="2"></circle>
+        <circle cx="215" cy="302" r="3" fill="#ffffff" stroke="#1e8cff" stroke-width="2"></circle>
+        <circle cx="426" cy="282" r="3" fill="#ffffff" stroke="#1e8cff" stroke-width="2"></circle>
+        <circle cx="403" cy="376" r="3" fill="#ffffff" stroke="#1e8cff" stroke-width="2"></circle>
+        <circle cx="595" cy="330" r="3" fill="#ffffff" stroke="#ffb01f" stroke-width="2"></circle>
+        <circle cx="865" cy="304" r="3" fill="#ffffff" stroke="#ffb01f" stroke-width="2"></circle>
+        <circle cx="499" cy="500" r="3" fill="#ffffff" stroke="#1e8cff" stroke-width="2"></circle>
+        <circle cx="505" cy="292" r="3" fill="#ffffff" stroke="#ffb01f" stroke-width="2"></circle>
+        <circle cx="500" cy="312" r="3" fill="#ffffff" stroke="#ffb01f" stroke-width="2"></circle>
+        <g transform="translate(650,375)">
+          <rect x="-9" y="-9" width="18" height="18" rx="4" fill="#ffffff" stroke="#ff2a2a" stroke-width="1"></rect>
+          <line x1="-4.5" y1="-4.5" x2="4.5" y2="4.5" stroke="#ff2a2a" stroke-width="3.2" stroke-linecap="round"></line>
+          <line x1="4.5" y1="-4.5" x2="-4.5" y2="4.5" stroke="#ff2a2a" stroke-width="3.2" stroke-linecap="round"></line>
+        </g>
+      </svg>
+      <img data-m="layer" src="assets/tarc-isr-drone-b4299169cad8.webp" alt="ISR drone" style="left: 30%; top: 16%; width: 14%; z-index: 10;">
+      <div data-m="tags" style="position: absolute; inset: 0; z-index: 12; pointer-events: none;">
+        <div style="position: absolute; left: 37%; top: 13%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">ISR UAV</div>
+        <div style="position: absolute; left: 13%; top: 35%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">Patrol ship</div>
+        <div style="position: absolute; left: 44%; top: 30.5%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">Suspicious vessel</div>
+        <div style="position: absolute; left: 37%; top: 45%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">Surface buoy</div>
+        <div style="position: absolute; left: 62%; top: 37.5%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">USV</div>
+        <div style="position: absolute; left: 89%; top: 31%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">Coastal operations center</div>
+        <div style="position: absolute; left: 71%; top: 54%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">Quarantined node</div>
+        <div style="position: absolute; left: 46%; top: 62%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">AUV / UUV</div>
+        <div style="position: absolute; left: 72%; top: 74%; transform: translate(-50%,-50%); background: #ffffff; color: #0f172a; font: 500 12px 'JetBrains Mono', monospace; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">Unknown seabed contact</div>
+      </div>
+    </div>
+  </div>
+
+    <section data-m="tarc-breaks" style="position: relative; padding: 110px 120px; background: #0E0E10; ">
+      <div data-m="tarc-breaks-grid" style="max-width: 1440px; margin: 0 auto; display: grid;
+           grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); padding-top: 6px;">Where autonomy breaks</div>
+        <div style="display: flex; flex-direction: column; gap: 26px;">
+          <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 400; line-height: 1.32; letter-spacing: -0.015em; color: #F5F5F5; text-wrap: pretty;">Every autonomous system is briefed before it launches. But conditions in the field rarely unfold as anticipated.</p>
+          <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">When something appears that the brief did not cover, a fielded system today has two options. Ask a human, over a link that may not be there. Or carry on as though nothing changed. Neither is a good answer at the moment it matters.</p></div>
+      </div>
+    </section>
+    <section id="tarc-how" data-m="tarc-adds" style="position: relative; padding: 110px 120px; background: #0E0E10; border-top: 1px solid rgba(255,255,255,0.08);">
+      <div data-m="tarc-adds-grid" style="max-width: 1440px; margin: 0 auto; display: grid;
+           grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); padding-top: 6px;">What TrustARC adds</div>
+        <div style="display: flex; flex-direction: column; gap: 26px;"><div style="display: flex; flex-direction: column;">
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px;
+               padding: 26px 0; ">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500;
+                 letter-spacing: 0.12em; color: rgba(255,255,255,0.3); padding-top: 4px;">01</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500;
+                   letter-spacing: -0.012em; color: #F5F5F5;">It sees more than a fixed list</div>
+              <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">Recognition is not bounded by the set of categories somebody chose before the mission started.</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px;
+               padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500;
+                 letter-spacing: 0.12em; color: rgba(255,255,255,0.3); padding-top: 4px;">02</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500;
+                   letter-spacing: -0.012em; color: #F5F5F5;">It changes in place</div>
+              <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">What the system looks for, and what it does about what it finds, can change while it is deployed. No trip home. No link back to anyone.</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px;
+               padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500;
+                 letter-spacing: 0.12em; color: rgba(255,255,255,0.3); padding-top: 4px;">03</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500;
+                   letter-spacing: -0.012em; color: #F5F5F5;">It reasons onboard</div>
+              <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">The analysis happens onboard, so the mission continues at the same tempo whether or not an operator is reachable.</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px;
+               padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500;
+                 letter-spacing: 0.12em; color: rgba(255,255,255,0.3); padding-top: 4px;">04</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500;
+                   letter-spacing: -0.012em; color: #F5F5F5;">It operates inside stated limits</div>
+              <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">What the system may and may not do is set before the mission and checked by the machine, not by a person watching a screen.</p>
+            </div>
+          </div></div></div>
+      </div>
+    </section>
+    <section data-m="tarc-sits" style="position: relative; padding: 110px 120px; background: #0E0E10;
+             border-top: 1px solid rgba(255,255,255,0.08);">
+      <div data-m="tarc-sits-grid" style="max-width: 1440px; margin: 0 auto; display: grid;
+           grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); padding-top: 6px;">Where it sits</div>
+        <div style="display: flex; flex-direction: column; gap: 26px;">
+          <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 400; line-height: 1.32; letter-spacing: -0.015em; color: #F5F5F5; text-wrap: pretty;">TrustARC doesn’t fly the platform, replace your perception stack, or compete with your command system.</p>
+          <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">It sits between what the platform sees and what it’s allowed to do. The flying, the sensing and the command picture stay where they are.</p>
+        </div>
+      </div>
+    </section>
+    <section data-m="tarc-runs" style="position: relative; padding: 110px 120px; background: #0E0E10; border-top: 1px solid rgba(255,255,255,0.08);">
+      <div data-m="tarc-runs-grid" style="max-width: 1440px; margin: 0 auto; display: grid;
+           grid-template-columns: 240px minmax(0, 1fr); gap: 72px; align-items: start;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); padding-top: 6px;">Where it runs</div>
+        <div style="display: flex; flex-direction: column; gap: 26px;">
+          <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 400; line-height: 1.32; letter-spacing: -0.015em; color: #F5F5F5; text-wrap: pretty;">Crewed and uncrewed. A single platform, or a mixed formation working one objective.</p>
+          <p style="margin: 0; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,0.88); max-width: 640px;">If it carries sensors and a compute budget, it is in scope. Built for the power and thermal budget already onboard, not for a rack in a container.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px;"><span style="display: inline-flex; align-items: center; padding: 0 16px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.72);">Air</span><span style="display: inline-flex; align-items: center; padding: 0 16px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.72);">Ground</span><span style="display: inline-flex; align-items: center; padding: 0 16px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.72);">Surface</span><span style="display: inline-flex; align-items: center; padding: 0 16px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.72);">Subsurface</span><span style="display: inline-flex; align-items: center; padding: 0 16px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.72);">Fixed site</span></div></div>
+      </div>
+    </section>
+
+
+  <!-- FAQ -->
+  <section data-m="os-faq-section" style="position: relative; padding: 120px 120px 160px; background: #f6f6f6; border-top: 1px solid rgba(26,26,26,0.06);">
+    <div data-m="os-faq-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(280px, 1fr) 1.6fr; gap: 80px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(26,26,26,0.4);">FAQ</span>
+        <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: -0.028em; line-height: 1.05; color: #1a1a1a;">Questions, answered.</h2>
+      </div>
+      <div id="os-faq" style="display: flex; flex-direction: column; gap: 12px;">
+
+        <div class="os-faq-item" data-open="true" style="padding: 16px; border-radius: 0; background-color: #F2F2F2">
+          <button type="button" class="os-faq-toggle" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: transparent; border: none; padding: 0; cursor: pointer; text-align: left; color: #1a1a1a;">
+            <div style="display: flex; flex-direction: column; gap: 0px; flex: 1;">
+              <span style="font-size: 14px; font-weight: 500; letter-spacing: -0.005em">Does TrustARC fly the platform?</span><span class="os-faq-answer-wrap"><span class="os-faq-answer" style="font-size: 14px; font-weight: 400; line-height: 1.6; color: rgba(26,26,26,0.88)">No. It doesn’t fly the platform, replace your perception stack, or compete with your command system. It sits between what the platform sees and what it’s allowed to do. The flying, the sensing and the command picture stay where they are.</span></span>
+            </div>
+            <span class="os-faq-icon" style="flex: none; width: 24px; height: 24px; border-radius: 999px; border: 1.4px solid rgba(26,26,26,0.5); display: inline-flex; align-items: center; justify-content: center; color: #1a1a1a;">
+              <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="os-faq-item" style="padding: 16px; border-radius: 0; background-color: #F2F2F2">
+          <button type="button" class="os-faq-toggle" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: transparent; border: none; padding: 0; cursor: pointer; text-align: left; color: #1a1a1a;">
+            <div style="display: flex; flex-direction: column; gap: 0px; flex: 1;">
+              <span style="font-size: 14px; font-weight: 500; letter-spacing: -0.005em">What happens when something appears that the brief did not cover?</span><span class="os-faq-answer-wrap"><span class="os-faq-answer" style="font-size: 14px; font-weight: 400; line-height: 1.6; color: rgba(26,26,26,0.88)">Recognition is not bounded by the set of categories somebody chose before the mission started, so the system is not limited to reporting that it saw nothing on its list. What it looks for, and what it does about what it finds, can change while it is deployed: no trip home, no link back to anyone.</span></span>
+            </div>
+            <span class="os-faq-icon" style="flex: none; width: 24px; height: 24px; border-radius: 999px; border: 1.4px solid rgba(26,26,26,0.5); display: inline-flex; align-items: center; justify-content: center; color: #1a1a1a;">
+              <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="os-faq-item" style="padding: 16px; border-radius: 0; background-color: #F2F2F2">
+          <button type="button" class="os-faq-toggle" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: transparent; border: none; padding: 0; cursor: pointer; text-align: left; color: #1a1a1a;">
+            <div style="display: flex; flex-direction: column; gap: 0px; flex: 1;">
+              <span style="font-size: 14px; font-weight: 500; letter-spacing: -0.005em">What does it need from the platform?</span><span class="os-faq-answer-wrap"><span class="os-faq-answer" style="font-size: 14px; font-weight: 400; line-height: 1.6; color: rgba(26,26,26,0.88)">Sensors and a compute budget. It is built for the power and thermal budget already onboard, not for a rack in a container, and it runs on crewed and uncrewed platforms alike: a single platform, or a mixed formation working one objective.</span></span>
+            </div>
+            <span class="os-faq-icon" style="flex: none; width: 24px; height: 24px; border-radius: 999px; border: 1.4px solid rgba(26,26,26,0.5); display: inline-flex; align-items: center; justify-content: center; color: #1a1a1a;">
+              <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="os-faq-item" style="padding: 16px; border-radius: 0; background-color: #F2F2F2">
+          <button type="button" class="os-faq-toggle" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: transparent; border: none; padding: 0; cursor: pointer; text-align: left; color: #1a1a1a;">
+            <div style="display: flex; flex-direction: column; gap: 0px; flex: 1;">
+              <span style="font-size: 14px; font-weight: 500; letter-spacing: -0.005em">What stops it doing something it was not authorized to do?</span><span class="os-faq-answer-wrap"><span class="os-faq-answer" style="font-size: 14px; font-weight: 400; line-height: 1.6; color: rgba(26,26,26,0.88)">What the system may and may not do is set before the mission and checked by the machine, not by a person watching a screen. The analysis happens onboard, so that check holds at the same tempo whether or not an operator is reachable.</span></span>
+            </div>
+            <span class="os-faq-icon" style="flex: none; width: 24px; height: 24px; border-radius: 999px; border: 1.4px solid rgba(26,26,26,0.5); display: inline-flex; align-items: center; justify-content: center; color: #1a1a1a;">
+              <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <!-- END -->
+</div>
+
+<!-- Transparent spacer: reserves scroll room so the fixed footer behind is revealed -->
+<div id="os-footer-spacer" aria-hidden="true" style="position: relative; z-index: 0; height: 0; pointer-events: none;"></div>
+
+<!-- FOOTER -->
+<footer style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; background: #000000; color: #ffffff; padding: 96px 120px 40px; overflow: hidden;">
+  <div data-m="os-footer-grid" style="max-width: 1440px; margin: 0 auto; position: relative; display: grid; grid-template-columns: 1fr 0.8fr 0.8fr 0.8fr; gap: 80px; align-items: start;">
+    <div style="display: flex; flex-direction: column; gap: 28px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <img src="assets/4b2b19d2756a.webp" alt="" style="width: 58px; height: 58px; display: block;">
+      </div>
+      <p style="margin: 0; max-width: 280px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; color: rgba(255,255,255,0.55)">Engineering systems that protect what matters.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4);">Solutions</div>
+      <div style="display: flex; flex-direction: column; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff;">
+        <a href="/omniseal">AI Safety</a>
+        <a href="/trustedge">TrustEdge</a>
+        <a href="/trustarc">TrustARC</a>
+        <!-- <a href="#">For Individuals</a> -->
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4);">Company</div>
+      <div style="display: flex; flex-direction: column; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff;">
+        <a href="/contact">Contact Us</a>
+        <a href="/pricing">OmniSeal® API</a>
+        <a href="/news">News</a>
+        <a href="/our-team">Our Team</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4);">Legal</div>
+      <div style="display: flex; flex-direction: column; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff;">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:info@purecipher.com">info@purecipher.com</a><a href="mailto:media@purecipher.com">media@purecipher.com</a>
+      </div>
+    </div>
+
+  </div>
+  <div data-m="os-footer-bottom" style="max-width: 1440px; margin: 80px auto 0; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 24px; flex-wrap: wrap;">
+    <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: rgba(255,255,255,0.45);">© 2026 PureCipher. All rights reserved.</div>
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="https://www.linkedin.com/company/purecipher/posts/?feedView=all" target="_blank" aria-label="LinkedIn" style="width: 36px; height: 36px; border-radius: 999px; background: rgba(255,255,255,0.08); display: inline-flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.75);">
+          <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v7.44h-4.56v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.48V22H7.62V8z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = { scrolledPastHero: false, nearFooter: false, mobileNavOpen: false };
+  componentDidMount() {
+    this._onScroll = () => {
+      const past = window.scrollY > window.innerHeight * 0.6;
+      if (past !== this.state.scrolledPastHero) this.setState({ scrolledPastHero: past });
+      // Footer is position:fixed behind the content — detect via remaining page scroll.
+      const doc = document.documentElement;
+      const remaining = doc.scrollHeight - (window.scrollY + window.innerHeight);
+      const near = remaining < 120;
+      if (near !== this.state.nearFooter) this.setState({ nearFooter: near });
+    };
+    window.addEventListener('scroll', this._onScroll);
+    this._onScroll();
+    this._syncFooterReveal();
+    window.addEventListener('resize', this._onResize = () => { this._syncFooterReveal(); this._fitEngineDiagrams(); });
+    window.addEventListener('load', this._onResize);
+    this._fitEngineDiagrams();
+    document.querySelectorAll('[data-m="os-video-grid"] iframe').forEach((f) => f.addEventListener('load', () => this._fitEngineDiagrams()));
+    this._initSmoothScroll();
+    this._h = (e) => {
+      var menu = document.getElementById('solutions-menu');
+      if (!menu) return;
+      if (e.target.closest && e.target.closest('#solutions-toggle')) { e.preventDefault(); menu.classList.toggle('open'); return; }
+      if (!e.target.closest || !e.target.closest('#solutions-menu')) menu.classList.remove('open');
+    };
+    document.addEventListener('click', this._h);
+
+    document.querySelectorAll('#os-faq .os-faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        var item = btn.closest('.os-faq-item');
+        if (!item) return;
+        var open = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('#os-faq .os-faq-item').forEach((it) => it.removeAttribute('data-open'));
+        if (!open) item.setAttribute('data-open', 'true');
+      });
+    });
+  }
+  componentWillUnmount() { document.removeEventListener('click', this._h); window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onResize); window.removeEventListener('load', this._onResize); if (this._lenis) this._lenis.destroy(); if (this._rafId) cancelAnimationFrame(this._rafId); if (this._lenisPoll) cancelAnimationFrame(this._lenisPoll); }
+
+  _fitEngineDiagrams() {
+    // Render each two-engines iframe at its desktop design width (>640px so the
+    // diagram keeps its desktop layout and doesn't reflow), then scale the whole
+    // thing down evenly to fit the card width and center it.
+    const DESIGN_W = 648, DESIGN_H = 470;
+    document.querySelectorAll('[data-m="os-video-grid"] > div > div:first-child').forEach((box) => {
+      const f = box.querySelector('iframe');
+      if (!f) return;
+      const w = box.clientWidth;
+      if (!w) return;
+      const scale = w / DESIGN_W;
+      box.style.position = 'relative';
+      box.style.overflow = 'hidden';
+      box.style.aspectRatio = '';
+      box.style.height = (DESIGN_H * scale) + 'px';
+      f.style.position = 'absolute';
+      f.style.top = '0';
+      f.style.left = '0';
+      f.style.width = DESIGN_W + 'px';
+      f.style.height = DESIGN_H + 'px';
+      f.style.transformOrigin = 'top left';
+      f.style.transform = 'scale(' + scale + ')';
+    });
+  }
+
+  _initSmoothScroll() {
+    const start = () => {
+      if (typeof Lenis === 'undefined') { this._lenisPoll = requestAnimationFrame(start); return; }
+      this._lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.4,
+      });
+      const raf = (time) => { this._lenis.raf(time); this._rafId = requestAnimationFrame(raf); };
+      this._rafId = requestAnimationFrame(raf);
+    };
+    start();
+  }
+  _syncFooterReveal() {
+    const spacer = document.getElementById('os-footer-spacer');
+    const footer = document.querySelector('footer');
+    if (!spacer || !footer) return;
+    // Reserve scroll room equal to the footer height so the fixed footer
+    // behind the content is revealed as the content card slides up past it.
+    spacer.style.height = footer.getBoundingClientRect().height + 'px';
+  }
+  renderVals() {
+    const show = this.state.scrolledPastHero && !this.state.nearFooter;
+    return {
+      floatCtaOpacity: show ? 1 : 0,
+      floatCtaY: show ? '0px' : '60px',
+      floatCtaScale: show ? 1 : 0.7,
+      floatCtaPointer: show ? 'auto' : 'none',
+      mobileNavTransform: this.state.mobileNavOpen ? 'translateY(0)' : 'translateY(-100%)',
+      mobileNavOpacity: this.state.mobileNavOpen ? 1 : 0,
+      mobileNavPointer: this.state.mobileNavOpen ? 'auto' : 'none',
+      line1Top: this.state.mobileNavOpen ? '4px' : '0px',
+      line1Transform: this.state.mobileNavOpen ? 'rotate(45deg)' : 'rotate(0deg)',
+      line2Bottom: this.state.mobileNavOpen ? '4px' : '0px',
+      line2Transform: this.state.mobileNavOpen ? 'rotate(-45deg)' : 'rotate(0deg)',
+      hamburgerToggle: () => this.setState(s => ({ mobileNavOpen: !s.mobileNavOpen })),
+      aiSecurityToggle: (e) => { if(e&&e.preventDefault)e.preventDefault(); const el=document.getElementById('solutions-menu'); const sc=document.getElementById('secure-comms-menu'); const co=document.getElementById('company-menu'); const cons=document.getElementById('consumer-menu'); if(sc)sc.classList.remove('open'); if(co)co.classList.remove('open'); if(cons)cons.classList.remove('open'); if(el)el.classList.toggle('open'); },
+      secureCommsToggle: (e) => { if(e&&e.preventDefault)e.preventDefault(); const el=document.getElementById('secure-comms-menu'); const sol=document.getElementById('solutions-menu'); const co=document.getElementById('company-menu'); const cons=document.getElementById('consumer-menu'); if(sol)sol.classList.remove('open'); if(co)co.classList.remove('open'); if(cons)cons.classList.remove('open'); if(el)el.classList.toggle('open'); },
+      consumerToggle: (e) => { if(e&&e.preventDefault)e.preventDefault(); const el=document.getElementById('consumer-menu'); const sol=document.getElementById('solutions-menu'); const sc=document.getElementById('secure-comms-menu'); const co=document.getElementById('company-menu'); if(sol)sol.classList.remove('open'); if(sc)sc.classList.remove('open'); if(co)co.classList.remove('open'); if(el)el.classList.toggle('open'); },
+      companyToggle: (e) => { if(e&&e.preventDefault)e.preventDefault(); const el=document.getElementById('company-menu'); const sol=document.getElementById('solutions-menu'); const sc=document.getElementById('secure-comms-menu'); const cons=document.getElementById('consumer-menu'); if(sol)sol.classList.remove('open'); if(sc)sc.classList.remove('open'); if(cons)cons.classList.remove('open'); if(el)el.classList.toggle('open'); },
+    };
+  }
+}
+</script>
+
+</body></html>

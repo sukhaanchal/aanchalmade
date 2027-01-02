@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20270102q">
+  <link rel="stylesheet" href="../styles.css?v=20270102r">
 </head>
 <body class="is-home is-project">
 
@@ -60,7 +60,15 @@
         </div>
         <p class="pc-cap">This is the real site, running live — scroll inside the window to move through it and watch the parallax in the hero. Switch to “Old site” to see where it started.</p>
       </figure>
-      <figure class="g-dash pc-ph" aria-hidden="true"><span>Your image — e.g. a rebrand screen</span></figure>
+      <figure class="g-dash pc-embed" data-embed>
+        <div class="pc-browser">
+          <div class="pc-bar" aria-hidden="true"><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-url">purecipher.com/trustarc</span></div>
+          <div class="pc-screen">
+            <iframe class="pc-embed-frame" src="site-new/trustarc.html" title="PureCipher TrustArc page — scroll to explore" scrolling="yes"></iframe>
+            <span class="pc-embed-hint">Scroll ↕</span>
+          </div>
+        </div>
+      </figure>
       <figure class="g-notes pd-notes">
         <div class="pdn-paper">
           <span class="pdn-clip" aria-hidden="true"><svg viewBox="0 0 40 104" fill="none" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="pcnclip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d9197"/><stop offset=".48" stop-color="#c8cbd0"/><stop offset="1" stop-color="#93979d"/></linearGradient></defs><path d="M28 23 V73 a10 10 0 0 1 -20 0 V17 a7 7 0 0 1 14 0 V69 a3.4 3.4 0 0 1 -6.8 0 V27" stroke="url(#pcnclip)"/></svg></span>
@@ -136,6 +144,24 @@
     var f = frames[k];
     f.addEventListener('load', function () { wireFrame(f); });
     if (f.src && f.contentDocument && f.contentDocument.readyState === 'complete') { wireFrame(f); }
+  });
+
+  // Live page embeds inside bento tiles (e.g. the TrustArc page): scale to desktop width + scrollable.
+  document.querySelectorAll('[data-embed]').forEach(function (fig) {
+    var scr = fig.querySelector('.pc-screen');
+    var frame = fig.querySelector('.pc-embed-frame');
+    if (!scr || !frame) return;
+    function efit() { fig.style.setProperty('--k', scr.clientWidth / DESIGN_W); }
+    efit();
+    if ('ResizeObserver' in window) { new ResizeObserver(efit).observe(scr); }
+    else { window.addEventListener('resize', efit); }
+    function touch() { fig.classList.add('touched'); }
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { scr.addEventListener(ev, touch, { passive: true }); });
+    function wire() { try { var w = frame.contentWindow; if (!w) return;
+      ['wheel', 'pointerdown', 'touchstart', 'scroll'].forEach(function (ev) { w.addEventListener(ev, touch, { passive: true }); });
+    } catch (e) {} }
+    frame.addEventListener('load', wire);
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') { wire(); }
   });
 })();
 </script>
