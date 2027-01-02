@@ -1238,6 +1238,8 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
 
 /* ============ Site-scroll showcase: browser frame + version toggle (PureCipher) ============ */
 .gallery .pc-show { grid-column: 1 / -1; background: transparent; overflow: visible; display: block; }
+/* lavender mat behind the hero browser, matching the home thumbnail */
+.pc-show .pc-mat { background: #efe7ff; padding: clamp(16px, 4.2%, 30px); border-radius: 14px; }
 /* placeholder tiles in the PureCipher bento — swap for real images later */
 .gallery--bento .pc-ph { background: #f0f0ee; border: 2px dashed #cfcfca; border-radius: 14px;
   display: grid; place-items: center; text-align: center; padding: 16px; }
