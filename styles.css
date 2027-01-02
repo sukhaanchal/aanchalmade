@@ -1265,11 +1265,11 @@ main, .is-leaving main { animation: none; transition: none; opacity: 1; transfor
   filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); animation: pcCueHand 2s ease-in-out infinite; }
 .pc-show .pc-cue-arrows svg, .pc-show .pc-cue-hand svg { display: block; width: 100%; height: 100%; }
 /* hand stays in place and only rotates: its angle sweeps toward the
-   bottom-left -> top-right diagonal, then eases back */
+   bottom-left -> top-left, then eases back */
 @keyframes pcCueHand {
-  0%   { transform: rotate(-16deg); }
-  50%  { transform: rotate(28deg); }
-  100% { transform: rotate(-16deg); } }
+  0%   { transform: rotate(16deg); }
+  50%  { transform: rotate(-28deg); }
+  100% { transform: rotate(16deg); } }
 @media (prefers-reduced-motion: reduce){
   .pc-show .pc-cue-hand { animation: none; transform: rotate(-18deg); }
   .pc-show .pc-cue-arrows { animation: none; } }
