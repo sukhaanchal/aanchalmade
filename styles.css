@@ -132,6 +132,7 @@ footer { color: var(--rust); padding-block: 72px 56px; }
 /* Design story video (bottom-right bubble + full-screen player), matched to the Framer site */
 .story-bubble { position: fixed; right: 40px; bottom: 40px; z-index: 50; width: 120px; height: 213px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: pointer; background: #0a0a0a; box-shadow: 0 14px 44px rgba(0,0,0,.3); transition: transform .25s ease; }
 .story-bubble:hover { transform: translateY(-3px) scale(1.03); }
+.story-bubble.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .story-bubble:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .story-bubble video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .story-hover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 10px; color: #fff; font: 600 11px/1.25 var(--sans); text-align: center; text-shadow: 0 1px 8px rgba(0,0,0,.4); background: linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.55)); opacity: 0; transition: opacity .25s ease; }

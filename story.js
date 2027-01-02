@@ -104,6 +104,7 @@ const STORY_REELS = [
     reels.forEach((r) => io.observe(r));
     scroller.querySelectorAll('.story-cta').forEach((a) => a.addEventListener('click', () => dlg.close()));
     onClose = closed;
+    var bub = document.querySelector('.story-bubble'); if (bub) bub.classList.add('is-hidden');
     dlg.showModal();
     scroller.scrollTop = reels[start] ? reels[start].offsetTop : 0;
     setMuted(false);                       // opened by a click, so sound is allowed
@@ -112,6 +113,7 @@ const STORY_REELS = [
 
   dlg.addEventListener('close', () => {
     reels.forEach((_, k) => { const v = vidOf(k); if (v) v.pause(); });
+    var bub = document.querySelector('.story-bubble'); if (bub) bub.classList.remove('is-hidden');
     if (onClose) onClose();
   });
   muteBtn.addEventListener('click', () => setMuted(!muted));
