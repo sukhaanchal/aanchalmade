@@ -42,7 +42,7 @@
           <div class="pc-bar" aria-hidden="true"><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-url">purecipher.com</span></div>
           <div class="pc-screen">
             <div class="pc-stage">
-              <iframe class="pc-frame-v pc-frame-new is-on" data-ver="new" src="site-new/index.html?v=2" title="Rebranded PureCipher site — scroll to explore" scrolling="yes"></iframe>
+              <iframe class="pc-frame-v pc-frame-new is-on" data-ver="new" src="site-new/index.html?v=10" title="Rebranded PureCipher site — scroll to explore" scrolling="yes"></iframe>
               <iframe class="pc-frame-v pc-frame-old" data-ver="old" data-src="site-old/index.html" title="Old PureCipher site — scroll to explore" scrolling="yes"></iframe>
             </div>
             <div class="pc-scrollcue" aria-hidden="true">
@@ -127,8 +127,14 @@
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { select(b.getAttribute('data-pc-ver')); }); });
 
-  // Hide the scroll cue once the user actually scrolls/interacts.
-  function markTouched() { show.classList.add('touched'); }
+  // Hide the scroll cue when the user scrolls/interacts, but bring it back
+  // as a gentle reminder after a stretch of no interaction (in case they missed it).
+  var cueIdleTimer = null, CUE_IDLE_MS = 30000; // ~30s of no scrolling -> show again
+  function markTouched() {
+    show.classList.add('touched');
+    if (cueIdleTimer) clearTimeout(cueIdleTimer);
+    cueIdleTimer = setTimeout(function () { show.classList.remove('touched'); }, CUE_IDLE_MS);
+  }
   ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
     screen.addEventListener(ev, markTouched, { passive: true });
   });
