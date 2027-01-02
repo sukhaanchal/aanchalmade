@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Geist+Mono:wght@400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261220e">
+  <link rel="stylesheet" href="../styles.css?v=20270102a">
 </head>
 <body class="is-home is-project">
 
@@ -35,13 +35,16 @@
       </dl>
     </aside>
 
-    <!-- RIGHT: product images. Use class "full" for a wide image, "half" for two side by side. -->
+    <!-- RIGHT: before/after of the rebrand. Drag the handle to compare. -->
     <div class="gallery">
-      <figure class="full ph-shape" style="aspect-ratio: 16 / 10"><span>Hero image · 16:10</span></figure>
-      <figure class="half ph-shape" style="aspect-ratio: 1 / 1"><span>Square · 1:1</span></figure>
-      <figure class="half ph-shape" style="aspect-ratio: 1 / 1"><span>Square · 1:1</span></figure>
-      <figure class="half ph-shape" style="aspect-ratio: 4 / 5"><span>Portrait · 4:5</span></figure>
-      <figure class="half ph-shape" style="aspect-ratio: 4 / 5"><span>Portrait · 4:5</span></figure>
+      <figure class="full ba" data-ba style="--pos: 50%">
+        <div class="ba-img ba-after"><img src="../assets/pc-home-new.jpg" alt="PureCipher homepage after the rebrand" loading="lazy"></div>
+        <div class="ba-img ba-before"><img src="../assets/pc-home-old.jpg" alt="PureCipher homepage before the rebrand" loading="lazy"></div>
+        <span class="ba-tag ba-tag-old">Before</span>
+        <span class="ba-tag ba-tag-new">After</span>
+        <div class="ba-handle" aria-hidden="true"><span class="ba-grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+        <span class="ba-hint">Drag to compare</span>
+      </figure>
     </div>
 
   </div>
@@ -50,5 +53,41 @@
 <!-- "Watch the story" opens this project's reel. Reel videos are set in story.js -->
 <script src="../story.js?v=zj"></script>
 <script src="../motion.js"></script>
+<script>
+(function () {
+  var ba = document.querySelector('[data-ba]');
+  if (!ba) return;
+  function setPos(clientX) {
+    var r = ba.getBoundingClientRect();
+    var p = Math.max(2, Math.min(98, ((clientX - r.left) / r.width) * 100));
+    ba.style.setProperty('--pos', p + '%');
+  }
+  var dragging = false;
+  ba.addEventListener('pointerdown', function (e) {
+    dragging = true; ba.classList.add('dragging', 'touched');
+    try { ba.setPointerCapture(e.pointerId); } catch (x) {}
+    setPos(e.clientX); e.preventDefault();
+  });
+  ba.addEventListener('pointermove', function (e) { if (dragging) setPos(e.clientX); });
+  function end() { dragging = false; ba.classList.remove('dragging'); }
+  ba.addEventListener('pointerup', end);
+  ba.addEventListener('pointercancel', end);
+  // gentle one-time hint that it's draggable
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        ba.classList.add('intro');
+        ba.style.setProperty('--pos', '63%');
+        setTimeout(function () { ba.style.setProperty('--pos', '50%'); }, 700);
+        setTimeout(function () { ba.classList.remove('intro'); }, 1500);
+      });
+    }, { threshold: 0.4 });
+    io.observe(ba);
+  }
+})();
+</script>
 </body>
 </html>
